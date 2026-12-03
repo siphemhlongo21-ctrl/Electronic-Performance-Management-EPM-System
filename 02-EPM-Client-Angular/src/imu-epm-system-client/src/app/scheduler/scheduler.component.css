@@ -1,0 +1,79 @@
+.fc-head {
+	height: 30px;
+	line-height: 30px;
+  background: transparent;
+	font-weight: bold;
+	text-transform: uppercase;
+	font-size: 12px;
+}
+
+.row .fc-head{
+    border-bottom: 1px solid #ddd;
+}
+
+.fc-schedule{
+font-weight: 700;
+}
+
+.fc-body {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	height: -moz-calc(100% - 30px);
+	height: -webkit-calc(100% - 30px);
+	height: calc(100% - 30px);
+}
+.fc-schedule-number{
+    position: absolute;
+    right: 3px;
+    top: 3px;
+
+}
+
+.fc-data{
+    min-height: 78px;
+    cursor: pointer;
+    border: 1px solid #ddd;
+    border-top: none;
+}
+
+.fc-new{
+    position: absolute;
+    left: 0;
+    bottom: 0;
+}
+
+
+@media (min-width: 768px){
+    .seven-cols .col-md-1,
+    .seven-cols .col-sm-1,
+    .seven-cols .col-lg-1  {
+      width: 100%;
+      *width: 100%;
+    }
+  }
+  
+  @media (min-width: 992px) {
+    .seven-cols .col-md-1,
+    .seven-cols .col-sm-1,
+    .seven-cols .col-lg-1 {
+      width: 14.285714285714285714285714285714%;
+      *width: 14.285714285714285714285714285714%;
+    }
+  }
+  
+  /**
+   *  The following is not really needed in this case
+   *  Only to demonstrate the usage of @media for large screens
+   */    
+  @media (min-width: 1200px) {
+    .seven-cols .col-md-1,
+    .seven-cols .col-sm-1,
+    .seven-cols .col-lg-1 {
+      width: 14.285714285714285714285714285714%;
+      *width: 14.285714285714285714285714285714%;
+    }
+  }
+
+
+

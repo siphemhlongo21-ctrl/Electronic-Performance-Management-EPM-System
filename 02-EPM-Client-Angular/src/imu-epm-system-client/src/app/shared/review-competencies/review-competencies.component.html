@@ -1,0 +1,78 @@
+<div class="row">
+  <div class="col-xs-12 col-sm-12 col-md-12">
+    <form [formGroup]="_competencyForm">
+      <div class="form-group"
+        [ngClass]="{'has-error': this.f.reviewCompetency.touched && this.f.reviewCompetency.invalid && canActionCompetencies }">
+        <label class="control-label">Competencies<sd-required></sd-required>:</label>
+        <textarea rows="4" cols="50" id="txtCompetencies" class="form-control" placeholder="Competencies"
+          formControlName="reviewCompetency" [readOnly]="!canActionCompetencies"></textarea>
+        <sd-control-message [control]="this.f.reviewCompetency"></sd-control-message>
+      </div>
+      <div class="form-group"
+        [ngClass]="{'has-error': this.f.performanceStandard.touched && this.f.performanceStandard.invalid && canActionCompetencies }">
+        <label class="control-label" for="txtPerformanceStandards">Performance Standards<sd-required></sd-required>
+          :</label>
+        <textarea rows="4" cols="50" class="form-control" placeholder="Performance Standards"
+          formControlName="performanceStandard" [readOnly]="!canActionCompetencies"></textarea>
+        <sd-control-message [control]="this.f.performanceStandard"></sd-control-message>
+      </div>
+      <div class="form-group"
+        [ngClass]="{'has-error': this.f.remark.touched && this.f.remark.invalid && canActionCompetencies}">
+        <label class="control-label" for="txtAchievements">Remarks / Achievements<sd-required></sd-required>:</label>
+        <textarea rows="4" cols="50" class="form-control" placeholder="Remarks / Achievements" formControlName="remark"
+          [readOnly]="!canActionCompetencies"></textarea>
+        <sd-control-message [control]="this.f.remark"></sd-control-message>
+      </div>
+      <div class="form-group">
+        <button class="btn btn-primary" *ngIf="canActionCompetencies" [disabled]="_competencyForm.invalid || _loading"
+          (click)="saveCompetency()">
+          Save
+          <i class="fa fa-spinner fa-spin" *ngIf="_loading && _loadingIndex == 1"></i>
+        </button>
+        <button class="btn btn-danger" *ngIf="canActionCompetencies" [disabled]="_loading" (click)="clear()">
+          Clear
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+<div class="row">
+  <div class="col-xs-12 col-sm-12 col-md-12">
+    <div class="table-responsive">
+      <table class="table row-bordered">
+        <thead class="bg-grey">
+          <tr>
+            <th scope="col">Competency</th>
+            <th>Performance Standards</th>
+            <th>Remarks / Achievements</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let competency of _competencies">
+            <td>{{ competency.reviewCompetency }}</td>
+            <td>{{ competency.performanceStandard }}</td>
+            <td>{{ competency.remark }}</td>
+            <td>
+              <button class="btn text-primary" title="Edit" *ngIf="this.canActionCompetencies"
+                (click)="editCompetency(competency)">
+                <i class="fa fa-pencil-square-o" aria-hidden="true"></i></button>
+              <button class="btn text-danger" title="Delete" *ngIf="this.canActionCompetencies"
+                (click)="deleteCompetency(competency.competencyId)">
+                <i class="fa fa-trash" aria-hidden="true" *ngIf="!_loading"></i>
+                <i class="fa fa-spinner fa-spin" aria-hidden="true" *ngIf="_loading && _loadingIndex == 2"></i>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="4">
+              <i class="fa fa-spinner fa-spin" aria-hidden="true" *ngIf="_loading && _loadingIndex == 0"></i>
+            </td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+</div>

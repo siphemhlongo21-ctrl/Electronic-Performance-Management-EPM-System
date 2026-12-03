@@ -1,0 +1,29 @@
+<sd-message [message]="_message"></sd-message>
+<form name="loginForm" [formGroup]="loginForm">
+  <div class="form-group" [ngClass]="{'has-error': this.f.serviceNumber.touched && this.f.serviceNumber.invalid}">
+    <input type="text" class="form-control input-sm" placeholder="Service Number" formControlName="serviceNumber">
+    <div *ngIf="this.f.serviceNumber.touched && this.f.serviceNumber.invalid">
+      <div class="text-danger" *ngIf="this.f.serviceNumber.errors.required">Service number is required</div>
+    </div>
+  </div>
+  <div class="form-group"
+    [ngClass]="{'has-error': loginForm.get('password').touched && loginForm.get('password').invalid}">
+    <input type="password" class="form-control input-sm" placeholder="Password" formControlName="password">
+    <div *ngIf="loginForm.get('password').touched && loginForm.get('password').invalid">
+      <div class="text-danger" *ngIf="this.f.password.errors.required">Password is required</div>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <button type="submit" value="Login" class="btn btn-success btn-block" (click)="signIn()"
+      [disabled]="loginForm.invalid || this._loading">
+      Login <i class="fa fa-spinner fa-spin" *ngIf="this._loading"></i>
+    </button>
+  </div>
+</form>
+<div class="form-group">
+  <a class="nav-link" routerLink="/account/forgotpassword">Forgot Password</a>
+</div>
+<div class="form-group">
+  <a class="nav-link" routerLink="/account/expiredpassword">Change Expired Password</a>
+</div>

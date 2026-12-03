@@ -1,0 +1,31 @@
+<div class="row" *ngIf="this._loading &&_loadingIndex == 0">
+  <div class="col-xs-12 col-sm-12 col-md-12">
+    <i class="fa fa-spinner fa-spin" aria-hidden="true"></i>
+  </div>
+</div>
+<div class="row">
+  <div class="col-xs-12 col-sm-12 col-md-12">
+    <form [formGroup]="_objectiveForm">
+      <div class="form-group"
+        [ngClass]="{'has-error': this.f.departmentObjective.touched && this.f.departmentObjective.invalid && this.canActionObjectives}">
+        <label for="txtDepartmentObjectives">Department Objectives<sd-required></sd-required>:</label>
+        <textarea rows="6" cols="50" class="form-control" placeholder="Department Objectives"
+          formControlName="departmentObjective" [readOnly]="!canActionObjectives"></textarea>
+        <sd-control-message [control]="this.f.departmentObjective"></sd-control-message>
+      </div>
+      <div class="form-group"
+        [ngClass]="{'has-error': this.f.jobObjective.touched && this.f.jobObjective.invalid && this.canActionObjectives}">
+        <label for="txtJobObjectives">Job Objectives<sd-required></sd-required>:</label>
+        <textarea rows="6" cols="50" class="form-control" placeholder="Job Objectives" formControlName="jobObjective"
+          [readOnly]="!canActionObjectives"></textarea>
+        <sd-control-message [control]="this.f.jobObjective"></sd-control-message>
+      </div>
+      <div class="form-group" *ngIf="canActionObjectives">
+        <button type="submit" id="btnSave" class="btn btn-primary"
+          [disabled]="_objectiveForm.invalid || _loading &&_loadingIndex == 1" (click)="saveObjective()">Save
+          <i class="fa fa-spinner fa-spin" *ngIf="this._loading &&_loadingIndex == 1"></i>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,187 @@
+<div class="row">
+  <div class="col-xs-12 col-sm-12 col-md-12">
+    <form [formGroup]="_learningPlanForm">
+      <div class="form-group"
+        [ngClass]="{ 'has-error': this.f.skillsPerformance.touched && this.f.skillsPerformance.invalid && this.canActionLearningPlan}">
+        <label class="control-label" for="txtGap">Skills/Performance Gap<sd-required>
+          </sd-required>:</label>
+        <textarea rows="2" cols="50" class="form-control" placeholder="Skills/Performance Gap"
+          formControlName="skillsPerformance" [readOnly]="!canActionLearningPlan"></textarea>
+        <sd-control-message [control]="this.f.skillsPerformance"></sd-control-message>
+      </div>
+      <div class="form-group"
+        [ngClass]="{ 'has-error': this.f.outcomeExpected.touched && this.f.outcomeExpected.invalid && this.canActionLearningPlan }">
+        <label class="control-label" for="txtOutcome">Outcome Expected<sd-required>
+          </sd-required>:</label>
+        <textarea rows="2" cols="50" class="form-control" placeholder="Outcome Expected"
+          formControlName="outcomeExpected" [readOnly]="!canActionLearningPlan"></textarea>
+        <sd-control-message [control]="this.f.outcomeExpected"></sd-control-message>
+      </div>
+      <div class="form-group"
+        [ngClass]="{ 'has-error': this.f.trainingDevelopment.touched && this.f.trainingDevelopment.invalid && this.canActionLearningPlan }">
+        <label class="control-label" for="txtDevelopmentActivity">Suggested Training and/or Development
+          Activity<sd-required>
+          </sd-required>:</label>
+        <textarea rows="2" cols="50" class="form-control" placeholder="Suggested Training and/or Development Activity"
+          formControlName="trainingDevelopment" [readOnly]="!this.canActionLearningPlan"></textarea>
+        <sd-control-message [control]="this.f.trainingDevelopment"></sd-control-message>
+      </div>
+
+      <div class="row">
+        <div class="col-xs-6 col-sm-6 col-md-6">
+          <div class="form-group"
+            [ngClass]="{ 'has-error': this.f.modeOfdelivery.touched && this.f.modeOfdelivery.invalid && this.canActionLearningPlan }">
+            <label class="control-label" for="txtDeliveryMode">Suggested Mode of Delivery<sd-required>
+              </sd-required>:</label>
+            <select formControlName="modeOfdelivery" class="form-control" class="form-control">
+              <option value="null" [disabled]="true">Select Suggested Mode of Delivery</option>
+              <option value="WSP" [disabled]="!this.canActionLearningPlan">WSP</option>
+              <option value="External" [disabled]="!this.canActionLearningPlan">External</option>
+            </select>
+            <sd-control-message [control]="this.f.modeOfdelivery"></sd-control-message>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-xs-6 col-sm-6 col-md-6">
+          <div class="form-group"
+            [ngClass]="{ 'has-error': this.f.startDate.touched && this.f.startDate.invalid && this.canActionLearningPlan }">
+            <label class="control-label" for="txtStart">Suggested Time Frame - Start (yyyy-mm-dd)<sd-required>
+              </sd-required>:</label>
+            <my-date-picker name="mydate" [options]="myDatePickerOptions" formControlName="startDate">
+            </my-date-picker>
+          </div>
+          <sd-control-message [control]="this.f.startDate"></sd-control-message>
+        </div>
+        <div class="col-xs-6 col-sm-6 col-md-6">
+          <div class="form-group"
+            [ngClass]="{ 'has-error': this.f.endDate.touched && this.f.endDate.invalid && this.canActionLearningPlan }">
+            <label class="control-label" for="txtEnd">Suggested Time Frame - End (yyyy-mm-dd)<sd-required>
+              </sd-required>:</label>
+            <my-date-picker name="mydate" [options]="myDatePickerOptions" formControlName="endDate">
+            </my-date-picker>
+          </div>
+          <sd-control-message [control]="this.f.endDate"></sd-control-message>
+        </div>
+      </div>
+
+      <div class="form-group"
+        [ngClass]="{ 'has-error': this.f.opportunityCreated.touched && this.f.opportunityCreated.invalid && this.canActionLearningPlan }">
+        <label class="control-label" for="txtSkillsDevelopment">Work Opportunity Created To Practise
+          Skills/Development<sd-required>
+          </sd-required>:</label>
+        <textarea rows="2" cols="50" class="form-control"
+          placeholder="Work Opportunity Created To Practise Skills/Development" formControlName="opportunityCreated"
+          [readOnly]="!this.canActionLearningPlan"></textarea>
+        <sd-control-message [control]="this.f.opportunityCreated"></sd-control-message>
+      </div>
+      <div class="form-group"
+        [ngClass]="{ 'has-error': this.f.supportPerson.touched && this.f.supportPerson.invalid && this.canActionLearningPlan }">
+        <label class="control-label" for="txtSupportPerson">Support Person<sd-required>
+          </sd-required>:</label>
+        <input type="text" class="form-control" placeholder="Support Person" formControlName="supportPerson"
+          [readOnly]="!this.canActionLearningPlan" />
+        <sd-control-message [control]="this.f.supportPerson"></sd-control-message>
+      </div>
+      <div class="form-group">
+        <button type="button" *ngIf="canActionLearningPlan" class="btn btn-primary" (click)="saveLearningPlan()"
+          [disabled]="this._learningPlanForm.invalid || this._loading">
+          Save<i class="fa fa-spinner fa-spin" *ngIf="_loading && _loadingIndex == 1"></i>
+        </button>
+        <button class="btn btn-danger" *ngIf="canActionLearningPlan" [disabled]="_loading" (click)="clear()">Clear</button>
+      </div>
+    </form>
+  </div>
+</div>
+<div class="row">
+  <div class="col-xs-12 col-sm-12 col-md-12">
+    <div class="table-responsive">
+      <table class="table row-bordered">
+        <thead class="bg-grey">
+          <tr>
+            <th>Skills/Performance Gap</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let learningPlan of _learningPlans">
+            <td>
+              {{ learningPlan.skillsPerformanceGap }}
+            </td>
+            <td>
+              <button class="btn text-primary" title="View" (click)="viewLearningPlan(learningPlan)"><i
+                  class="fa fa-eye" aria-hidden="true" data-target="#mdlLEarningPlan" data-toggle="modal"
+                  data-backdrop="static" data-keyboard="false"></i></button>
+              <button class="btn text-primary" title="Edit" (click)="editLearningPlan(learningPlan)"
+                *ngIf="canActionLearningPlan">
+                <i class="fa fa-pencil-square-o" aria-hidden="true"></i></button>
+              <button class="btn text-danger" title="Delete" *ngIf="canActionLearningPlan"
+                (click)="deleteLearningPlan(learningPlan.learningPlanId)">
+                <i class="fa fa-trash" aria-hidden="true" *ngIf="!_loading"></i>
+                <i class="fa fa-spinner fa-spin" aria-hidden="true" *ngIf="_loading && _loadingIndex == 2"></i>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<div id="mdlLEarningPlan" class="modal fade" role="dialog">
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Learning Plan</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="table-responsive">
+          <table class="table table-bordered" *ngIf="_learningPlan != null">
+            <tr>
+              <th role="col" class="bg-grey">Skills/Performance
+                Gap:</th>
+              <td>{{
+                _learningPlan.skillsPerformanceGap }}</td>
+            </tr>
+            <tr>
+              <th role="col" class="bg-grey">Outcome
+                Expected:</th>
+              <td>{{ _learningPlan.outcomeExpected }}</td>
+            </tr>
+            <tr>
+              <th role="col" class="bg-grey">Suggested
+                Training and/or Development Activity:</th>
+              <td>{{ _learningPlan.trainingDevelopmentActivity }}</td>
+            </tr>
+            <tr>
+              <th role="col" class="bg-grey">Suggested Mode
+                of Delivery:</th>
+              <td>{{_learningPlan.modeOfDelivery }}</td>
+            </tr>
+            <tr>
+              <th role="col" class="bg-grey">Time Frame:</th>
+              <td>{{
+                _learningPlan.startDate | date }} <strong>TO</strong>
+                {{ _learningPlan.endDate | date }}</td>
+            </tr>
+            <tr>
+              <th role="col" class="bg-grey">Opportunity Created To Practise Skills/Development:</th>
+              <td>{{
+                _learningPlan.opportunityCreated }}</td>
+            </tr>
+            <tr>
+              <th role="col" class="bg-grey">Support Person:</th>
+              <td>{{ _learningPlan.supportPerson }}</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger" data-dismiss="modal" (click)="clear()">
+          Close</button>
+      </div>
+    </div>
+  </div>
+</div>

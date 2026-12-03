@@ -1,0 +1,48 @@
+<sd-message [message]="_message"></sd-message>
+<form [formGroup]="registerForm">
+  <div class="form-group" [ngClass]="{'has-error': this.f.serviceNumber.touched && this.f.serviceNumber.invalid}">
+    <input type="text" name="regServiceNo" id="regServirceNumber" class="form-control input-sm"
+      placeholder="Service Number" formControlName="serviceNumber">
+    <div *ngIf="this.f.serviceNumber.touched && this.f.serviceNumber.invalid">
+      <div class="text-danger" *ngIf="this.f.serviceNumber.errors.required">Service number is required.</div>
+    </div>
+  </div>
+  <div class="form-group" [ngClass]="{'has-error': this.f.email.touched && this.f.email.invalid }">
+    <input type="email" name="email" id="regEmail" class="form-control input-sm" placeholder="Email Address"
+      formControlName="email">
+    <div *ngIf="this.f.email.touched && this.f.email.invalid">
+      <div class="text-danger" *ngIf="this.f.email.errors.required">Email is required.</div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-xs-6 col-sm-6 col-md-6">
+      <div class="form-group" [ngClass]="{'has-error': this.f.password.touched && this.f.password.invalid}">
+        <input type="password" name="regPassword" id="regPassword" class="form-control input-sm" placeholder="Password"
+          formControlName="password">
+        <div *ngIf="this.f.password.touched && this.f.password.invalid">
+          <div class="text-danger" *ngIf="this.f.password.errors.required">Password is required.</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-xs-6 col-sm-6 col-md-6">
+      <div class="form-group"
+        [ngClass]="{'has-error': this.f.confirmPassword.touched && this.f.confirmPassword.invalid}">
+        <input type="password" name="passwordConfirmation" id="passwordConfirmation" class="form-control input-sm"
+          placeholder="Confirm Password" formControlName="confirmPassword">
+        <div *ngIf="this.f.confirmPassword.touched && this.f.confirmPassword.invalid">
+          <div class="text-danger" *ngIf="this.f.confirmPassword.invalid && this.f.confirmPassword.errors.mustMatch">
+            Passwords
+            must match</div>
+          <div class="text-danger" *ngIf="this.f.confirmPassword.errors.required">Confirm password</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="form-group">
+    <button type="submit" id="btnRegister" class="btn btn-success btn-block"
+      [disabled]="registerForm.invalid || _loading" (click)="register()">
+      Register
+      <i class="fa fa-spinner fa-spin" *ngIf="_loading"></i>
+    </button>
+  </div>
+</form>

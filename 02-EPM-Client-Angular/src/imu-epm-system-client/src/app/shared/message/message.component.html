@@ -1,0 +1,29 @@
+<div class="alert alert-dismissible alert-danger" *ngIf="message !== null && message.messageType == 1">
+  <button type="button" class="close" (click)="dismiss()">&times;</button>
+  <span *ngIf="message.multiple === false">{{ message.message }}</span>
+  <span *ngIf="message.multiple === true && message.messages !== null">Please attend to the following issue(s):</span>
+  <ul *ngIf="message.multiple === true && message.messages !== null">
+    <li *ngFor="let msg of message.messages">{{ msg }}</li>
+  </ul>
+</div>
+<div class="alert alert-dismissible alert-information" *ngIf="message !== null && message.messageType == 2">
+  <button type="button" class="close" (click)="dismiss()">&times;</button>
+  <span *ngIf="message.multiple === false">{{ message.message }}</span>
+  <ul *ngIf="message.multiple === true && message.messages !== null">
+    <li *ngFor="let msg of message.messages">{{ msg }}</li>
+  </ul>
+</div>
+<div class="alert alert-dismissible alert-success" *ngIf="message !== null && message.messageType == 3">
+  <button type="button" class="close" (click)="dismiss()">&times;</button>
+  <span *ngIf="message.multiple === false">{{ message.message }}</span>
+  <ul *ngIf="message.multiple === true && message.messages !== null">
+    <li *ngFor="let msg of message.messages">{{ msg }}</li>
+  </ul>
+</div>
+<div class="alert alert-dismissible alert-warning" *ngIf="message !== null && message.messageType == 4">
+  <button type="button" class="close" (click)="dismiss()">&times;</button>
+  <span *ngIf="message.multiple === false">{{ message.message }}</span>
+  <ul *ngIf="message.multiple === true && message.messages !== null">
+    <li *ngFor="let msg of message.messages">{{ msg }}</li>
+  </ul>
+</div>

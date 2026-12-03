@@ -1,0 +1,4 @@
+<div class="jumbotron" *ngIf="this._isActive != null" [ngClass]="this._isActive ? 'alert-success': 'alert-danger'">
+  <h2 *ngIf="this._isActive == true">Your account has been activated. To proceed click Sign in</h2>
+  <h2 *ngIf="this._isActive == false">Unable to activate your account please contact HC Support.</h2>
+</div>

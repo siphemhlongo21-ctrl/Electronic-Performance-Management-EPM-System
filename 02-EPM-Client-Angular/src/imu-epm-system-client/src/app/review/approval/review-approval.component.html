@@ -1,0 +1,312 @@
+<div class="alert alert-danger" *ngIf="planLocked">
+  <p>This review is not actionable.</p>
+</div>
+<sd-message [message]="_message"></sd-message>
+<div class="row" *ngIf="_loading && _loadingIndex == 0">
+  <div class="col-xs-12 col-sm-12 col-md-12">
+    <i class="fa fa-spinner fa-spin"></i>
+  </div>
+</div>
+<div class="row">
+  <div class="col-xs-12 col-sm-12 col-md-12">
+    <div class="panel panel-info">
+      <div class="panel-heading"><strong>Objectives</strong></div>
+      <div class="panel-body">
+        <div class="table-responsive" *ngIf="this._objective">
+          <table class="table table-bordered">
+            <tr>
+              <th role="col" class="bg-grey">Department Objective</th>
+              <td>{{ this._objective.departmentObjective }}</td>
+            </tr>
+            <tr>
+              <th role="col" class="bg-grey">Job Objective</th>
+              <td> {{ this._objective.jobObjective }}</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row">
+  <div class="col-xs-12 col-sm-12 col-md-12">
+    <div class="panel panel-info">
+      <div class="panel-heading"><strong>Key Performance Areas</strong></div>
+      <div class="panel-body">
+        <div class="table-responsive" *ngIf="this._keyPerformanceAreas && this._keyPerformanceAreas.length > 0">
+          <table class="table row-bordered">
+            <thead class="bg-grey">
+              <tr>
+                <th>Key Performance Area</th>
+                <th>KPA Weighting</th>
+                <th>Key Perfomance Indicators</th>
+                <th>Manager Comments</th>
+                <th *ngIf="this._reviewType > 2">Moderator Comments</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let reveiwKpa of _keyPerformanceAreas">
+                <td>
+                  {{ reveiwKpa.keyPerformanceArea }}
+                </td>
+                <td>{{ reveiwKpa.weighting }}</td>
+                <td>
+                  <table class="table row-bordered">
+                    <thead>
+                      <tr>
+                        <th>Indicator</th>
+                        <th>Weighting</th>
+                        <th>Midterm Score</th>
+                        <th>Midterm Weighted Score</th>
+                        <th *ngIf="this._reviewType > 1">Final Score</th>
+                        <th *ngIf="this._reviewType > 1">Final Weighted Score</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let reviewIndicator of reveiwKpa.reviewIndicators">
+                        <td>{{reviewIndicator.indicator}}</td>
+                        <td>{{reviewIndicator.weighting}}</td>
+                        <td>{{reviewIndicator.midTermScore}}</td>
+                        <td>{{reviewIndicator.midTermWeightedScore | number : '1.2'}}</td>
+                        <td *ngIf="this._reviewType > 1">{{reviewIndicator.finalScore}}</td>
+                        <td *ngIf="this._reviewType > 1">{{reviewIndicator.finalWeightedScore | number : '1.2'}}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </td>
+                <td>{{ reveiwKpa.managerComment }}</td>
+                <td *ngIf="this._reviewType > 2">{{ reveiwKpa.moderatorComment }}</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td><strong>Totals</strong></td>
+                <td><strong>{{ this._totalWeighting }}</strong></td>
+                <td>
+                  <label *ngIf="this._totalMidtermScore > 0"> <strong>Total Midterm Score: {{ this._totalMidtermScore | number : '1.2'}}</strong></label>&nbsp;
+                  <label *ngIf="this._totalFinalScore > 0 && this._reviewType > 1"><strong>Total Final Score: {{ this._totalFinalScore | number : '1.2'}}</strong></label>
+                </td>
+                <td></td>
+                <td *ngIf="this._reviewType > 2"></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row">
+  <div class="col-xs-12 col-sm-12 col-md-12">
+    <div class="panel panel-info">
+      <div class="panel-heading"><strong>Competencies</strong></div>
+      <div class="panel-body">
+        <div class="table-responsive">
+          <table class="table row-bordered" *ngIf="this._competencies && this._competencies.length > 0">
+            <thead class="bg-grey">
+              <tr>
+                <th scope="col">Competency</th>
+                <th>Performance Standards</th>
+                <th>Remarks / Achievements</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let competency of _competencies">
+                <td>{{ competency.reviewCompetency }}</td>
+                <td>{{ competency.performanceStandard }}</td>
+                <td>{{ competency.remark }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row">
+  <div class="col-xs-12 col-sm-12 col-md-12">
+    <div class="panel panel-info">
+      <div class="panel-heading"><strong>Learning Plans</strong></div>
+      <div class="panel-body">
+        <div class="table-responsive">
+          <table class="table row-bordered" *ngIf="this._learningPlans && this._learningPlans.length > 0">
+            <thead class="bg-grey">
+              <tr>
+                <th>Skills/Performance Gap</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let learningPlan of _learningPlans">
+                <td>
+                  {{ learningPlan.skillsPerformanceGap }}
+                </td>
+                <td>
+                  <button class="btn"><i class="fa fa-eye" aria-hidden="true" (click)="viewLearningPlan(learningPlan)"
+                      data-target="#mdlLEarningPlan" data-toggle="modal"></i></button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row">
+  <div class="col-xs-12 col-sm-12 col-md-12">
+    <div class="panel panel-info">
+      <div class="panel-heading"><strong>Review Files</strong></div>
+      <div class="panel-body">
+        <div class="table-responsive">
+          <table class="table row-bordered" style="width: 100%;" datatable [dtOptions]="_dtOptions">
+            <thead class="bg-grey">
+              <tr>
+                <th>Title</th>
+                <th>File Type</th>
+                <th>Added By</th>
+                <th>Date Added</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let uploadedFile of this._uploadedFiles">
+                <td>
+                  {{ uploadedFile.title }}
+                </td>
+                <td>
+                  {{ uploadedFile.fileTypeDescription }}
+                </td>
+                <td>
+                  {{ uploadedFile.addedBy }}
+                </td>
+                <td>
+                  {{ uploadedFile.dateAdded }}
+                </td>
+                <td>
+                  <button class="btn" (click)="downloadFile(uploadedFile.reviewFileId)"><i class="fa fa-download"
+                      aria-hidden="true"></i></button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="mdlLEarningPlan" class="modal fade" role="dialog">
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Learning Plan</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="table-responsive">
+          <table class="table table-bordered" *ngIf="_selectedlearningPlan">
+            <tr>
+              <th role="col" class="bg-grey">Skills/Performance
+                Gap:</th>
+              <td>{{
+                _selectedlearningPlan.skillsPerformanceGap }}</td>
+            </tr>
+            <tr>
+              <th role="col" class="bg-grey">Outcome
+                Expected:</th>
+              <td>{{ _selectedlearningPlan.outcomeExpected }}</td>
+            </tr>
+            <tr>
+              <th role="col" class="bg-grey">Suggested
+                Training and/or Development Activity:</th>
+              <td>{{ _selectedlearningPlan.trainingDevelopmentActivity }}</td>
+            </tr>
+            <tr>
+              <th role="col" class="bg-grey">Suggested Mode
+                of Delivery:</th>
+              <td>{{_selectedlearningPlan.modeOfDelivery }}</td>
+            </tr>
+            <tr>
+              <th role="col" class="bg-grey">Time Frame:</th>
+              <td>{{
+                _selectedlearningPlan.startDate}} <strong>TO</strong>
+                {{ _selectedlearningPlan.endDate}}</td>
+            </tr>
+            <tr>
+              <th role="col" class="bg-grey">Opportunity Created To Practise Skills/Development:</th>
+              <td>{{
+                _selectedlearningPlan.opportunityCreated }}</td>
+            </tr>
+            <tr>
+              <th role="col" class="bg-grey">Support Person:</th>
+              <td>{{ _selectedlearningPlan.supportPerson }}</td>
+            </tr>
+            <tr>
+              <th role="col" class="bg-grey"></th>
+              <td></td>
+            </tr>
+          </table>
+        </div>
+
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger" data-dismiss="modal">
+          Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="mdlRejectPlan" class="modal fade" role="dialog">
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Plan Rejection</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <sd-message [message]="_popUpMessage"></sd-message>
+        <form [formGroup]="_approvalFormGroup">
+          <div class="form-group">
+            <label>Comment<sd-required></sd-required>:</label>
+            <textarea class="form-control" rows="3" cols="20" placeholder="Comment"
+              [ngClass]="{ 'is-invalid': this.f.rejectionComment.touched && this.f.rejectionComment.invalid }"
+              formControlName="rejectionComment"></textarea>
+            <sd-control-message [control]="this.f.rejectionComment"></sd-control-message>
+          </div>
+          <div class="for-group">
+            <button class="btn btn-primary"
+              [disabled]="this._approvalFormGroup.invalid || _loading && _loadingIndex == 1" (click)="rejectPlan()"
+              data-dismiss="modal"><i class="fa fa-spinner fa-spin" *ngIf="_loading && _loadingIndex == 1"></i>Reject
+            </button>
+          </div>
+        </form>
+
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger" (click)="closeRejectionPopUp()" data-dismiss="modal">
+          Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row" *ngIf="canBeApproved">
+  <div class="col-xs-12 col-sm-12 col-md-12">
+    <div class="form-group">
+      <button class="btn btn-primary" (click)="signOffPlan()" [disabled]="_loading && _loadingIndex == 2">
+        <i class="fa fa-spinner fa-spin" *ngIf="_loading && _loadingIndex == 2"></i>Approve Plan
+      </button>
+      <button class="btn btn-danger" data-target="#mdlRejectPlan" data-toggle="modal" data-backdrop="static"
+        data-keyboard="false" (click)="dismissAllMessages()">Reject Plan
+      </button>
+      <button class="btn btn-primary" (click)="printPlan()">
+        Print Review
+        <i class="fa fa-spinner fa-spin" *ngIf="this._printLoading"></i>
+      </button>
+    </div>
+  </div>
+</div>

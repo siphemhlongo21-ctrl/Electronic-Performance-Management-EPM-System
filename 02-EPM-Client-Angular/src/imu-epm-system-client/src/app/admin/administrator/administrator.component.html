@@ -1,0 +1,50 @@
+<sd-message [message]="_message"></sd-message>
+<sd-employee-search [clearSubject]="clearEmployeeSubject" (message)="onMessage($event)"
+  (employee)="onFoundEmployee($event)">
+</sd-employee-search>
+<sd-employee-details [employee]="_selectedEmployee"></sd-employee-details>
+<div class="row">
+  <div class="col-xs-12 col-sm-12 col-md-12" *ngIf="canAddUserToAdmin">
+    <div class="form-group">
+      <button class="btn btn-primary" (click)="addUserToAdmin()" *ngIf="this._selectedEmployee != null"
+        [disabled]="_loading && _loadingIndex == -1">
+        <i class="fa fa-spinner fa-spin" *ngIf="_loading && _loadingIndex == -1"></i> Add To Administrators
+      </button>
+    </div>
+  </div>
+</div>
+<table class="table row-bordered">
+  <thead class="bg-grey">
+    <tr>
+      <th> Service Number</th>
+      <th> Full Name</th>
+      <th>Department</th>
+      <th>Designation</th>
+      <th>Task Grade</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let administrator of this._administrators; let i = index;">
+      <td>{{ administrator.serviceNumber | titlecase }}</td>
+      <td>{{ administrator.fullName | titlecase }}</td>
+      <td>{{ administrator.department | titlecase }}</td>
+      <td>{{ administrator.designation | titlecase }}</td>
+      <td>{{ administrator.taskGrade | titlecase }}</td>
+      <td>
+        <button class="btn text-danger" *ngIf="canDeleteAdministrator" [disabled]="_loading && _loadingIndex == i"
+          (click)="removeAdmin(administrator.serviceNumber, i)">
+          <i class="fa fa-trash" aria-hidden="true" *ngIf="_loadingIndex != i"></i>
+          <i class="fa fa-spinner fa-spin" aria-hidden="true" *ngIf="_loading && _loadingIndex == i"></i>
+        </button>
+      </td>
+    </tr>
+  </tbody>
+  <tfoot *ngIf="_loading && _loadingIndex == 0">
+    <tr>
+      <td>
+        <i class="fa fa-spinner fa-spin"></i>
+      </td>
+    </tr>
+  </tfoot>
+</table>

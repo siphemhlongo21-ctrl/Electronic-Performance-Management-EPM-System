@@ -1,0 +1,2300 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="IMU.EPM.System.Data.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Client">
+          <Key>
+            <PropertyRef Name="ClientKeyId" />
+          </Key>
+          <Property Name="ClientKeyId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ClientId" Type="nvarchar" MaxLength="500" Nullable="false" />
+          <Property Name="ClientSecret" Type="nvarchar" MaxLength="500" Nullable="false" />
+          <Property Name="ClientName" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Active" Type="bit" Nullable="false" />
+          <Property Name="RefreshTokenLifetime" Type="int" Nullable="false" />
+          <Property Name="AllowedOrigin" Type="nvarchar" MaxLength="500" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CommentType">
+          <Key>
+            <PropertyRef Name="CommentTypeId" />
+          </Key>
+          <Property Name="CommentTypeId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Description" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="EnumDescription" Type="varchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Competency">
+          <Key>
+            <PropertyRef Name="CompetencyId" />
+          </Key>
+          <Property Name="CompetencyId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ReviewCompetency" Type="varchar" MaxLength="2000" Nullable="false" />
+          <Property Name="PerformanceStandard" Type="varchar" MaxLength="2000" Nullable="false" />
+          <Property Name="Remark" Type="varchar" MaxLength="2000" Nullable="false" />
+          <Property Name="AddedByServiceNumber" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="DateAdded" Type="datetime" Nullable="false" />
+          <Property Name="ReviewId" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CompletedProcess">
+          <Key>
+            <PropertyRef Name="CompletedProcessId" />
+          </Key>
+          <Property Name="CompletedProcessId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ProcessTypeId" Type="int" Nullable="false" />
+          <Property Name="NotificationStateId" Type="int" Nullable="false" />
+          <Property Name="ReviewPeriodId" Type="int" Nullable="false" />
+          <Property Name="Message" Type="varchar(max)" />
+          <Property Name="LastUpdated" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="EpmRole">
+          <Key>
+            <PropertyRef Name="EpmRoleId" />
+          </Key>
+          <Property Name="EpmRoleId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Description" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="EnumDescription" Type="varchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="EpmUser">
+          <Key>
+            <PropertyRef Name="UserId" />
+          </Key>
+          <Property Name="UserId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ServiceNumber" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="PasswordHash" Type="varchar(max)" Nullable="false" />
+          <Property Name="IsActive" Type="bit" Nullable="false" />
+          <Property Name="PasswordChangeDate" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="EpmUserPasswordHistory">
+          <Key>
+            <PropertyRef Name="EpmUserPasswordHistoryId" />
+          </Key>
+          <Property Name="EpmUserPasswordHistoryId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UserId" Type="int" Nullable="false" />
+          <Property Name="PasswordHash" Type="varchar(max)" Nullable="false" />
+          <Property Name="DateAdded" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="EpmUserRole">
+          <Key>
+            <PropertyRef Name="EpmUserRoleId" />
+          </Key>
+          <Property Name="EpmUserRoleId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UserId" Type="int" Nullable="false" />
+          <Property Name="EpmRoleId" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="NewCommerNotification">
+          <Key>
+            <PropertyRef Name="NewCommerNotificationId" />
+          </Key>
+          <Property Name="NewCommerNotificationId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Notification" Type="varchar" MaxLength="2000" Nullable="false" />
+          <Property Name="ManagerServiceNumber" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="EmployeeServiceNumber" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="Deleted" Type="bit" Nullable="false" />
+          <Property Name="Relayed" Type="bit" Nullable="false" />
+          <Property Name="ReviewPeriodId" Type="int" Nullable="false" />
+          <Property Name="DateCreated" Type="datetime" Nullable="false" />
+          <Property Name="RelayedToServiceNumber" Type="varchar" MaxLength="10" />
+          <Property Name="DateRelayed" Type="datetime" />
+        </EntityType>
+        <EntityType Name="NotificationGroup">
+          <Key>
+            <PropertyRef Name="ServiceNumber" />
+          </Key>
+          <Property Name="ServiceNumber" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="FirstName" Type="varchar" MaxLength="40" Nullable="false" />
+          <Property Name="Surname" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="IsManager" Type="bit" />
+          <Property Name="ManagerServiceNumber" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="Email" Type="varchar" MaxLength="80" Nullable="false" />
+          <Property Name="DateEngaged" Type="date" Nullable="false" />
+          <Property Name="TaskGrade" Type="varchar" MaxLength="40" Nullable="false" />
+          <Property Name="Designation" Type="varchar" MaxLength="40" Nullable="false" />
+          <Property Name="ActiveDirectoryUsername" Type="varchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="NotificationState">
+          <Key>
+            <PropertyRef Name="NotificationStateId" />
+          </Key>
+          <Property Name="NotificationStateId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Description" Type="varchar" MaxLength="250" Nullable="false" />
+          <Property Name="EnumDescription" Type="varchar" MaxLength="250" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PlanApprovalFile">
+          <Key>
+            <PropertyRef Name="PlanApprovalFileId" />
+          </Key>
+          <Property Name="PlanApprovalFileId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ReviewId" Type="int" Nullable="false" />
+          <Property Name="PlanApprovalStageId" Type="int" Nullable="false" />
+          <Property Name="FileName" Type="varchar" MaxLength="250" Nullable="false" />
+          <Property Name="SharepointLink" Type="varchar(max)" Nullable="false" />
+          <Property Name="AddedBy" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="DateAdded" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PlanApprovalStage">
+          <Key>
+            <PropertyRef Name="PlanApprovalStageId" />
+          </Key>
+          <Property Name="PlanApprovalStageId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Description" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="EnumDescription" Type="varchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ProcessType">
+          <Key>
+            <PropertyRef Name="ProcessTypeId" />
+          </Key>
+          <Property Name="ProcessTypeId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Description" Type="varchar" MaxLength="250" Nullable="false" />
+          <Property Name="EnumDescription" Type="varchar" MaxLength="250" Nullable="false" />
+        </EntityType>
+        <EntityType Name="RedirectUri">
+          <Key>
+            <PropertyRef Name="RedirectUriId" />
+          </Key>
+          <Property Name="RedirectUriId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ClientId" Type="nvarchar" MaxLength="500" Nullable="false" />
+          <Property Name="Uri" Type="nvarchar" MaxLength="500" Nullable="false" />
+        </EntityType>
+        <EntityType Name="RefreshToken">
+          <Key>
+            <PropertyRef Name="RefreshTokenId" />
+          </Key>
+          <Property Name="RefreshTokenId" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="UserName" Type="nvarchar" MaxLength="500" Nullable="false" />
+          <Property Name="ClientId" Type="nvarchar" MaxLength="500" Nullable="false" />
+          <Property Name="IssuedTime" Type="datetime" />
+          <Property Name="ExpiryTime" Type="datetime" />
+          <Property Name="ProtectedTicket" Type="nvarchar" MaxLength="500" />
+        </EntityType>
+        <EntityType Name="Review">
+          <Key>
+            <PropertyRef Name="ReviewId" />
+          </Key>
+          <Property Name="ReviewId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ReviewPeriodId" Type="int" Nullable="false" />
+          <Property Name="ServiceNumber" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="ManagerServiceNumber" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="ModeratorServiceNumber" Type="varchar" MaxLength="10" />
+          <Property Name="ReviewStatusId" Type="int" Nullable="false" />
+          <Property Name="IsLocked" Type="bit" Nullable="false" />
+          <Property Name="DateCreated" Type="datetime" Nullable="false" />
+          <Property Name="AddedByServiceNumber" Type="varchar" MaxLength="10" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ReviewApproval">
+          <Key>
+            <PropertyRef Name="ReviewApprovalId" />
+          </Key>
+          <Property Name="ReviewApprovalId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ReviewId" Type="int" Nullable="false" />
+          <Property Name="ReviewStatusId" Type="int" Nullable="false" />
+          <Property Name="Approved" Type="bit" Nullable="false" />
+          <Property Name="DateOfApproval" Type="datetime" Nullable="false" />
+          <Property Name="ApproverServiceNumber" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="Comment" Type="varchar" MaxLength="2000" />
+        </EntityType>
+        <EntityType Name="ReviewComment">
+          <Key>
+            <PropertyRef Name="CommentId" />
+          </Key>
+          <Property Name="CommentId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CommentIdentifier" Type="int" Nullable="false" />
+          <Property Name="Comment" Type="varchar" MaxLength="2000" Nullable="false" />
+          <Property Name="CommentTypeId" Type="int" Nullable="false" />
+          <Property Name="CommentedByServiceNumber" Type="varchar" MaxLength="10" />
+          <Property Name="CommentDate" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ReviewDelegation">
+          <Key>
+            <PropertyRef Name="DelegationId" />
+          </Key>
+          <Property Name="DelegationId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ReviewDelegationTypeId" Type="int" Nullable="false" />
+          <Property Name="ReviewPeriodId" Type="int" Nullable="false" />
+          <Property Name="ManagerServiceNumber" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="DelegateeServiceNumber" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="AddedByServiceNumber" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="StartDate" Type="datetime" Nullable="false" />
+          <Property Name="EndDate" Type="datetime" Nullable="false" />
+          <Property Name="LastUpdated" Type="datetime" Nullable="false" />
+          <Property Name="DateAdded" Type="datetime" Nullable="false" />
+          <Property Name="IsActive" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ReviewDelegationType">
+          <Key>
+            <PropertyRef Name="ReviewDelegationTypeId" />
+          </Key>
+          <Property Name="ReviewDelegationTypeId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Description" Type="varchar" MaxLength="250" Nullable="false" />
+          <Property Name="EnumDescription" Type="varchar" MaxLength="250" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ReviewException">
+          <Key>
+            <PropertyRef Name="ReviewExceptionId" />
+          </Key>
+          <Property Name="ReviewExceptionId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ExceptionServiceNumber" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="AddedByServiceNumber" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="DateAdded" Type="datetime" Nullable="false" />
+          <Property Name="ExceptionStartDate" Type="date" Nullable="false" />
+          <Property Name="ExceptionEndDate" Type="date" Nullable="false" />
+          <Property Name="ReviewPeriodId" Type="int" Nullable="false" />
+          <Property Name="ReviewExceptionTypeId" Type="int" Nullable="false" />
+          <Property Name="IsDeleted" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ReviewExceptionType">
+          <Key>
+            <PropertyRef Name="ReviewExceptionTypeId" />
+          </Key>
+          <Property Name="ReviewExceptionTypeId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Description" Type="varchar" MaxLength="250" Nullable="false" />
+          <Property Name="EnumDescription" Type="varchar" MaxLength="250" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ReviewFile">
+          <Key>
+            <PropertyRef Name="ReviewFileId" />
+          </Key>
+          <Property Name="ReviewFileId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ReviewId" Type="int" Nullable="false" />
+          <Property Name="ReviewFileTypeId" Type="int" Nullable="false" />
+          <Property Name="Title" Type="varchar" MaxLength="250" Nullable="false" />
+          <Property Name="FileName" Type="varchar" MaxLength="250" Nullable="false" />
+          <Property Name="AddedBy" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="SharepointLink" Type="varchar(max)" Nullable="false" />
+          <Property Name="DateAdded" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ReviewFileType">
+          <Key>
+            <PropertyRef Name="ReviewFileTypeId" />
+          </Key>
+          <Property Name="ReviewFileTypeId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Description" Type="varchar" MaxLength="100" />
+          <Property Name="EnumDescription" Type="varchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="ReviewFileUploadLink">
+          <Key>
+            <PropertyRef Name="ReviewFileUploadLinkId" />
+          </Key>
+          <Property Name="ReviewFileUploadLinkId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ReviewId" Type="int" Nullable="false" />
+          <Property Name="Title" Type="varchar" MaxLength="250" Nullable="false" />
+          <Property Name="Link" Type="varchar" MaxLength="2000" Nullable="false" />
+          <Property Name="ReviewFileTypeId" Type="int" Nullable="false" />
+          <Property Name="AddedBy" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="DateAdded" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ReviewIndicator">
+          <Key>
+            <PropertyRef Name="ReviewIndicatorId" />
+          </Key>
+          <Property Name="ReviewIndicatorId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ReviewKeyPerformanceAreaId" Type="int" Nullable="false" />
+          <Property Name="Indicator" Type="varchar(max)" Nullable="false" />
+          <Property Name="Weighting" Type="int" Nullable="false" />
+          <Property Name="MidTermScore" Type="int" />
+          <Property Name="MidTermWeightedScore" Type="decimal" Precision="3" Scale="2" />
+          <Property Name="FinalScore" Type="int" />
+          <Property Name="FinalWeightedScore" Type="decimal" Precision="3" Scale="2" />
+          <Property Name="AddedByServiceNumber" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="DateAdded" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ReviewKeyPerformanceArea">
+          <Key>
+            <PropertyRef Name="ReviewKeyPerformanceAreaId" />
+          </Key>
+          <Property Name="ReviewKeyPerformanceAreaId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ReviewId" Type="int" Nullable="false" />
+          <Property Name="KeyPerformanceArea" Type="varchar(max)" Nullable="false" />
+          <Property Name="ManagerComment" Type="varchar(max)" />
+          <Property Name="ModeratorComment" Type="varchar(max)" />
+          <Property Name="AddedByServiceNumber" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="DateAdded" Type="datetime" Nullable="false" />
+          <Property Name="Weighting" Type="int" />
+        </EntityType>
+        <EntityType Name="ReviewLearningPlan">
+          <Key>
+            <PropertyRef Name="LearningPlanId" />
+          </Key>
+          <Property Name="LearningPlanId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="SkillsPerformanceGap" Type="varchar" MaxLength="2000" Nullable="false" />
+          <Property Name="OutcomeExpected" Type="varchar" MaxLength="2000" Nullable="false" />
+          <Property Name="TrainingDevelopmentActivity" Type="varchar" MaxLength="2000" Nullable="false" />
+          <Property Name="ModeOfDelivery" Type="varchar" MaxLength="2000" Nullable="false" />
+          <Property Name="StartDate" Type="date" Nullable="false" />
+          <Property Name="EndDate" Type="date" Nullable="false" />
+          <Property Name="OpportunityCreated" Type="varchar" MaxLength="2000" Nullable="false" />
+          <Property Name="SupportPerson" Type="varchar" MaxLength="2000" Nullable="false" />
+          <Property Name="AddedByServiceNumber" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="DateAdded" Type="datetime" Nullable="false" />
+          <Property Name="ReviewId" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ReviewLink">
+          <Key>
+            <PropertyRef Name="ReviewLinkId" />
+          </Key>
+          <Property Name="ReviewLinkId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="LockedReviewId" Type="int" Nullable="false" />
+          <Property Name="CloneReviewId" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ReviewObjective">
+          <Key>
+            <PropertyRef Name="ReviewObjectiveId" />
+          </Key>
+          <Property Name="ReviewObjectiveId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="DepartmentObjective" Type="varchar" MaxLength="2000" Nullable="false" />
+          <Property Name="JobObjective" Type="varchar" MaxLength="2000" Nullable="false" />
+          <Property Name="AddedByServiceNumber" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="DateAdded" Type="datetime" Nullable="false" />
+          <Property Name="ReviewId" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ReviewPeriod">
+          <Key>
+            <PropertyRef Name="ReviewPeriodId" />
+          </Key>
+          <Property Name="ReviewPeriodId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Period" Type="varchar" MaxLength="9" Nullable="false" />
+          <Property Name="PlanCreationStartDate" Type="date" Nullable="false" />
+          <Property Name="PlanCreationEndDate" Type="date" Nullable="false" />
+          <Property Name="MidTermReviewStartDate" Type="date" Nullable="false" />
+          <Property Name="MidTermReviewEndDate" Type="date" Nullable="false" />
+          <Property Name="FinalReviewStartDate" Type="date" Nullable="false" />
+          <Property Name="FinalReviewEndDate" Type="date" Nullable="false" />
+          <Property Name="AddedByServiceNumber" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="DateAdded" Type="datetime" Nullable="false" />
+          <Property Name="Active" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ReviewStatus">
+          <Key>
+            <PropertyRef Name="ReviewStatusId" />
+          </Key>
+          <Property Name="ReviewStatusId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Description" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="EnumDescription" Type="varchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Schedule">
+          <Key>
+            <PropertyRef Name="ScheduleId" />
+          </Key>
+          <Property Name="ScheduleId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ServiceNumber" Type="varchar" MaxLength="10" />
+          <Property Name="ManagerServiceNumber" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="ReviewPeriodId" Type="int" Nullable="false" />
+          <Property Name="Location" Type="varchar" MaxLength="250" Nullable="false" />
+          <Property Name="Title" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Notification" Type="varchar" MaxLength="2000" Nullable="false" />
+          <Property Name="DateFrom" Type="datetime" Nullable="false" />
+          <Property Name="DateTo" Type="datetime" Nullable="false" />
+          <Property Name="DateScheduled" Type="datetime" Nullable="false" />
+          <Property Name="IsDeleted" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="SignIn">
+          <Key>
+            <PropertyRef Name="SignInId" />
+          </Key>
+          <Property Name="SignInId" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="ClientId" Type="nvarchar" MaxLength="500" Nullable="false" />
+          <Property Name="RedirectUri" Type="nvarchar(max)" />
+          <Property Name="Username" Type="nvarchar" MaxLength="500" />
+          <Property Name="PartialSignInTime" Type="datetime" Nullable="false" />
+        </EntityType>
+        <Association Name="FK__Competenc__Revie__6C190EBB">
+          <End Role="Review" Type="Self.Review" Multiplicity="1" />
+          <End Role="Competency" Type="Self.Competency" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Review">
+              <PropertyRef Name="ReviewId" />
+            </Principal>
+            <Dependent Role="Competency">
+              <PropertyRef Name="ReviewId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Completed__Notif__6D0D32F4">
+          <End Role="NotificationState" Type="Self.NotificationState" Multiplicity="1" />
+          <End Role="CompletedProcess" Type="Self.CompletedProcess" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="NotificationState">
+              <PropertyRef Name="NotificationStateId" />
+            </Principal>
+            <Dependent Role="CompletedProcess">
+              <PropertyRef Name="NotificationStateId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Completed__Proce__6E01572D">
+          <End Role="ProcessType" Type="Self.ProcessType" Multiplicity="1" />
+          <End Role="CompletedProcess" Type="Self.CompletedProcess" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ProcessType">
+              <PropertyRef Name="ProcessTypeId" />
+            </Principal>
+            <Dependent Role="CompletedProcess">
+              <PropertyRef Name="ProcessTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Completed__Revie__6EF57B66">
+          <End Role="ReviewPeriod" Type="Self.ReviewPeriod" Multiplicity="1" />
+          <End Role="CompletedProcess" Type="Self.CompletedProcess" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ReviewPeriod">
+              <PropertyRef Name="ReviewPeriodId" />
+            </Principal>
+            <Dependent Role="CompletedProcess">
+              <PropertyRef Name="ReviewPeriodId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__EpmUserPa__UserI__29221CFB">
+          <End Role="EpmUser" Type="Self.EpmUser" Multiplicity="1" />
+          <End Role="EpmUserPasswordHistory" Type="Self.EpmUserPasswordHistory" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EpmUser">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="EpmUserPasswordHistory">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__EpmUserRo__EpmRo__2BFE89A6">
+          <End Role="EpmUser" Type="Self.EpmUser" Multiplicity="1" />
+          <End Role="EpmUserRole" Type="Self.EpmUserRole" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EpmUser">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="EpmUserRole">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__EpmUserRo__EpmRo__2CF2ADDF">
+          <End Role="EpmRole" Type="Self.EpmRole" Multiplicity="1" />
+          <End Role="EpmUserRole" Type="Self.EpmUserRole" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EpmRole">
+              <PropertyRef Name="EpmRoleId" />
+            </Principal>
+            <Dependent Role="EpmUserRole">
+              <PropertyRef Name="EpmRoleId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__NewCommer__Revie__71D1E811">
+          <End Role="ReviewPeriod" Type="Self.ReviewPeriod" Multiplicity="1" />
+          <End Role="NewCommerNotification" Type="Self.NewCommerNotification" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ReviewPeriod">
+              <PropertyRef Name="ReviewPeriodId" />
+            </Principal>
+            <Dependent Role="NewCommerNotification">
+              <PropertyRef Name="ReviewPeriodId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__PlanAppro__PlanA__72C60C4A">
+          <End Role="PlanApprovalStage" Type="Self.PlanApprovalStage" Multiplicity="1" />
+          <End Role="PlanApprovalFile" Type="Self.PlanApprovalFile" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PlanApprovalStage">
+              <PropertyRef Name="PlanApprovalStageId" />
+            </Principal>
+            <Dependent Role="PlanApprovalFile">
+              <PropertyRef Name="PlanApprovalStageId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__PlanAppro__Revie__73BA3083">
+          <End Role="Review" Type="Self.Review" Multiplicity="1" />
+          <End Role="PlanApprovalFile" Type="Self.PlanApprovalFile" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Review">
+              <PropertyRef Name="ReviewId" />
+            </Principal>
+            <Dependent Role="PlanApprovalFile">
+              <PropertyRef Name="ReviewId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Review__ReviewPe__74AE54BC">
+          <End Role="ReviewPeriod" Type="Self.ReviewPeriod" Multiplicity="1" />
+          <End Role="Review" Type="Self.Review" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ReviewPeriod">
+              <PropertyRef Name="ReviewPeriodId" />
+            </Principal>
+            <Dependent Role="Review">
+              <PropertyRef Name="ReviewPeriodId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Review__ReviewSt__75A278F5">
+          <End Role="ReviewStatus" Type="Self.ReviewStatus" Multiplicity="1" />
+          <End Role="Review" Type="Self.Review" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ReviewStatus">
+              <PropertyRef Name="ReviewStatusId" />
+            </Principal>
+            <Dependent Role="Review">
+              <PropertyRef Name="ReviewStatusId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ReviewApp__Revie__76969D2E">
+          <End Role="Review" Type="Self.Review" Multiplicity="1" />
+          <End Role="ReviewApproval" Type="Self.ReviewApproval" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Review">
+              <PropertyRef Name="ReviewId" />
+            </Principal>
+            <Dependent Role="ReviewApproval">
+              <PropertyRef Name="ReviewId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ReviewApp__Revie__778AC167">
+          <End Role="ReviewStatus" Type="Self.ReviewStatus" Multiplicity="1" />
+          <End Role="ReviewApproval" Type="Self.ReviewApproval" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ReviewStatus">
+              <PropertyRef Name="ReviewStatusId" />
+            </Principal>
+            <Dependent Role="ReviewApproval">
+              <PropertyRef Name="ReviewStatusId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ReviewCom__Comme__787EE5A0">
+          <End Role="CommentType" Type="Self.CommentType" Multiplicity="1" />
+          <End Role="ReviewComment" Type="Self.ReviewComment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CommentType">
+              <PropertyRef Name="CommentTypeId" />
+            </Principal>
+            <Dependent Role="ReviewComment">
+              <PropertyRef Name="CommentTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ReviewDel__Revie__797309D9">
+          <End Role="ReviewDelegationType" Type="Self.ReviewDelegationType" Multiplicity="1" />
+          <End Role="ReviewDelegation" Type="Self.ReviewDelegation" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ReviewDelegationType">
+              <PropertyRef Name="ReviewDelegationTypeId" />
+            </Principal>
+            <Dependent Role="ReviewDelegation">
+              <PropertyRef Name="ReviewDelegationTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ReviewDel__Revie__7A672E12">
+          <End Role="ReviewPeriod" Type="Self.ReviewPeriod" Multiplicity="1" />
+          <End Role="ReviewDelegation" Type="Self.ReviewDelegation" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ReviewPeriod">
+              <PropertyRef Name="ReviewPeriodId" />
+            </Principal>
+            <Dependent Role="ReviewDelegation">
+              <PropertyRef Name="ReviewPeriodId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ReviewExc__Revie__7B5B524B">
+          <End Role="ReviewPeriod" Type="Self.ReviewPeriod" Multiplicity="1" />
+          <End Role="ReviewException" Type="Self.ReviewException" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ReviewPeriod">
+              <PropertyRef Name="ReviewPeriodId" />
+            </Principal>
+            <Dependent Role="ReviewException">
+              <PropertyRef Name="ReviewPeriodId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ReviewExc__Revie__7C4F7684">
+          <End Role="ReviewExceptionType" Type="Self.ReviewExceptionType" Multiplicity="1" />
+          <End Role="ReviewException" Type="Self.ReviewException" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ReviewExceptionType">
+              <PropertyRef Name="ReviewExceptionTypeId" />
+            </Principal>
+            <Dependent Role="ReviewException">
+              <PropertyRef Name="ReviewExceptionTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ReviewFil__Revie__00200768">
+          <End Role="ReviewFileType" Type="Self.ReviewFileType" Multiplicity="1" />
+          <End Role="ReviewFileUploadLink" Type="Self.ReviewFileUploadLink" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ReviewFileType">
+              <PropertyRef Name="ReviewFileTypeId" />
+            </Principal>
+            <Dependent Role="ReviewFileUploadLink">
+              <PropertyRef Name="ReviewFileTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ReviewFil__Revie__7D439ABD">
+          <End Role="Review" Type="Self.Review" Multiplicity="1" />
+          <End Role="ReviewFile" Type="Self.ReviewFile" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Review">
+              <PropertyRef Name="ReviewId" />
+            </Principal>
+            <Dependent Role="ReviewFile">
+              <PropertyRef Name="ReviewId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ReviewFil__Revie__7E37BEF6">
+          <End Role="ReviewFileType" Type="Self.ReviewFileType" Multiplicity="1" />
+          <End Role="ReviewFile" Type="Self.ReviewFile" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ReviewFileType">
+              <PropertyRef Name="ReviewFileTypeId" />
+            </Principal>
+            <Dependent Role="ReviewFile">
+              <PropertyRef Name="ReviewFileTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ReviewFil__Revie__7F2BE32F">
+          <End Role="Review" Type="Self.Review" Multiplicity="1" />
+          <End Role="ReviewFileUploadLink" Type="Self.ReviewFileUploadLink" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Review">
+              <PropertyRef Name="ReviewId" />
+            </Principal>
+            <Dependent Role="ReviewFileUploadLink">
+              <PropertyRef Name="ReviewId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ReviewInd__Revie__01142BA1">
+          <End Role="ReviewKeyPerformanceArea" Type="Self.ReviewKeyPerformanceArea" Multiplicity="1" />
+          <End Role="ReviewIndicator" Type="Self.ReviewIndicator" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ReviewKeyPerformanceArea">
+              <PropertyRef Name="ReviewKeyPerformanceAreaId" />
+            </Principal>
+            <Dependent Role="ReviewIndicator">
+              <PropertyRef Name="ReviewKeyPerformanceAreaId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ReviewKey__Revie__02084FDA">
+          <End Role="Review" Type="Self.Review" Multiplicity="1" />
+          <End Role="ReviewKeyPerformanceArea" Type="Self.ReviewKeyPerformanceArea" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Review">
+              <PropertyRef Name="ReviewId" />
+            </Principal>
+            <Dependent Role="ReviewKeyPerformanceArea">
+              <PropertyRef Name="ReviewId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ReviewLea__Revie__02FC7413">
+          <End Role="Review" Type="Self.Review" Multiplicity="1" />
+          <End Role="ReviewLearningPlan" Type="Self.ReviewLearningPlan" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Review">
+              <PropertyRef Name="ReviewId" />
+            </Principal>
+            <Dependent Role="ReviewLearningPlan">
+              <PropertyRef Name="ReviewId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ReviewObj__Revie__03F0984C">
+          <End Role="Review" Type="Self.Review" Multiplicity="1" />
+          <End Role="ReviewObjective" Type="Self.ReviewObjective" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Review">
+              <PropertyRef Name="ReviewId" />
+            </Principal>
+            <Dependent Role="ReviewObjective">
+              <PropertyRef Name="ReviewId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Schedule__Review__04E4BC85">
+          <End Role="ReviewPeriod" Type="Self.ReviewPeriod" Multiplicity="1" />
+          <End Role="Schedule" Type="Self.Schedule" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ReviewPeriod">
+              <PropertyRef Name="ReviewPeriodId" />
+            </Principal>
+            <Dependent Role="Schedule">
+              <PropertyRef Name="ReviewPeriodId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Function Name="pr_ClonePlan" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="OldReviewId" Type="int" Mode="In" />
+          <Parameter Name="PlanApprovalStageId" Type="int" Mode="In" />
+        </Function>
+        <EntityContainer Name="IMUEPMSystemDataStoreContainer">
+          <EntitySet Name="Client" EntityType="Self.Client" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CommentType" EntityType="Self.CommentType" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Competency" EntityType="Self.Competency" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CompletedProcess" EntityType="Self.CompletedProcess" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="EpmRole" EntityType="Self.EpmRole" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="EpmUser" EntityType="Self.EpmUser" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="EpmUserPasswordHistory" EntityType="Self.EpmUserPasswordHistory" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="EpmUserRole" EntityType="Self.EpmUserRole" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="NewCommerNotification" EntityType="Self.NewCommerNotification" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="NotificationGroup" EntityType="Self.NotificationGroup" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="NotificationState" EntityType="Self.NotificationState" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PlanApprovalFile" EntityType="Self.PlanApprovalFile" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PlanApprovalStage" EntityType="Self.PlanApprovalStage" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ProcessType" EntityType="Self.ProcessType" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="RedirectUri" EntityType="Self.RedirectUri" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="RefreshToken" EntityType="Self.RefreshToken" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Review" EntityType="Self.Review" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ReviewApproval" EntityType="Self.ReviewApproval" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ReviewComment" EntityType="Self.ReviewComment" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ReviewDelegation" EntityType="Self.ReviewDelegation" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ReviewDelegationType" EntityType="Self.ReviewDelegationType" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ReviewException" EntityType="Self.ReviewException" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ReviewExceptionType" EntityType="Self.ReviewExceptionType" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ReviewFile" EntityType="Self.ReviewFile" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ReviewFileType" EntityType="Self.ReviewFileType" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ReviewFileUploadLink" EntityType="Self.ReviewFileUploadLink" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ReviewIndicator" EntityType="Self.ReviewIndicator" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ReviewKeyPerformanceArea" EntityType="Self.ReviewKeyPerformanceArea" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ReviewLearningPlan" EntityType="Self.ReviewLearningPlan" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ReviewLink" EntityType="Self.ReviewLink" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ReviewObjective" EntityType="Self.ReviewObjective" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ReviewPeriod" EntityType="Self.ReviewPeriod" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ReviewStatus" EntityType="Self.ReviewStatus" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Schedule" EntityType="Self.Schedule" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SignIn" EntityType="Self.SignIn" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__Competenc__Revie__6C190EBB" Association="Self.FK__Competenc__Revie__6C190EBB">
+            <End Role="Review" EntitySet="Review" />
+            <End Role="Competency" EntitySet="Competency" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Completed__Notif__6D0D32F4" Association="Self.FK__Completed__Notif__6D0D32F4">
+            <End Role="NotificationState" EntitySet="NotificationState" />
+            <End Role="CompletedProcess" EntitySet="CompletedProcess" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Completed__Proce__6E01572D" Association="Self.FK__Completed__Proce__6E01572D">
+            <End Role="ProcessType" EntitySet="ProcessType" />
+            <End Role="CompletedProcess" EntitySet="CompletedProcess" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Completed__Revie__6EF57B66" Association="Self.FK__Completed__Revie__6EF57B66">
+            <End Role="ReviewPeriod" EntitySet="ReviewPeriod" />
+            <End Role="CompletedProcess" EntitySet="CompletedProcess" />
+          </AssociationSet>
+          <AssociationSet Name="FK__EpmUserPa__UserI__29221CFB" Association="Self.FK__EpmUserPa__UserI__29221CFB">
+            <End Role="EpmUser" EntitySet="EpmUser" />
+            <End Role="EpmUserPasswordHistory" EntitySet="EpmUserPasswordHistory" />
+          </AssociationSet>
+          <AssociationSet Name="FK__EpmUserRo__EpmRo__2BFE89A6" Association="Self.FK__EpmUserRo__EpmRo__2BFE89A6">
+            <End Role="EpmUser" EntitySet="EpmUser" />
+            <End Role="EpmUserRole" EntitySet="EpmUserRole" />
+          </AssociationSet>
+          <AssociationSet Name="FK__EpmUserRo__EpmRo__2CF2ADDF" Association="Self.FK__EpmUserRo__EpmRo__2CF2ADDF">
+            <End Role="EpmRole" EntitySet="EpmRole" />
+            <End Role="EpmUserRole" EntitySet="EpmUserRole" />
+          </AssociationSet>
+          <AssociationSet Name="FK__NewCommer__Revie__71D1E811" Association="Self.FK__NewCommer__Revie__71D1E811">
+            <End Role="ReviewPeriod" EntitySet="ReviewPeriod" />
+            <End Role="NewCommerNotification" EntitySet="NewCommerNotification" />
+          </AssociationSet>
+          <AssociationSet Name="FK__PlanAppro__PlanA__72C60C4A" Association="Self.FK__PlanAppro__PlanA__72C60C4A">
+            <End Role="PlanApprovalStage" EntitySet="PlanApprovalStage" />
+            <End Role="PlanApprovalFile" EntitySet="PlanApprovalFile" />
+          </AssociationSet>
+          <AssociationSet Name="FK__PlanAppro__Revie__73BA3083" Association="Self.FK__PlanAppro__Revie__73BA3083">
+            <End Role="Review" EntitySet="Review" />
+            <End Role="PlanApprovalFile" EntitySet="PlanApprovalFile" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Review__ReviewPe__74AE54BC" Association="Self.FK__Review__ReviewPe__74AE54BC">
+            <End Role="ReviewPeriod" EntitySet="ReviewPeriod" />
+            <End Role="Review" EntitySet="Review" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Review__ReviewSt__75A278F5" Association="Self.FK__Review__ReviewSt__75A278F5">
+            <End Role="ReviewStatus" EntitySet="ReviewStatus" />
+            <End Role="Review" EntitySet="Review" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ReviewApp__Revie__76969D2E" Association="Self.FK__ReviewApp__Revie__76969D2E">
+            <End Role="Review" EntitySet="Review" />
+            <End Role="ReviewApproval" EntitySet="ReviewApproval" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ReviewApp__Revie__778AC167" Association="Self.FK__ReviewApp__Revie__778AC167">
+            <End Role="ReviewStatus" EntitySet="ReviewStatus" />
+            <End Role="ReviewApproval" EntitySet="ReviewApproval" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ReviewCom__Comme__787EE5A0" Association="Self.FK__ReviewCom__Comme__787EE5A0">
+            <End Role="CommentType" EntitySet="CommentType" />
+            <End Role="ReviewComment" EntitySet="ReviewComment" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ReviewDel__Revie__797309D9" Association="Self.FK__ReviewDel__Revie__797309D9">
+            <End Role="ReviewDelegationType" EntitySet="ReviewDelegationType" />
+            <End Role="ReviewDelegation" EntitySet="ReviewDelegation" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ReviewDel__Revie__7A672E12" Association="Self.FK__ReviewDel__Revie__7A672E12">
+            <End Role="ReviewPeriod" EntitySet="ReviewPeriod" />
+            <End Role="ReviewDelegation" EntitySet="ReviewDelegation" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ReviewExc__Revie__7B5B524B" Association="Self.FK__ReviewExc__Revie__7B5B524B">
+            <End Role="ReviewPeriod" EntitySet="ReviewPeriod" />
+            <End Role="ReviewException" EntitySet="ReviewException" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ReviewExc__Revie__7C4F7684" Association="Self.FK__ReviewExc__Revie__7C4F7684">
+            <End Role="ReviewExceptionType" EntitySet="ReviewExceptionType" />
+            <End Role="ReviewException" EntitySet="ReviewException" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ReviewFil__Revie__00200768" Association="Self.FK__ReviewFil__Revie__00200768">
+            <End Role="ReviewFileType" EntitySet="ReviewFileType" />
+            <End Role="ReviewFileUploadLink" EntitySet="ReviewFileUploadLink" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ReviewFil__Revie__7D439ABD" Association="Self.FK__ReviewFil__Revie__7D439ABD">
+            <End Role="Review" EntitySet="Review" />
+            <End Role="ReviewFile" EntitySet="ReviewFile" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ReviewFil__Revie__7E37BEF6" Association="Self.FK__ReviewFil__Revie__7E37BEF6">
+            <End Role="ReviewFileType" EntitySet="ReviewFileType" />
+            <End Role="ReviewFile" EntitySet="ReviewFile" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ReviewFil__Revie__7F2BE32F" Association="Self.FK__ReviewFil__Revie__7F2BE32F">
+            <End Role="Review" EntitySet="Review" />
+            <End Role="ReviewFileUploadLink" EntitySet="ReviewFileUploadLink" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ReviewInd__Revie__01142BA1" Association="Self.FK__ReviewInd__Revie__01142BA1">
+            <End Role="ReviewKeyPerformanceArea" EntitySet="ReviewKeyPerformanceArea" />
+            <End Role="ReviewIndicator" EntitySet="ReviewIndicator" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ReviewKey__Revie__02084FDA" Association="Self.FK__ReviewKey__Revie__02084FDA">
+            <End Role="Review" EntitySet="Review" />
+            <End Role="ReviewKeyPerformanceArea" EntitySet="ReviewKeyPerformanceArea" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ReviewLea__Revie__02FC7413" Association="Self.FK__ReviewLea__Revie__02FC7413">
+            <End Role="Review" EntitySet="Review" />
+            <End Role="ReviewLearningPlan" EntitySet="ReviewLearningPlan" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ReviewObj__Revie__03F0984C" Association="Self.FK__ReviewObj__Revie__03F0984C">
+            <End Role="Review" EntitySet="Review" />
+            <End Role="ReviewObjective" EntitySet="ReviewObjective" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Schedule__Review__04E4BC85" Association="Self.FK__Schedule__Review__04E4BC85">
+            <End Role="ReviewPeriod" EntitySet="ReviewPeriod" />
+            <End Role="Schedule" EntitySet="Schedule" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="IMU.EPM.System.Data" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="EPMDataContext" annotation:LazyLoadingEnabled="true">
+          <FunctionImport Name="pr_ClonePlan">
+            <Parameter Name="OldReviewId" Mode="In" Type="Int32" />
+            <Parameter Name="PlanApprovalStageId" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <EntitySet Name="CommentTypes" EntityType="IMU.EPM.System.Data.CommentType" />
+          <EntitySet Name="Competencies" EntityType="IMU.EPM.System.Data.Competency" />
+          <EntitySet Name="EpmRoles" EntityType="IMU.EPM.System.Data.EpmRole" />
+          <EntitySet Name="EpmUserRoles" EntityType="IMU.EPM.System.Data.EpmUserRole" />
+          <EntitySet Name="NotificationGroups" EntityType="IMU.EPM.System.Data.NotificationGroup" />
+          <EntitySet Name="NotificationStates" EntityType="IMU.EPM.System.Data.NotificationState" />
+          <EntitySet Name="ProcessTypes" EntityType="IMU.EPM.System.Data.ProcessType" />
+          <EntitySet Name="ReviewApprovals" EntityType="IMU.EPM.System.Data.ReviewApproval" />
+          <EntitySet Name="ReviewComments" EntityType="IMU.EPM.System.Data.ReviewComment" />
+          <EntitySet Name="ReviewExceptions" EntityType="IMU.EPM.System.Data.ReviewException" />
+          <EntitySet Name="ReviewExceptionTypes" EntityType="IMU.EPM.System.Data.ReviewExceptionType" />
+          <EntitySet Name="ReviewFileTypes" EntityType="IMU.EPM.System.Data.ReviewFileType" />
+          <EntitySet Name="ReviewLearningPlans" EntityType="IMU.EPM.System.Data.ReviewLearningPlan" />
+          <EntitySet Name="ReviewLinks" EntityType="IMU.EPM.System.Data.ReviewLink" />
+          <EntitySet Name="ReviewObjectives" EntityType="IMU.EPM.System.Data.ReviewObjective" />
+          <EntitySet Name="ReviewPeriods" EntityType="IMU.EPM.System.Data.ReviewPeriod" />
+          <EntitySet Name="ReviewStatus" EntityType="IMU.EPM.System.Data.ReviewStatu" />
+          <AssociationSet Name="FK__ReviewCom__Comme__7C3A67EB" Association="IMU.EPM.System.Data.FK__ReviewCom__Comme__7C3A67EB">
+            <End Role="CommentType" EntitySet="CommentTypes" />
+            <End Role="ReviewComment" EntitySet="ReviewComments" />
+          </AssociationSet>
+          <AssociationSet Name="FK__EpmUserRo__EpmRo__7C055DC1" Association="IMU.EPM.System.Data.FK__EpmUserRo__EpmRo__7C055DC1">
+            <End Role="EpmRole" EntitySet="EpmRoles" />
+            <End Role="EpmUserRole" EntitySet="EpmUserRoles" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ReviewApp__Revie__54B68676" Association="IMU.EPM.System.Data.FK__ReviewApp__Revie__54B68676">
+            <End Role="ReviewStatu" EntitySet="ReviewStatus" />
+            <End Role="ReviewApproval" EntitySet="ReviewApprovals" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ReviewExc__Revie__4C214075" Association="IMU.EPM.System.Data.FK__ReviewExc__Revie__4C214075">
+            <End Role="ReviewPeriod" EntitySet="ReviewPeriods" />
+            <End Role="ReviewException" EntitySet="ReviewExceptions" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ReviewExc__Revie__4D1564AE" Association="IMU.EPM.System.Data.FK__ReviewExc__Revie__4D1564AE">
+            <End Role="ReviewExceptionType" EntitySet="ReviewExceptionTypes" />
+            <End Role="ReviewException" EntitySet="ReviewExceptions" />
+          </AssociationSet>
+          <EntitySet Name="CompletedProcesses" EntityType="IMU.EPM.System.Data.CompletedProcess" />
+          <AssociationSet Name="FK__Completed__Notif__1C3D2329" Association="IMU.EPM.System.Data.FK__Completed__Notif__1C3D2329">
+            <End Role="NotificationState" EntitySet="NotificationStates" />
+            <End Role="CompletedProcess" EntitySet="CompletedProcesses" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Completed__Proce__1B48FEF0" Association="IMU.EPM.System.Data.FK__Completed__Proce__1B48FEF0">
+            <End Role="ProcessType" EntitySet="ProcessTypes" />
+            <End Role="CompletedProcess" EntitySet="CompletedProcesses" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Completed__Revie__1A54DAB7" Association="IMU.EPM.System.Data.FK__Completed__Revie__1A54DAB7">
+            <End Role="ReviewPeriod" EntitySet="ReviewPeriods" />
+            <End Role="CompletedProcess" EntitySet="CompletedProcesses" />
+          </AssociationSet>
+          <EntitySet Name="NewCommerNotifications" EntityType="IMU.EPM.System.Data.NewCommerNotification" />
+          <AssociationSet Name="FK__NewCommer__Revie__322C6448" Association="IMU.EPM.System.Data.FK__NewCommer__Revie__322C6448">
+            <End Role="ReviewPeriod" EntitySet="ReviewPeriods" />
+            <End Role="NewCommerNotification" EntitySet="NewCommerNotifications" />
+          </AssociationSet>
+          <EntitySet Name="Schedules" EntityType="IMU.EPM.System.Data.Schedule" />
+          <AssociationSet Name="FK__Schedule__Review__3F865F66" Association="IMU.EPM.System.Data.FK__Schedule__Review__3F865F66">
+            <End Role="ReviewPeriod" EntitySet="ReviewPeriods" />
+            <End Role="Schedule" EntitySet="Schedules" />
+          </AssociationSet>
+          <EntitySet Name="PlanApprovalStages" EntityType="IMU.EPM.System.Data.PlanApprovalStage" />
+          <EntitySet Name="ReviewDelegations" EntityType="IMU.EPM.System.Data.ReviewDelegation" />
+          <EntitySet Name="ReviewDelegationTypes" EntityType="IMU.EPM.System.Data.ReviewDelegationType" />
+          <AssociationSet Name="FK__ReviewDel__Revie__08F5448B" Association="IMU.EPM.System.Data.FK__ReviewDel__Revie__08F5448B">
+            <End Role="ReviewDelegationType" EntitySet="ReviewDelegationTypes" />
+            <End Role="ReviewDelegation" EntitySet="ReviewDelegations" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ReviewDel__Revie__09E968C4" Association="IMU.EPM.System.Data.FK__ReviewDel__Revie__09E968C4">
+            <End Role="ReviewPeriod" EntitySet="ReviewPeriods" />
+            <End Role="ReviewDelegation" EntitySet="ReviewDelegations" />
+          </AssociationSet>
+          <EntitySet Name="ReviewFileUploadLinks" EntityType="IMU.EPM.System.Data.ReviewFileUploadLink" />
+          <AssociationSet Name="FK__ReviewFil__Revie__10966653" Association="IMU.EPM.System.Data.FK__ReviewFil__Revie__10966653">
+            <End Role="ReviewFileType" EntitySet="ReviewFileTypes" />
+            <End Role="ReviewFileUploadLink" EntitySet="ReviewFileUploadLinks" />
+          </AssociationSet>
+          <EntitySet Name="Reviews" EntityType="IMU.EPM.System.Data.Review" />
+          <AssociationSet Name="FK__Competenc__Revie__286DEFE4" Association="IMU.EPM.System.Data.FK__Competenc__Revie__286DEFE4">
+            <End Role="Review" EntitySet="Reviews" />
+            <End Role="Competency" EntitySet="Competencies" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Review__ReviewPe__1837881B" Association="IMU.EPM.System.Data.FK__Review__ReviewPe__1837881B">
+            <End Role="ReviewPeriod" EntitySet="ReviewPeriods" />
+            <End Role="Review" EntitySet="Reviews" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Review__ReviewSt__192BAC54" Association="IMU.EPM.System.Data.FK__Review__ReviewSt__192BAC54">
+            <End Role="ReviewStatu" EntitySet="ReviewStatus" />
+            <End Role="Review" EntitySet="Reviews" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ReviewApp__Revie__3A8CA01F" Association="IMU.EPM.System.Data.FK__ReviewApp__Revie__3A8CA01F">
+            <End Role="Review" EntitySet="Reviews" />
+            <End Role="ReviewApproval" EntitySet="ReviewApprovals" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ReviewFil__Revie__32EB7E57" Association="IMU.EPM.System.Data.FK__ReviewFil__Revie__32EB7E57">
+            <End Role="Review" EntitySet="Reviews" />
+            <End Role="ReviewFileUploadLink" EntitySet="ReviewFileUploadLinks" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ReviewLea__Revie__2C3E80C8" Association="IMU.EPM.System.Data.FK__ReviewLea__Revie__2C3E80C8">
+            <End Role="Review" EntitySet="Reviews" />
+            <End Role="ReviewLearningPlan" EntitySet="ReviewLearningPlans" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ReviewObj__Revie__249D5F00" Association="IMU.EPM.System.Data.FK__ReviewObj__Revie__249D5F00">
+            <End Role="Review" EntitySet="Reviews" />
+            <End Role="ReviewObjective" EntitySet="ReviewObjectives" />
+          </AssociationSet>
+          <EntitySet Name="ReviewIndicators" EntityType="IMU.EPM.System.Data.ReviewIndicator" />
+          <EntitySet Name="PlanApprovalFiles" EntityType="IMU.EPM.System.Data.PlanApprovalFile" />
+          <EntitySet Name="ReviewFiles" EntityType="IMU.EPM.System.Data.ReviewFile" />
+          <AssociationSet Name="FK__PlanAppro__PlanA__6FF48C97" Association="IMU.EPM.System.Data.FK__PlanAppro__PlanA__6FF48C97">
+            <End Role="PlanApprovalStage" EntitySet="PlanApprovalStages" />
+            <End Role="PlanApprovalFile" EntitySet="PlanApprovalFiles" />
+          </AssociationSet>
+          <AssociationSet Name="FK__PlanAppro__Revie__6F00685E" Association="IMU.EPM.System.Data.FK__PlanAppro__Revie__6F00685E">
+            <End Role="Review" EntitySet="Reviews" />
+            <End Role="PlanApprovalFile" EntitySet="PlanApprovalFiles" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ReviewFil__Revie__6B2FD77A" Association="IMU.EPM.System.Data.FK__ReviewFil__Revie__6B2FD77A">
+            <End Role="Review" EntitySet="Reviews" />
+            <End Role="ReviewFile" EntitySet="ReviewFiles" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ReviewFil__Revie__6C23FBB3" Association="IMU.EPM.System.Data.FK__ReviewFil__Revie__6C23FBB3">
+            <End Role="ReviewFileType" EntitySet="ReviewFileTypes" />
+            <End Role="ReviewFile" EntitySet="ReviewFiles" />
+          </AssociationSet>
+          <EntitySet Name="EpmUsers" EntityType="IMU.EPM.System.Data.EpmUser" />
+          <EntitySet Name="EpmUserPasswordHistories" EntityType="IMU.EPM.System.Data.EpmUserPasswordHistory" />
+          <AssociationSet Name="FK__EpmUserPa__UserI__29221CFB" Association="IMU.EPM.System.Data.FK__EpmUserPa__UserI__29221CFB">
+            <End Role="EpmUser" EntitySet="EpmUsers" />
+            <End Role="EpmUserPasswordHistory" EntitySet="EpmUserPasswordHistories" />
+          </AssociationSet>
+          <AssociationSet Name="FK__EpmUserRo__EpmRo__2BFE89A6" Association="IMU.EPM.System.Data.FK__EpmUserRo__EpmRo__2BFE89A6">
+            <End Role="EpmUser" EntitySet="EpmUsers" />
+            <End Role="EpmUserRole" EntitySet="EpmUserRoles" />
+          </AssociationSet>
+          <EntitySet Name="Clients" EntityType="IMU.EPM.System.Data.Client" />
+          <EntitySet Name="RedirectUris" EntityType="IMU.EPM.System.Data.RedirectUri" />
+          <EntitySet Name="RefreshTokens" EntityType="IMU.EPM.System.Data.RefreshToken" />
+          <EntitySet Name="SignIns" EntityType="IMU.EPM.System.Data.SignIn" />
+          <EntitySet Name="ReviewKeyPerformanceAreas" EntityType="IMU.EPM.System.Data.ReviewKeyPerformanceArea" />
+          <AssociationSet Name="FK__ReviewKey__Revie__02084FDA" Association="IMU.EPM.System.Data.FK__ReviewKey__Revie__02084FDA">
+            <End Role="Review" EntitySet="Reviews" />
+            <End Role="ReviewKeyPerformanceArea" EntitySet="ReviewKeyPerformanceAreas" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ReviewInd__Revie__01142BA1" Association="IMU.EPM.System.Data.FK__ReviewInd__Revie__01142BA1">
+            <End Role="ReviewKeyPerformanceArea" EntitySet="ReviewKeyPerformanceAreas" />
+            <End Role="ReviewIndicator" EntitySet="ReviewIndicators" />
+          </AssociationSet>
+          </EntityContainer>
+        <EnumType Name="ReviewStatusEnum" a:ExternalTypeName="IMU.EPM.System.BE.ReviewStatusEnum" xmlns:a="http://schemas.microsoft.com/ado/2006/04/codegeneration" />
+        <EnumType Name="CommentTypeEnum" a:ExternalTypeName="IMU.EPM.System.BE.CommentTypeEnum" xmlns:a="http://schemas.microsoft.com/ado/2006/04/codegeneration" />
+        <EnumType Name="ReviewFileTypeEnum" a:ExternalTypeName="IMU.EPM.System.BE.ReviewFileTypeEnum " xmlns:a="http://schemas.microsoft.com/ado/2006/04/codegeneration" />
+        <EnumType Name="ReviewStageEnum" a:ExternalTypeName="IMU.EPM.System.BE.ReviewStageEnum" xmlns:a="http://schemas.microsoft.com/ado/2006/04/codegeneration" />
+        <EnumType Name="EpmRoleEnum" a:ExternalTypeName="IMU.EPM.System.BE.EpmRoleEnum " xmlns:a="http://schemas.microsoft.com/ado/2006/04/codegeneration" />
+        <EnumType Name="ReviewExceptionTypeEnum" a:ExternalTypeName="IMU.EPM.System.BE.ReviewExceptionTypeEnum" xmlns:a="http://schemas.microsoft.com/ado/2006/04/codegeneration" />
+        <EnumType Name="NotificationStateEnum" a:ExternalTypeName="IMU.EPM.System.BE.NotificationStateEnum" xmlns:a="http://schemas.microsoft.com/ado/2006/04/codegeneration" />
+        <EnumType Name="ProcessTypeEnum" a:ExternalTypeName="IMU.EPM.System.BE.ProcessTypeEnum" xmlns:a="http://schemas.microsoft.com/ado/2006/04/codegeneration" />
+        <EntityType Name="CommentType">
+          <Key>
+            <PropertyRef Name="CommentTypeId" />
+          </Key>
+          <Property Name="CommentTypeId" Type="IMU.EPM.System.Data.CommentTypeEnum" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Description" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="EnumDescription" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="ReviewComments" Relationship="IMU.EPM.System.Data.FK__ReviewCom__Comme__7C3A67EB" FromRole="CommentType" ToRole="ReviewComment" />
+        </EntityType>
+        <EntityType Name="Competency">
+          <Key>
+            <PropertyRef Name="CompetencyId" />
+          </Key>
+          <Property Name="CompetencyId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ReviewCompetency" Type="String" Nullable="false" MaxLength="2000" FixedLength="false" Unicode="false" />
+          <Property Name="PerformanceStandard" Type="String" Nullable="false" MaxLength="2000" FixedLength="false" Unicode="false" />
+          <Property Name="Remark" Type="String" Nullable="false" MaxLength="2000" FixedLength="false" Unicode="false" />
+          <Property Name="AddedByServiceNumber" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="DateAdded" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="ReviewId" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Review" Relationship="IMU.EPM.System.Data.FK__Competenc__Revie__286DEFE4" FromRole="Competency" ToRole="Review" />
+        </EntityType>
+        <EntityType Name="EpmRole">
+          <Key>
+            <PropertyRef Name="EpmRoleId" />
+          </Key>
+          <Property Name="EpmRoleId" Type="IMU.EPM.System.Data.EpmRoleEnum" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Description" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="EnumDescription" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="EpmUserRoles" Relationship="IMU.EPM.System.Data.FK__EpmUserRo__EpmRo__7C055DC1" FromRole="EpmRole" ToRole="EpmUserRole" />
+        </EntityType>
+        <EntityType Name="EpmUserRole">
+          <Key>
+            <PropertyRef Name="EpmUserRoleId" />
+          </Key>
+          <Property Name="EpmUserRoleId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UserId" Type="Int32" Nullable="false" />
+          <Property Name="EpmRoleId" Type="IMU.EPM.System.Data.EpmRoleEnum" Nullable="false" />
+          <NavigationProperty Name="EpmRole" Relationship="IMU.EPM.System.Data.FK__EpmUserRo__EpmRo__7C055DC1" FromRole="EpmUserRole" ToRole="EpmRole" />
+          <NavigationProperty Name="EpmUser" Relationship="IMU.EPM.System.Data.FK__EpmUserRo__EpmRo__2BFE89A6" FromRole="EpmUserRole" ToRole="EpmUser" />
+        </EntityType>
+        <EntityType Name="NotificationGroup">
+          <Key>
+            <PropertyRef Name="ServiceNumber" />
+          </Key>
+          <Property Name="ServiceNumber" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="FirstName" Type="String" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Name="Surname" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IsManager" Type="Boolean" />
+          <Property Name="ManagerServiceNumber" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="Email" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Name="DateEngaged" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="TaskGrade" Type="String" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Name="Designation" Type="String" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Name="ActiveDirectoryUsername" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="NotificationState">
+          <Key>
+            <PropertyRef Name="NotificationStateId" />
+          </Key>
+          <Property Name="NotificationStateId" Type="IMU.EPM.System.Data.NotificationStateEnum" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Description" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="EnumDescription" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="CompletedProcesses" Relationship="IMU.EPM.System.Data.FK__Completed__Notif__1C3D2329" FromRole="NotificationState" ToRole="CompletedProcess" />
+        </EntityType>
+        <EntityType Name="ProcessType">
+          <Key>
+            <PropertyRef Name="ProcessTypeId" />
+          </Key>
+          <Property Name="ProcessTypeId" Type="IMU.EPM.System.Data.ProcessTypeEnum" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Description" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="EnumDescription" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="CompletedProcesses" Relationship="IMU.EPM.System.Data.FK__Completed__Proce__1B48FEF0" FromRole="ProcessType" ToRole="CompletedProcess" />
+        </EntityType>
+        <EntityType Name="ReviewApproval">
+          <Key>
+            <PropertyRef Name="ReviewApprovalId" />
+          </Key>
+          <Property Name="ReviewApprovalId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ReviewId" Type="Int32" Nullable="false" />
+          <Property Name="ReviewStatusId" Type="IMU.EPM.System.Data.ReviewStatusEnum" Nullable="false" />
+          <Property Name="Approved" Type="Boolean" Nullable="false" />
+          <Property Name="DateOfApproval" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="ApproverServiceNumber" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="Comment" Type="String" MaxLength="2000" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="ReviewStatu" Relationship="IMU.EPM.System.Data.FK__ReviewApp__Revie__54B68676" FromRole="ReviewApproval" ToRole="ReviewStatu" />
+          <NavigationProperty Name="Review" Relationship="IMU.EPM.System.Data.FK__ReviewApp__Revie__3A8CA01F" FromRole="ReviewApproval" ToRole="Review" />
+        </EntityType>
+        <EntityType Name="ReviewComment">
+          <Key>
+            <PropertyRef Name="CommentId" />
+          </Key>
+          <Property Name="CommentId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CommentIdentifier" Type="Int32" Nullable="false" />
+          <Property Name="Comment" Type="String" Nullable="false" MaxLength="2000" FixedLength="false" Unicode="false" />
+          <Property Name="CommentTypeId" Type="IMU.EPM.System.Data.CommentTypeEnum" Nullable="false" />
+          <Property Name="CommentedByServiceNumber" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="CommentDate" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="CommentType" Relationship="IMU.EPM.System.Data.FK__ReviewCom__Comme__7C3A67EB" FromRole="ReviewComment" ToRole="CommentType" />
+        </EntityType>
+        <EntityType Name="ReviewException">
+          <Key>
+            <PropertyRef Name="ReviewExceptionId" />
+          </Key>
+          <Property Name="ReviewExceptionId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ExceptionServiceNumber" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="AddedByServiceNumber" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="DateAdded" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="ExceptionStartDate" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="ExceptionEndDate" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="ReviewPeriodId" Type="Int32" Nullable="false" />
+          <Property Name="ReviewExceptionTypeId" Type="IMU.EPM.System.Data.ReviewExceptionTypeEnum" Nullable="false" />
+          <Property Name="IsDeleted" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="ReviewPeriod" Relationship="IMU.EPM.System.Data.FK__ReviewExc__Revie__4C214075" FromRole="ReviewException" ToRole="ReviewPeriod" />
+          <NavigationProperty Name="ReviewExceptionType" Relationship="IMU.EPM.System.Data.FK__ReviewExc__Revie__4D1564AE" FromRole="ReviewException" ToRole="ReviewExceptionType" />
+        </EntityType>
+        <EntityType Name="ReviewExceptionType">
+          <Key>
+            <PropertyRef Name="ReviewExceptionTypeId" />
+          </Key>
+          <Property Name="ReviewExceptionTypeId" Type="IMU.EPM.System.Data.ReviewExceptionTypeEnum" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Description" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="EnumDescription" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="ReviewExceptions" Relationship="IMU.EPM.System.Data.FK__ReviewExc__Revie__4D1564AE" FromRole="ReviewExceptionType" ToRole="ReviewException" />
+        </EntityType>
+        <EntityType Name="ReviewFileType">
+          <Key>
+            <PropertyRef Name="ReviewFileTypeId" />
+          </Key>
+          <Property Name="ReviewFileTypeId" Type="IMU.EPM.System.Data.ReviewFileTypeEnum" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Description" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="EnumDescription" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="ReviewFileUploadLinks" Relationship="IMU.EPM.System.Data.FK__ReviewFil__Revie__10966653" FromRole="ReviewFileType" ToRole="ReviewFileUploadLink" />
+          <NavigationProperty Name="ReviewFiles" Relationship="IMU.EPM.System.Data.FK__ReviewFil__Revie__6C23FBB3" FromRole="ReviewFileType" ToRole="ReviewFile" />
+        </EntityType>
+        <EntityType Name="ReviewLearningPlan">
+          <Key>
+            <PropertyRef Name="LearningPlanId" />
+          </Key>
+          <Property Name="LearningPlanId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SkillsPerformanceGap" Type="String" Nullable="false" MaxLength="2000" FixedLength="false" Unicode="false" />
+          <Property Name="OutcomeExpected" Type="String" Nullable="false" MaxLength="2000" FixedLength="false" Unicode="false" />
+          <Property Name="TrainingDevelopmentActivity" Type="String" Nullable="false" MaxLength="2000" FixedLength="false" Unicode="false" />
+          <Property Name="ModeOfDelivery" Type="String" Nullable="false" MaxLength="2000" FixedLength="false" Unicode="false" />
+          <Property Name="StartDate" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="EndDate" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="OpportunityCreated" Type="String" Nullable="false" MaxLength="2000" FixedLength="false" Unicode="false" />
+          <Property Name="SupportPerson" Type="String" Nullable="false" MaxLength="2000" FixedLength="false" Unicode="false" />
+          <Property Name="AddedByServiceNumber" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="DateAdded" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="ReviewId" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Review" Relationship="IMU.EPM.System.Data.FK__ReviewLea__Revie__2C3E80C8" FromRole="ReviewLearningPlan" ToRole="Review" />
+        </EntityType>
+        <EntityType Name="ReviewLink">
+          <Key>
+            <PropertyRef Name="ReviewLinkId" />
+          </Key>
+          <Property Name="ReviewLinkId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="LockedReviewId" Type="Int32" Nullable="false" />
+          <Property Name="CloneReviewId" Type="Int32" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ReviewObjective">
+          <Key>
+            <PropertyRef Name="ReviewObjectiveId" />
+          </Key>
+          <Property Name="ReviewObjectiveId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DepartmentObjective" Type="String" Nullable="false" MaxLength="2000" FixedLength="false" Unicode="false" />
+          <Property Name="JobObjective" Type="String" Nullable="false" MaxLength="2000" FixedLength="false" Unicode="false" />
+          <Property Name="AddedByServiceNumber" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="DateAdded" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="ReviewId" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Review" Relationship="IMU.EPM.System.Data.FK__ReviewObj__Revie__249D5F00" FromRole="ReviewObjective" ToRole="Review" />
+        </EntityType>
+        <EntityType Name="ReviewPeriod">
+          <Key>
+            <PropertyRef Name="ReviewPeriodId" />
+          </Key>
+          <Property Name="ReviewPeriodId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Period" Type="String" Nullable="false" MaxLength="9" FixedLength="false" Unicode="false" />
+          <Property Name="PlanCreationStartDate" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="PlanCreationEndDate" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="MidTermReviewStartDate" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="MidTermReviewEndDate" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="FinalReviewStartDate" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="FinalReviewEndDate" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="AddedByServiceNumber" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="DateAdded" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Active" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="ReviewExceptions" Relationship="IMU.EPM.System.Data.FK__ReviewExc__Revie__4C214075" FromRole="ReviewPeriod" ToRole="ReviewException" />
+          <NavigationProperty Name="CompletedProcesses" Relationship="IMU.EPM.System.Data.FK__Completed__Revie__1A54DAB7" FromRole="ReviewPeriod" ToRole="CompletedProcess" />
+          <NavigationProperty Name="NewCommerNotifications" Relationship="IMU.EPM.System.Data.FK__NewCommer__Revie__322C6448" FromRole="ReviewPeriod" ToRole="NewCommerNotification" />
+          <NavigationProperty Name="Schedules" Relationship="IMU.EPM.System.Data.FK__Schedule__Review__3F865F66" FromRole="ReviewPeriod" ToRole="Schedule" />
+          <NavigationProperty Name="ReviewDelegations" Relationship="IMU.EPM.System.Data.FK__ReviewDel__Revie__09E968C4" FromRole="ReviewPeriod" ToRole="ReviewDelegation" />
+          <NavigationProperty Name="Reviews" Relationship="IMU.EPM.System.Data.FK__Review__ReviewPe__1837881B" FromRole="ReviewPeriod" ToRole="Review" />
+        </EntityType>
+        <EntityType Name="ReviewStatu">
+          <Key>
+            <PropertyRef Name="ReviewStatusId" />
+          </Key>
+          <Property Name="ReviewStatusId" Type="IMU.EPM.System.Data.ReviewStatusEnum" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Description" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="EnumDescription" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="ReviewApprovals" Relationship="IMU.EPM.System.Data.FK__ReviewApp__Revie__54B68676" FromRole="ReviewStatu" ToRole="ReviewApproval" />
+          <NavigationProperty Name="Reviews" Relationship="IMU.EPM.System.Data.FK__Review__ReviewSt__192BAC54" FromRole="ReviewStatu" ToRole="Review" />
+        </EntityType>
+        <Association Name="FK__ReviewCom__Comme__7C3A67EB">
+          <End Type="IMU.EPM.System.Data.CommentType" Role="CommentType" Multiplicity="1" />
+          <End Type="IMU.EPM.System.Data.ReviewComment" Role="ReviewComment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CommentType">
+              <PropertyRef Name="CommentTypeId" />
+            </Principal>
+            <Dependent Role="ReviewComment">
+              <PropertyRef Name="CommentTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__EpmUserRo__EpmRo__7C055DC1">
+          <End Type="IMU.EPM.System.Data.EpmRole" Role="EpmRole" Multiplicity="1" />
+          <End Type="IMU.EPM.System.Data.EpmUserRole" Role="EpmUserRole" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EpmRole">
+              <PropertyRef Name="EpmRoleId" />
+            </Principal>
+            <Dependent Role="EpmUserRole">
+              <PropertyRef Name="EpmRoleId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ReviewApp__Revie__54B68676">
+          <End Type="IMU.EPM.System.Data.ReviewStatu" Role="ReviewStatu" Multiplicity="1" />
+          <End Type="IMU.EPM.System.Data.ReviewApproval" Role="ReviewApproval" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ReviewStatu">
+              <PropertyRef Name="ReviewStatusId" />
+            </Principal>
+            <Dependent Role="ReviewApproval">
+              <PropertyRef Name="ReviewStatusId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ReviewExc__Revie__4C214075">
+          <End Type="IMU.EPM.System.Data.ReviewPeriod" Role="ReviewPeriod" Multiplicity="1" />
+          <End Type="IMU.EPM.System.Data.ReviewException" Role="ReviewException" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ReviewPeriod">
+              <PropertyRef Name="ReviewPeriodId" />
+            </Principal>
+            <Dependent Role="ReviewException">
+              <PropertyRef Name="ReviewPeriodId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ReviewExc__Revie__4D1564AE">
+          <End Type="IMU.EPM.System.Data.ReviewExceptionType" Role="ReviewExceptionType" Multiplicity="1" />
+          <End Type="IMU.EPM.System.Data.ReviewException" Role="ReviewException" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ReviewExceptionType">
+              <PropertyRef Name="ReviewExceptionTypeId" />
+            </Principal>
+            <Dependent Role="ReviewException">
+              <PropertyRef Name="ReviewExceptionTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="CompletedProcess">
+          <Key>
+            <PropertyRef Name="CompletedProcessId" />
+          </Key>
+          <Property Name="CompletedProcessId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ProcessTypeId" Type="IMU.EPM.System.Data.ProcessTypeEnum" Nullable="false" />
+          <Property Name="NotificationStateId" Type="IMU.EPM.System.Data.NotificationStateEnum" Nullable="false" />
+          <Property Name="ReviewPeriodId" Type="Int32" Nullable="false" />
+          <Property Name="Message" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="LastUpdated" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="NotificationState" Relationship="IMU.EPM.System.Data.FK__Completed__Notif__1C3D2329" FromRole="CompletedProcess" ToRole="NotificationState" />
+          <NavigationProperty Name="ProcessType" Relationship="IMU.EPM.System.Data.FK__Completed__Proce__1B48FEF0" FromRole="CompletedProcess" ToRole="ProcessType" />
+          <NavigationProperty Name="ReviewPeriod" Relationship="IMU.EPM.System.Data.FK__Completed__Revie__1A54DAB7" FromRole="CompletedProcess" ToRole="ReviewPeriod" />
+        </EntityType>
+        <Association Name="FK__Completed__Notif__1C3D2329">
+          <End Type="IMU.EPM.System.Data.NotificationState" Role="NotificationState" Multiplicity="1" />
+          <End Type="IMU.EPM.System.Data.CompletedProcess" Role="CompletedProcess" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="NotificationState">
+              <PropertyRef Name="NotificationStateId" />
+            </Principal>
+            <Dependent Role="CompletedProcess">
+              <PropertyRef Name="NotificationStateId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Completed__Proce__1B48FEF0">
+          <End Type="IMU.EPM.System.Data.ProcessType" Role="ProcessType" Multiplicity="1" />
+          <End Type="IMU.EPM.System.Data.CompletedProcess" Role="CompletedProcess" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ProcessType">
+              <PropertyRef Name="ProcessTypeId" />
+            </Principal>
+            <Dependent Role="CompletedProcess">
+              <PropertyRef Name="ProcessTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Completed__Revie__1A54DAB7">
+          <End Type="IMU.EPM.System.Data.ReviewPeriod" Role="ReviewPeriod" Multiplicity="1" />
+          <End Type="IMU.EPM.System.Data.CompletedProcess" Role="CompletedProcess" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ReviewPeriod">
+              <PropertyRef Name="ReviewPeriodId" />
+            </Principal>
+            <Dependent Role="CompletedProcess">
+              <PropertyRef Name="ReviewPeriodId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="NewCommerNotification">
+          <Key>
+            <PropertyRef Name="NewCommerNotificationId" />
+          </Key>
+          <Property Name="NewCommerNotificationId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Notification" Type="String" Nullable="false" MaxLength="2000" FixedLength="false" Unicode="false" />
+          <Property Name="ManagerServiceNumber" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="EmployeeServiceNumber" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="Deleted" Type="Boolean" Nullable="false" />
+          <Property Name="Relayed" Type="Boolean" Nullable="false" />
+          <Property Name="ReviewPeriodId" Type="Int32" Nullable="false" />
+          <Property Name="DateCreated" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="RelayedToServiceNumber" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="DateRelayed" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="ReviewPeriod" Relationship="IMU.EPM.System.Data.FK__NewCommer__Revie__322C6448" FromRole="NewCommerNotification" ToRole="ReviewPeriod" />
+        </EntityType>
+        <Association Name="FK__NewCommer__Revie__322C6448">
+          <End Type="IMU.EPM.System.Data.ReviewPeriod" Role="ReviewPeriod" Multiplicity="1" />
+          <End Type="IMU.EPM.System.Data.NewCommerNotification" Role="NewCommerNotification" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ReviewPeriod">
+              <PropertyRef Name="ReviewPeriodId" />
+            </Principal>
+            <Dependent Role="NewCommerNotification">
+              <PropertyRef Name="ReviewPeriodId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="Schedule">
+          <Key>
+            <PropertyRef Name="ScheduleId" />
+          </Key>
+          <Property Name="ScheduleId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ServiceNumber" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="ManagerServiceNumber" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="ReviewPeriodId" Type="Int32" Nullable="false" />
+          <Property Name="Location" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="Title" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Notification" Type="String" Nullable="false" MaxLength="2000" FixedLength="false" Unicode="false" />
+          <Property Name="DateFrom" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="DateTo" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="DateScheduled" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="IsDeleted" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="ReviewPeriod" Relationship="IMU.EPM.System.Data.FK__Schedule__Review__3F865F66" FromRole="Schedule" ToRole="ReviewPeriod" />
+        </EntityType>
+        <Association Name="FK__Schedule__Review__3F865F66">
+          <End Type="IMU.EPM.System.Data.ReviewPeriod" Role="ReviewPeriod" Multiplicity="1" />
+          <End Type="IMU.EPM.System.Data.Schedule" Role="Schedule" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ReviewPeriod">
+              <PropertyRef Name="ReviewPeriodId" />
+            </Principal>
+            <Dependent Role="Schedule">
+              <PropertyRef Name="ReviewPeriodId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="PlanApprovalStage">
+          <Key>
+            <PropertyRef Name="PlanApprovalStageId" />
+          </Key>
+          <Property Name="PlanApprovalStageId" Type="IMU.EPM.System.Data.PlanApprovalStageEnum" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Description" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="EnumDescription" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="PlanApprovalFiles" Relationship="IMU.EPM.System.Data.FK__PlanAppro__PlanA__6FF48C97" FromRole="PlanApprovalStage" ToRole="PlanApprovalFile" />
+        </EntityType>
+        <EnumType Name="PlanApprovalStageEnum" a:ExternalTypeName="IMU.EPM.System.BE.PlanApprovalStageEnum" xmlns:a="http://schemas.microsoft.com/ado/2006/04/codegeneration" />
+        <EntityType Name="ReviewDelegation">
+          <Key>
+            <PropertyRef Name="DelegationId" />
+          </Key>
+          <Property Name="DelegationId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ReviewDelegationTypeId" Type="IMU.EPM.System.Data.ReviewDelegationTypeEnum" Nullable="false" />
+          <Property Name="ReviewPeriodId" Type="Int32" Nullable="false" />
+          <Property Name="ManagerServiceNumber" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="DelegateeServiceNumber" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="AddedByServiceNumber" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="StartDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="EndDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="LastUpdated" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="DateAdded" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="ReviewDelegationType" Relationship="IMU.EPM.System.Data.FK__ReviewDel__Revie__08F5448B" FromRole="ReviewDelegation" ToRole="ReviewDelegationType" />
+          <NavigationProperty Name="ReviewPeriod" Relationship="IMU.EPM.System.Data.FK__ReviewDel__Revie__09E968C4" FromRole="ReviewDelegation" ToRole="ReviewPeriod" />
+        </EntityType>
+        <EntityType Name="ReviewDelegationType">
+          <Key>
+            <PropertyRef Name="ReviewDelegationTypeId" />
+          </Key>
+          <Property Name="ReviewDelegationTypeId" Type="IMU.EPM.System.Data.ReviewDelegationTypeEnum" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Description" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="EnumDescription" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="ReviewDelegations" Relationship="IMU.EPM.System.Data.FK__ReviewDel__Revie__08F5448B" FromRole="ReviewDelegationType" ToRole="ReviewDelegation" />
+        </EntityType>
+        <Association Name="FK__ReviewDel__Revie__08F5448B">
+          <End Type="IMU.EPM.System.Data.ReviewDelegationType" Role="ReviewDelegationType" Multiplicity="1" />
+          <End Type="IMU.EPM.System.Data.ReviewDelegation" Role="ReviewDelegation" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ReviewDelegationType">
+              <PropertyRef Name="ReviewDelegationTypeId" />
+            </Principal>
+            <Dependent Role="ReviewDelegation">
+              <PropertyRef Name="ReviewDelegationTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ReviewDel__Revie__09E968C4">
+          <End Type="IMU.EPM.System.Data.ReviewPeriod" Role="ReviewPeriod" Multiplicity="1" />
+          <End Type="IMU.EPM.System.Data.ReviewDelegation" Role="ReviewDelegation" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ReviewPeriod">
+              <PropertyRef Name="ReviewPeriodId" />
+            </Principal>
+            <Dependent Role="ReviewDelegation">
+              <PropertyRef Name="ReviewPeriodId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EnumType Name="ReviewDelegationTypeEnum" a:ExternalTypeName="IMU.EPM.System.BE.ReviewDelegationTypeEnum" xmlns:a="http://schemas.microsoft.com/ado/2006/04/codegeneration" />
+        <EntityType Name="ReviewFileUploadLink">
+          <Key>
+            <PropertyRef Name="ReviewFileUploadLinkId" />
+          </Key>
+          <Property Name="ReviewFileUploadLinkId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ReviewId" Type="Int32" Nullable="false" />
+          <Property Name="Title" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="Link" Type="String" Nullable="false" MaxLength="2000" FixedLength="false" Unicode="false" />
+          <Property Name="ReviewFileTypeId" Type="IMU.EPM.System.Data.ReviewFileTypeEnum" Nullable="false" />
+          <Property Name="AddedBy" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="DateAdded" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="ReviewFileType" Relationship="IMU.EPM.System.Data.FK__ReviewFil__Revie__10966653" FromRole="ReviewFileUploadLink" ToRole="ReviewFileType" />
+          <NavigationProperty Name="Review" Relationship="IMU.EPM.System.Data.FK__ReviewFil__Revie__32EB7E57" FromRole="ReviewFileUploadLink" ToRole="Review" />
+        </EntityType>
+        <Association Name="FK__ReviewFil__Revie__10966653">
+          <End Type="IMU.EPM.System.Data.ReviewFileType" Role="ReviewFileType" Multiplicity="1" />
+          <End Type="IMU.EPM.System.Data.ReviewFileUploadLink" Role="ReviewFileUploadLink" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ReviewFileType">
+              <PropertyRef Name="ReviewFileTypeId" />
+            </Principal>
+            <Dependent Role="ReviewFileUploadLink">
+              <PropertyRef Name="ReviewFileTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="Review">
+          <Key>
+            <PropertyRef Name="ReviewId" />
+          </Key>
+          <Property Name="ReviewId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ReviewPeriodId" Type="Int32" Nullable="false" />
+          <Property Name="ServiceNumber" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="ManagerServiceNumber" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="ModeratorServiceNumber" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="ReviewStatusId" Type="IMU.EPM.System.Data.ReviewStatusEnum" Nullable="false" />
+          <Property Name="IsLocked" Type="Boolean" Nullable="false" />
+          <Property Name="DateCreated" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="AddedByServiceNumber" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Competencies" Relationship="IMU.EPM.System.Data.FK__Competenc__Revie__286DEFE4" FromRole="Review" ToRole="Competency" />
+          <NavigationProperty Name="ReviewPeriod" Relationship="IMU.EPM.System.Data.FK__Review__ReviewPe__1837881B" FromRole="Review" ToRole="ReviewPeriod" />
+          <NavigationProperty Name="ReviewStatu" Relationship="IMU.EPM.System.Data.FK__Review__ReviewSt__192BAC54" FromRole="Review" ToRole="ReviewStatu" />
+          <NavigationProperty Name="ReviewApprovals" Relationship="IMU.EPM.System.Data.FK__ReviewApp__Revie__3A8CA01F" FromRole="Review" ToRole="ReviewApproval" />
+          <NavigationProperty Name="ReviewFileUploadLinks" Relationship="IMU.EPM.System.Data.FK__ReviewFil__Revie__32EB7E57" FromRole="Review" ToRole="ReviewFileUploadLink" />
+          <NavigationProperty Name="ReviewLearningPlans" Relationship="IMU.EPM.System.Data.FK__ReviewLea__Revie__2C3E80C8" FromRole="Review" ToRole="ReviewLearningPlan" />
+          <NavigationProperty Name="ReviewObjectives" Relationship="IMU.EPM.System.Data.FK__ReviewObj__Revie__249D5F00" FromRole="Review" ToRole="ReviewObjective" />
+          <NavigationProperty Name="PlanApprovalFiles" Relationship="IMU.EPM.System.Data.FK__PlanAppro__Revie__6F00685E" FromRole="Review" ToRole="PlanApprovalFile" />
+          <NavigationProperty Name="ReviewFiles" Relationship="IMU.EPM.System.Data.FK__ReviewFil__Revie__6B2FD77A" FromRole="Review" ToRole="ReviewFile" />
+          <NavigationProperty Name="ReviewKeyPerformanceAreas" Relationship="IMU.EPM.System.Data.FK__ReviewKey__Revie__02084FDA" FromRole="Review" ToRole="ReviewKeyPerformanceArea" />
+        </EntityType>
+        <Association Name="FK__Competenc__Revie__286DEFE4">
+          <End Type="IMU.EPM.System.Data.Review" Role="Review" Multiplicity="1" />
+          <End Type="IMU.EPM.System.Data.Competency" Role="Competency" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Review">
+              <PropertyRef Name="ReviewId" />
+            </Principal>
+            <Dependent Role="Competency">
+              <PropertyRef Name="ReviewId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Review__ReviewPe__1837881B">
+          <End Type="IMU.EPM.System.Data.ReviewPeriod" Role="ReviewPeriod" Multiplicity="1" />
+          <End Type="IMU.EPM.System.Data.Review" Role="Review" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ReviewPeriod">
+              <PropertyRef Name="ReviewPeriodId" />
+            </Principal>
+            <Dependent Role="Review">
+              <PropertyRef Name="ReviewPeriodId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Review__ReviewSt__192BAC54">
+          <End Type="IMU.EPM.System.Data.ReviewStatu" Role="ReviewStatu" Multiplicity="1" />
+          <End Type="IMU.EPM.System.Data.Review" Role="Review" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ReviewStatu">
+              <PropertyRef Name="ReviewStatusId" />
+            </Principal>
+            <Dependent Role="Review">
+              <PropertyRef Name="ReviewStatusId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ReviewApp__Revie__3A8CA01F">
+          <End Type="IMU.EPM.System.Data.Review" Role="Review" Multiplicity="1" />
+          <End Type="IMU.EPM.System.Data.ReviewApproval" Role="ReviewApproval" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Review">
+              <PropertyRef Name="ReviewId" />
+            </Principal>
+            <Dependent Role="ReviewApproval">
+              <PropertyRef Name="ReviewId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ReviewFil__Revie__32EB7E57">
+          <End Type="IMU.EPM.System.Data.Review" Role="Review" Multiplicity="1" />
+          <End Type="IMU.EPM.System.Data.ReviewFileUploadLink" Role="ReviewFileUploadLink" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Review">
+              <PropertyRef Name="ReviewId" />
+            </Principal>
+            <Dependent Role="ReviewFileUploadLink">
+              <PropertyRef Name="ReviewId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ReviewLea__Revie__2C3E80C8">
+          <End Type="IMU.EPM.System.Data.Review" Role="Review" Multiplicity="1" />
+          <End Type="IMU.EPM.System.Data.ReviewLearningPlan" Role="ReviewLearningPlan" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Review">
+              <PropertyRef Name="ReviewId" />
+            </Principal>
+            <Dependent Role="ReviewLearningPlan">
+              <PropertyRef Name="ReviewId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ReviewObj__Revie__249D5F00">
+          <End Type="IMU.EPM.System.Data.Review" Role="Review" Multiplicity="1" />
+          <End Type="IMU.EPM.System.Data.ReviewObjective" Role="ReviewObjective" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Review">
+              <PropertyRef Name="ReviewId" />
+            </Principal>
+            <Dependent Role="ReviewObjective">
+              <PropertyRef Name="ReviewId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="ReviewIndicator">
+          <Key>
+            <PropertyRef Name="ReviewIndicatorId" />
+          </Key>
+          <Property Name="ReviewIndicatorId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ReviewKeyPerformanceAreaId" Type="Int32" Nullable="false" />
+          <Property Name="Indicator" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="Weighting" Type="Int32" Nullable="false" />
+          <Property Name="MidTermScore" Type="Int32" />
+          <Property Name="MidTermWeightedScore" Type="Decimal" Precision="3" Scale="2" />
+          <Property Name="FinalScore" Type="Int32" />
+          <Property Name="FinalWeightedScore" Type="Decimal" Precision="3" Scale="2" />
+          <Property Name="AddedByServiceNumber" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="DateAdded" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="ReviewKeyPerformanceArea" Relationship="IMU.EPM.System.Data.FK__ReviewInd__Revie__01142BA1" FromRole="ReviewIndicator" ToRole="ReviewKeyPerformanceArea" />
+        </EntityType>
+        <EntityType Name="PlanApprovalFile">
+          <Key>
+            <PropertyRef Name="PlanApprovalFileId" />
+          </Key>
+          <Property Name="PlanApprovalFileId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ReviewId" Type="Int32" Nullable="false" />
+          <Property Name="PlanApprovalStageId" Type="IMU.EPM.System.Data.PlanApprovalStageEnum" Nullable="false" />
+          <Property Name="FileName" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="SharepointLink" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="AddedBy" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="DateAdded" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="PlanApprovalStage" Relationship="IMU.EPM.System.Data.FK__PlanAppro__PlanA__6FF48C97" FromRole="PlanApprovalFile" ToRole="PlanApprovalStage" />
+          <NavigationProperty Name="Review" Relationship="IMU.EPM.System.Data.FK__PlanAppro__Revie__6F00685E" FromRole="PlanApprovalFile" ToRole="Review" />
+        </EntityType>
+        <EntityType Name="ReviewFile">
+          <Key>
+            <PropertyRef Name="ReviewFileId" />
+          </Key>
+          <Property Name="ReviewFileId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ReviewId" Type="Int32" Nullable="false" />
+          <Property Name="ReviewFileTypeId" Type="IMU.EPM.System.Data.ReviewFileTypeEnum" Nullable="false" />
+          <Property Name="Title" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="FileName" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="AddedBy" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="SharepointLink" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="DateAdded" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="Review" Relationship="IMU.EPM.System.Data.FK__ReviewFil__Revie__6B2FD77A" FromRole="ReviewFile" ToRole="Review" />
+          <NavigationProperty Name="ReviewFileType" Relationship="IMU.EPM.System.Data.FK__ReviewFil__Revie__6C23FBB3" FromRole="ReviewFile" ToRole="ReviewFileType" />
+        </EntityType>
+        <Association Name="FK__PlanAppro__PlanA__6FF48C97">
+          <End Type="IMU.EPM.System.Data.PlanApprovalStage" Role="PlanApprovalStage" Multiplicity="1" />
+          <End Type="IMU.EPM.System.Data.PlanApprovalFile" Role="PlanApprovalFile" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PlanApprovalStage">
+              <PropertyRef Name="PlanApprovalStageId" />
+            </Principal>
+            <Dependent Role="PlanApprovalFile">
+              <PropertyRef Name="PlanApprovalStageId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__PlanAppro__Revie__6F00685E">
+          <End Type="IMU.EPM.System.Data.Review" Role="Review" Multiplicity="1" />
+          <End Type="IMU.EPM.System.Data.PlanApprovalFile" Role="PlanApprovalFile" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Review">
+              <PropertyRef Name="ReviewId" />
+            </Principal>
+            <Dependent Role="PlanApprovalFile">
+              <PropertyRef Name="ReviewId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ReviewFil__Revie__6B2FD77A">
+          <End Type="IMU.EPM.System.Data.Review" Role="Review" Multiplicity="1" />
+          <End Type="IMU.EPM.System.Data.ReviewFile" Role="ReviewFile" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Review">
+              <PropertyRef Name="ReviewId" />
+            </Principal>
+            <Dependent Role="ReviewFile">
+              <PropertyRef Name="ReviewId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ReviewFil__Revie__6C23FBB3">
+          <End Type="IMU.EPM.System.Data.ReviewFileType" Role="ReviewFileType" Multiplicity="1" />
+          <End Type="IMU.EPM.System.Data.ReviewFile" Role="ReviewFile" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ReviewFileType">
+              <PropertyRef Name="ReviewFileTypeId" />
+            </Principal>
+            <Dependent Role="ReviewFile">
+              <PropertyRef Name="ReviewFileTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="EpmUser">
+          <Key>
+            <PropertyRef Name="UserId" />
+          </Key>
+          <Property Name="UserId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ServiceNumber" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="PasswordHash" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+          <Property Name="PasswordChangeDate" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="EpmUserPasswordHistories" Relationship="IMU.EPM.System.Data.FK__EpmUserPa__UserI__29221CFB" FromRole="EpmUser" ToRole="EpmUserPasswordHistory" />
+          <NavigationProperty Name="EpmUserRoles" Relationship="IMU.EPM.System.Data.FK__EpmUserRo__EpmRo__2BFE89A6" FromRole="EpmUser" ToRole="EpmUserRole" />
+        </EntityType>
+        <EntityType Name="EpmUserPasswordHistory">
+          <Key>
+            <PropertyRef Name="EpmUserPasswordHistoryId" />
+          </Key>
+          <Property Name="EpmUserPasswordHistoryId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UserId" Type="Int32" Nullable="false" />
+          <Property Name="PasswordHash" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="DateAdded" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="EpmUser" Relationship="IMU.EPM.System.Data.FK__EpmUserPa__UserI__29221CFB" FromRole="EpmUserPasswordHistory" ToRole="EpmUser" />
+        </EntityType>
+        <Association Name="FK__EpmUserPa__UserI__29221CFB">
+          <End Type="IMU.EPM.System.Data.EpmUser" Role="EpmUser" Multiplicity="1" />
+          <End Type="IMU.EPM.System.Data.EpmUserPasswordHistory" Role="EpmUserPasswordHistory" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EpmUser">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="EpmUserPasswordHistory">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__EpmUserRo__EpmRo__2BFE89A6">
+          <End Type="IMU.EPM.System.Data.EpmUser" Role="EpmUser" Multiplicity="1" />
+          <End Type="IMU.EPM.System.Data.EpmUserRole" Role="EpmUserRole" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EpmUser">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="EpmUserRole">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="Client">
+          <Key>
+            <PropertyRef Name="ClientKeyId" />
+          </Key>
+          <Property Name="ClientKeyId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ClientId" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="ClientSecret" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="ClientName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Active" Type="Boolean" Nullable="false" />
+          <Property Name="RefreshTokenLifetime" Type="Int32" Nullable="false" />
+          <Property Name="AllowedOrigin" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="RedirectUri">
+          <Key>
+            <PropertyRef Name="RedirectUriId" />
+          </Key>
+          <Property Name="RedirectUriId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ClientId" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="Uri" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="RefreshToken">
+          <Key>
+            <PropertyRef Name="RefreshTokenId" />
+          </Key>
+          <Property Name="RefreshTokenId" Type="String" Nullable="false" MaxLength="128" FixedLength="false" Unicode="true" />
+          <Property Name="UserName" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="ClientId" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="IssuedTime" Type="DateTime" Precision="3" />
+          <Property Name="ExpiryTime" Type="DateTime" Precision="3" />
+          <Property Name="ProtectedTicket" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="SignIn">
+          <Key>
+            <PropertyRef Name="SignInId" />
+          </Key>
+          <Property Name="SignInId" Type="Guid" Nullable="false" />
+          <Property Name="ClientId" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="RedirectUri" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Username" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="PartialSignInTime" Type="DateTime" Nullable="false" Precision="3" />
+        </EntityType>
+        <EntityType Name="ReviewKeyPerformanceArea">
+          <Key>
+            <PropertyRef Name="ReviewKeyPerformanceAreaId" />
+          </Key>
+          <Property Name="ReviewKeyPerformanceAreaId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ReviewId" Type="Int32" Nullable="false" />
+          <Property Name="KeyPerformanceArea" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="ManagerComment" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="ModeratorComment" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="AddedByServiceNumber" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="DateAdded" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Weighting" Type="Int32" />
+          <NavigationProperty Name="Review" Relationship="IMU.EPM.System.Data.FK__ReviewKey__Revie__02084FDA" FromRole="ReviewKeyPerformanceArea" ToRole="Review" />
+          <NavigationProperty Name="ReviewIndicators" Relationship="IMU.EPM.System.Data.FK__ReviewInd__Revie__01142BA1" FromRole="ReviewKeyPerformanceArea" ToRole="ReviewIndicator" />
+        </EntityType>
+        <Association Name="FK__ReviewKey__Revie__02084FDA">
+          <End Type="IMU.EPM.System.Data.Review" Role="Review" Multiplicity="1" />
+          <End Type="IMU.EPM.System.Data.ReviewKeyPerformanceArea" Role="ReviewKeyPerformanceArea" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Review">
+              <PropertyRef Name="ReviewId" />
+            </Principal>
+            <Dependent Role="ReviewKeyPerformanceArea">
+              <PropertyRef Name="ReviewId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ReviewInd__Revie__01142BA1">
+          <End Type="IMU.EPM.System.Data.ReviewKeyPerformanceArea" Role="ReviewKeyPerformanceArea" Multiplicity="1" />
+          <End Type="IMU.EPM.System.Data.ReviewIndicator" Role="ReviewIndicator" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ReviewKeyPerformanceArea">
+              <PropertyRef Name="ReviewKeyPerformanceAreaId" />
+            </Principal>
+            <Dependent Role="ReviewIndicator">
+              <PropertyRef Name="ReviewKeyPerformanceAreaId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="IMUEPMSystemDataStoreContainer" CdmEntityContainer="EPMDataContext">
+          <FunctionImportMapping FunctionImportName="pr_ClonePlan" FunctionName="IMU.EPM.System.Data.Store.pr_ClonePlan" />
+          <EntitySetMapping Name="CommentTypes">
+            <EntityTypeMapping TypeName="IMU.EPM.System.Data.CommentType">
+              <MappingFragment StoreEntitySet="CommentType">
+                <ScalarProperty Name="EnumDescription" ColumnName="EnumDescription" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="CommentTypeId" ColumnName="CommentTypeId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Competencies">
+            <EntityTypeMapping TypeName="IMU.EPM.System.Data.Competency">
+              <MappingFragment StoreEntitySet="Competency">
+                <ScalarProperty Name="ReviewId" ColumnName="ReviewId" />
+                <ScalarProperty Name="DateAdded" ColumnName="DateAdded" />
+                <ScalarProperty Name="AddedByServiceNumber" ColumnName="AddedByServiceNumber" />
+                <ScalarProperty Name="Remark" ColumnName="Remark" />
+                <ScalarProperty Name="PerformanceStandard" ColumnName="PerformanceStandard" />
+                <ScalarProperty Name="ReviewCompetency" ColumnName="ReviewCompetency" />
+                <ScalarProperty Name="CompetencyId" ColumnName="CompetencyId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="EpmRoles">
+            <EntityTypeMapping TypeName="IMU.EPM.System.Data.EpmRole">
+              <MappingFragment StoreEntitySet="EpmRole">
+                <ScalarProperty Name="EnumDescription" ColumnName="EnumDescription" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="EpmRoleId" ColumnName="EpmRoleId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="EpmUserRoles">
+            <EntityTypeMapping TypeName="IMU.EPM.System.Data.EpmUserRole">
+              <MappingFragment StoreEntitySet="EpmUserRole">
+                <ScalarProperty Name="EpmRoleId" ColumnName="EpmRoleId" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="EpmUserRoleId" ColumnName="EpmUserRoleId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="NotificationGroups">
+            <EntityTypeMapping TypeName="IMU.EPM.System.Data.NotificationGroup">
+              <MappingFragment StoreEntitySet="NotificationGroup">
+                <ScalarProperty Name="ActiveDirectoryUsername" ColumnName="ActiveDirectoryUsername" />
+                <ScalarProperty Name="Designation" ColumnName="Designation" />
+                <ScalarProperty Name="TaskGrade" ColumnName="TaskGrade" />
+                <ScalarProperty Name="DateEngaged" ColumnName="DateEngaged" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="ManagerServiceNumber" ColumnName="ManagerServiceNumber" />
+                <ScalarProperty Name="IsManager" ColumnName="IsManager" />
+                <ScalarProperty Name="Surname" ColumnName="Surname" />
+                <ScalarProperty Name="FirstName" ColumnName="FirstName" />
+                <ScalarProperty Name="ServiceNumber" ColumnName="ServiceNumber" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="NotificationStates">
+            <EntityTypeMapping TypeName="IMU.EPM.System.Data.NotificationState">
+              <MappingFragment StoreEntitySet="NotificationState">
+                <ScalarProperty Name="EnumDescription" ColumnName="EnumDescription" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="NotificationStateId" ColumnName="NotificationStateId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ProcessTypes">
+            <EntityTypeMapping TypeName="IMU.EPM.System.Data.ProcessType">
+              <MappingFragment StoreEntitySet="ProcessType">
+                <ScalarProperty Name="EnumDescription" ColumnName="EnumDescription" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="ProcessTypeId" ColumnName="ProcessTypeId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ReviewApprovals">
+            <EntityTypeMapping TypeName="IMU.EPM.System.Data.ReviewApproval">
+              <MappingFragment StoreEntitySet="ReviewApproval">
+                <ScalarProperty Name="Comment" ColumnName="Comment" />
+                <ScalarProperty Name="ApproverServiceNumber" ColumnName="ApproverServiceNumber" />
+                <ScalarProperty Name="DateOfApproval" ColumnName="DateOfApproval" />
+                <ScalarProperty Name="Approved" ColumnName="Approved" />
+                <ScalarProperty Name="ReviewStatusId" ColumnName="ReviewStatusId" />
+                <ScalarProperty Name="ReviewId" ColumnName="ReviewId" />
+                <ScalarProperty Name="ReviewApprovalId" ColumnName="ReviewApprovalId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ReviewComments">
+            <EntityTypeMapping TypeName="IMU.EPM.System.Data.ReviewComment">
+              <MappingFragment StoreEntitySet="ReviewComment">
+                <ScalarProperty Name="CommentDate" ColumnName="CommentDate" />
+                <ScalarProperty Name="CommentedByServiceNumber" ColumnName="CommentedByServiceNumber" />
+                <ScalarProperty Name="CommentTypeId" ColumnName="CommentTypeId" />
+                <ScalarProperty Name="Comment" ColumnName="Comment" />
+                <ScalarProperty Name="CommentIdentifier" ColumnName="CommentIdentifier" />
+                <ScalarProperty Name="CommentId" ColumnName="CommentId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ReviewExceptions">
+            <EntityTypeMapping TypeName="IMU.EPM.System.Data.ReviewException">
+              <MappingFragment StoreEntitySet="ReviewException">
+                <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+                <ScalarProperty Name="ReviewExceptionTypeId" ColumnName="ReviewExceptionTypeId" />
+                <ScalarProperty Name="ReviewPeriodId" ColumnName="ReviewPeriodId" />
+                <ScalarProperty Name="ExceptionEndDate" ColumnName="ExceptionEndDate" />
+                <ScalarProperty Name="ExceptionStartDate" ColumnName="ExceptionStartDate" />
+                <ScalarProperty Name="DateAdded" ColumnName="DateAdded" />
+                <ScalarProperty Name="AddedByServiceNumber" ColumnName="AddedByServiceNumber" />
+                <ScalarProperty Name="ExceptionServiceNumber" ColumnName="ExceptionServiceNumber" />
+                <ScalarProperty Name="ReviewExceptionId" ColumnName="ReviewExceptionId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ReviewExceptionTypes">
+            <EntityTypeMapping TypeName="IMU.EPM.System.Data.ReviewExceptionType">
+              <MappingFragment StoreEntitySet="ReviewExceptionType">
+                <ScalarProperty Name="EnumDescription" ColumnName="EnumDescription" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="ReviewExceptionTypeId" ColumnName="ReviewExceptionTypeId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ReviewFileTypes">
+            <EntityTypeMapping TypeName="IMU.EPM.System.Data.ReviewFileType">
+              <MappingFragment StoreEntitySet="ReviewFileType">
+                <ScalarProperty Name="EnumDescription" ColumnName="EnumDescription" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="ReviewFileTypeId" ColumnName="ReviewFileTypeId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ReviewLearningPlans">
+            <EntityTypeMapping TypeName="IMU.EPM.System.Data.ReviewLearningPlan">
+              <MappingFragment StoreEntitySet="ReviewLearningPlan">
+                <ScalarProperty Name="ReviewId" ColumnName="ReviewId" />
+                <ScalarProperty Name="DateAdded" ColumnName="DateAdded" />
+                <ScalarProperty Name="AddedByServiceNumber" ColumnName="AddedByServiceNumber" />
+                <ScalarProperty Name="SupportPerson" ColumnName="SupportPerson" />
+                <ScalarProperty Name="OpportunityCreated" ColumnName="OpportunityCreated" />
+                <ScalarProperty Name="EndDate" ColumnName="EndDate" />
+                <ScalarProperty Name="StartDate" ColumnName="StartDate" />
+                <ScalarProperty Name="ModeOfDelivery" ColumnName="ModeOfDelivery" />
+                <ScalarProperty Name="TrainingDevelopmentActivity" ColumnName="TrainingDevelopmentActivity" />
+                <ScalarProperty Name="OutcomeExpected" ColumnName="OutcomeExpected" />
+                <ScalarProperty Name="SkillsPerformanceGap" ColumnName="SkillsPerformanceGap" />
+                <ScalarProperty Name="LearningPlanId" ColumnName="LearningPlanId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ReviewLinks">
+            <EntityTypeMapping TypeName="IMU.EPM.System.Data.ReviewLink">
+              <MappingFragment StoreEntitySet="ReviewLink">
+                <ScalarProperty Name="CloneReviewId" ColumnName="CloneReviewId" />
+                <ScalarProperty Name="LockedReviewId" ColumnName="LockedReviewId" />
+                <ScalarProperty Name="ReviewLinkId" ColumnName="ReviewLinkId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ReviewObjectives">
+            <EntityTypeMapping TypeName="IMU.EPM.System.Data.ReviewObjective">
+              <MappingFragment StoreEntitySet="ReviewObjective">
+                <ScalarProperty Name="ReviewId" ColumnName="ReviewId" />
+                <ScalarProperty Name="DateAdded" ColumnName="DateAdded" />
+                <ScalarProperty Name="AddedByServiceNumber" ColumnName="AddedByServiceNumber" />
+                <ScalarProperty Name="JobObjective" ColumnName="JobObjective" />
+                <ScalarProperty Name="DepartmentObjective" ColumnName="DepartmentObjective" />
+                <ScalarProperty Name="ReviewObjectiveId" ColumnName="ReviewObjectiveId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ReviewPeriods">
+            <EntityTypeMapping TypeName="IMU.EPM.System.Data.ReviewPeriod">
+              <MappingFragment StoreEntitySet="ReviewPeriod">
+                <ScalarProperty Name="Active" ColumnName="Active" />
+                <ScalarProperty Name="DateAdded" ColumnName="DateAdded" />
+                <ScalarProperty Name="AddedByServiceNumber" ColumnName="AddedByServiceNumber" />
+                <ScalarProperty Name="FinalReviewEndDate" ColumnName="FinalReviewEndDate" />
+                <ScalarProperty Name="FinalReviewStartDate" ColumnName="FinalReviewStartDate" />
+                <ScalarProperty Name="MidTermReviewEndDate" ColumnName="MidTermReviewEndDate" />
+                <ScalarProperty Name="MidTermReviewStartDate" ColumnName="MidTermReviewStartDate" />
+                <ScalarProperty Name="PlanCreationEndDate" ColumnName="PlanCreationEndDate" />
+                <ScalarProperty Name="PlanCreationStartDate" ColumnName="PlanCreationStartDate" />
+                <ScalarProperty Name="Period" ColumnName="Period" />
+                <ScalarProperty Name="ReviewPeriodId" ColumnName="ReviewPeriodId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ReviewStatus">
+            <EntityTypeMapping TypeName="IMU.EPM.System.Data.ReviewStatu">
+              <MappingFragment StoreEntitySet="ReviewStatus">
+                <ScalarProperty Name="EnumDescription" ColumnName="EnumDescription" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="ReviewStatusId" ColumnName="ReviewStatusId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CompletedProcesses">
+            <EntityTypeMapping TypeName="IMU.EPM.System.Data.CompletedProcess">
+              <MappingFragment StoreEntitySet="CompletedProcess">
+                <ScalarProperty Name="LastUpdated" ColumnName="LastUpdated" />
+                <ScalarProperty Name="Message" ColumnName="Message" />
+                <ScalarProperty Name="ReviewPeriodId" ColumnName="ReviewPeriodId" />
+                <ScalarProperty Name="NotificationStateId" ColumnName="NotificationStateId" />
+                <ScalarProperty Name="ProcessTypeId" ColumnName="ProcessTypeId" />
+                <ScalarProperty Name="CompletedProcessId" ColumnName="CompletedProcessId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="NewCommerNotifications">
+            <EntityTypeMapping TypeName="IMU.EPM.System.Data.NewCommerNotification">
+              <MappingFragment StoreEntitySet="NewCommerNotification">
+                <ScalarProperty Name="DateRelayed" ColumnName="DateRelayed" />
+                <ScalarProperty Name="RelayedToServiceNumber" ColumnName="RelayedToServiceNumber" />
+                <ScalarProperty Name="DateCreated" ColumnName="DateCreated" />
+                <ScalarProperty Name="ReviewPeriodId" ColumnName="ReviewPeriodId" />
+                <ScalarProperty Name="Relayed" ColumnName="Relayed" />
+                <ScalarProperty Name="Deleted" ColumnName="Deleted" />
+                <ScalarProperty Name="EmployeeServiceNumber" ColumnName="EmployeeServiceNumber" />
+                <ScalarProperty Name="ManagerServiceNumber" ColumnName="ManagerServiceNumber" />
+                <ScalarProperty Name="Notification" ColumnName="Notification" />
+                <ScalarProperty Name="NewCommerNotificationId" ColumnName="NewCommerNotificationId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Schedules">
+            <EntityTypeMapping TypeName="IMU.EPM.System.Data.Schedule">
+              <MappingFragment StoreEntitySet="Schedule">
+                <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+                <ScalarProperty Name="DateScheduled" ColumnName="DateScheduled" />
+                <ScalarProperty Name="DateTo" ColumnName="DateTo" />
+                <ScalarProperty Name="DateFrom" ColumnName="DateFrom" />
+                <ScalarProperty Name="Notification" ColumnName="Notification" />
+                <ScalarProperty Name="Title" ColumnName="Title" />
+                <ScalarProperty Name="Location" ColumnName="Location" />
+                <ScalarProperty Name="ReviewPeriodId" ColumnName="ReviewPeriodId" />
+                <ScalarProperty Name="ManagerServiceNumber" ColumnName="ManagerServiceNumber" />
+                <ScalarProperty Name="ServiceNumber" ColumnName="ServiceNumber" />
+                <ScalarProperty Name="ScheduleId" ColumnName="ScheduleId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PlanApprovalStages">
+            <EntityTypeMapping TypeName="IMU.EPM.System.Data.PlanApprovalStage">
+              <MappingFragment StoreEntitySet="PlanApprovalStage">
+                <ScalarProperty Name="EnumDescription" ColumnName="EnumDescription" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="PlanApprovalStageId" ColumnName="PlanApprovalStageId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ReviewDelegations">
+            <EntityTypeMapping TypeName="IMU.EPM.System.Data.ReviewDelegation">
+              <MappingFragment StoreEntitySet="ReviewDelegation">
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="DateAdded" ColumnName="DateAdded" />
+                <ScalarProperty Name="LastUpdated" ColumnName="LastUpdated" />
+                <ScalarProperty Name="EndDate" ColumnName="EndDate" />
+                <ScalarProperty Name="StartDate" ColumnName="StartDate" />
+                <ScalarProperty Name="AddedByServiceNumber" ColumnName="AddedByServiceNumber" />
+                <ScalarProperty Name="DelegateeServiceNumber" ColumnName="DelegateeServiceNumber" />
+                <ScalarProperty Name="ManagerServiceNumber" ColumnName="ManagerServiceNumber" />
+                <ScalarProperty Name="ReviewPeriodId" ColumnName="ReviewPeriodId" />
+                <ScalarProperty Name="ReviewDelegationTypeId" ColumnName="ReviewDelegationTypeId" />
+                <ScalarProperty Name="DelegationId" ColumnName="DelegationId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ReviewDelegationTypes">
+            <EntityTypeMapping TypeName="IMU.EPM.System.Data.ReviewDelegationType">
+              <MappingFragment StoreEntitySet="ReviewDelegationType">
+                <ScalarProperty Name="EnumDescription" ColumnName="EnumDescription" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="ReviewDelegationTypeId" ColumnName="ReviewDelegationTypeId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ReviewFileUploadLinks">
+            <EntityTypeMapping TypeName="IMU.EPM.System.Data.ReviewFileUploadLink">
+              <MappingFragment StoreEntitySet="ReviewFileUploadLink">
+                <ScalarProperty Name="DateAdded" ColumnName="DateAdded" />
+                <ScalarProperty Name="AddedBy" ColumnName="AddedBy" />
+                <ScalarProperty Name="ReviewFileTypeId" ColumnName="ReviewFileTypeId" />
+                <ScalarProperty Name="Link" ColumnName="Link" />
+                <ScalarProperty Name="Title" ColumnName="Title" />
+                <ScalarProperty Name="ReviewId" ColumnName="ReviewId" />
+                <ScalarProperty Name="ReviewFileUploadLinkId" ColumnName="ReviewFileUploadLinkId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Reviews">
+            <EntityTypeMapping TypeName="IMU.EPM.System.Data.Review">
+              <MappingFragment StoreEntitySet="Review">
+                <ScalarProperty Name="AddedByServiceNumber" ColumnName="AddedByServiceNumber" />
+                <ScalarProperty Name="DateCreated" ColumnName="DateCreated" />
+                <ScalarProperty Name="IsLocked" ColumnName="IsLocked" />
+                <ScalarProperty Name="ReviewStatusId" ColumnName="ReviewStatusId" />
+                <ScalarProperty Name="ModeratorServiceNumber" ColumnName="ModeratorServiceNumber" />
+                <ScalarProperty Name="ManagerServiceNumber" ColumnName="ManagerServiceNumber" />
+                <ScalarProperty Name="ServiceNumber" ColumnName="ServiceNumber" />
+                <ScalarProperty Name="ReviewPeriodId" ColumnName="ReviewPeriodId" />
+                <ScalarProperty Name="ReviewId" ColumnName="ReviewId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ReviewIndicators">
+            <EntityTypeMapping TypeName="IMU.EPM.System.Data.ReviewIndicator">
+              <MappingFragment StoreEntitySet="ReviewIndicator">
+                <ScalarProperty Name="DateAdded" ColumnName="DateAdded" />
+                <ScalarProperty Name="AddedByServiceNumber" ColumnName="AddedByServiceNumber" />
+                <ScalarProperty Name="FinalWeightedScore" ColumnName="FinalWeightedScore" />
+                <ScalarProperty Name="FinalScore" ColumnName="FinalScore" />
+                <ScalarProperty Name="MidTermWeightedScore" ColumnName="MidTermWeightedScore" />
+                <ScalarProperty Name="MidTermScore" ColumnName="MidTermScore" />
+                <ScalarProperty Name="Weighting" ColumnName="Weighting" />
+                <ScalarProperty Name="Indicator" ColumnName="Indicator" />
+                <ScalarProperty Name="ReviewKeyPerformanceAreaId" ColumnName="ReviewKeyPerformanceAreaId" />
+                <ScalarProperty Name="ReviewIndicatorId" ColumnName="ReviewIndicatorId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PlanApprovalFiles">
+            <EntityTypeMapping TypeName="IMU.EPM.System.Data.PlanApprovalFile">
+              <MappingFragment StoreEntitySet="PlanApprovalFile">
+                <ScalarProperty Name="DateAdded" ColumnName="DateAdded" />
+                <ScalarProperty Name="AddedBy" ColumnName="AddedBy" />
+                <ScalarProperty Name="SharepointLink" ColumnName="SharepointLink" />
+                <ScalarProperty Name="FileName" ColumnName="FileName" />
+                <ScalarProperty Name="PlanApprovalStageId" ColumnName="PlanApprovalStageId" />
+                <ScalarProperty Name="ReviewId" ColumnName="ReviewId" />
+                <ScalarProperty Name="PlanApprovalFileId" ColumnName="PlanApprovalFileId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ReviewFiles">
+            <EntityTypeMapping TypeName="IMU.EPM.System.Data.ReviewFile">
+              <MappingFragment StoreEntitySet="ReviewFile">
+                <ScalarProperty Name="DateAdded" ColumnName="DateAdded" />
+                <ScalarProperty Name="SharepointLink" ColumnName="SharepointLink" />
+                <ScalarProperty Name="AddedBy" ColumnName="AddedBy" />
+                <ScalarProperty Name="FileName" ColumnName="FileName" />
+                <ScalarProperty Name="Title" ColumnName="Title" />
+                <ScalarProperty Name="ReviewFileTypeId" ColumnName="ReviewFileTypeId" />
+                <ScalarProperty Name="ReviewId" ColumnName="ReviewId" />
+                <ScalarProperty Name="ReviewFileId" ColumnName="ReviewFileId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="EpmUsers">
+            <EntityTypeMapping TypeName="IMU.EPM.System.Data.EpmUser">
+              <MappingFragment StoreEntitySet="EpmUser">
+                <ScalarProperty Name="PasswordChangeDate" ColumnName="PasswordChangeDate" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="PasswordHash" ColumnName="PasswordHash" />
+                <ScalarProperty Name="ServiceNumber" ColumnName="ServiceNumber" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="EpmUserPasswordHistories">
+            <EntityTypeMapping TypeName="IMU.EPM.System.Data.EpmUserPasswordHistory">
+              <MappingFragment StoreEntitySet="EpmUserPasswordHistory">
+                <ScalarProperty Name="DateAdded" ColumnName="DateAdded" />
+                <ScalarProperty Name="PasswordHash" ColumnName="PasswordHash" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="EpmUserPasswordHistoryId" ColumnName="EpmUserPasswordHistoryId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Clients">
+            <EntityTypeMapping TypeName="IMU.EPM.System.Data.Client">
+              <MappingFragment StoreEntitySet="Client">
+                <ScalarProperty Name="AllowedOrigin" ColumnName="AllowedOrigin" />
+                <ScalarProperty Name="RefreshTokenLifetime" ColumnName="RefreshTokenLifetime" />
+                <ScalarProperty Name="Active" ColumnName="Active" />
+                <ScalarProperty Name="ClientName" ColumnName="ClientName" />
+                <ScalarProperty Name="ClientSecret" ColumnName="ClientSecret" />
+                <ScalarProperty Name="ClientId" ColumnName="ClientId" />
+                <ScalarProperty Name="ClientKeyId" ColumnName="ClientKeyId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="RedirectUris">
+            <EntityTypeMapping TypeName="IMU.EPM.System.Data.RedirectUri">
+              <MappingFragment StoreEntitySet="RedirectUri">
+                <ScalarProperty Name="Uri" ColumnName="Uri" />
+                <ScalarProperty Name="ClientId" ColumnName="ClientId" />
+                <ScalarProperty Name="RedirectUriId" ColumnName="RedirectUriId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="RefreshTokens">
+            <EntityTypeMapping TypeName="IMU.EPM.System.Data.RefreshToken">
+              <MappingFragment StoreEntitySet="RefreshToken">
+                <ScalarProperty Name="ProtectedTicket" ColumnName="ProtectedTicket" />
+                <ScalarProperty Name="ExpiryTime" ColumnName="ExpiryTime" />
+                <ScalarProperty Name="IssuedTime" ColumnName="IssuedTime" />
+                <ScalarProperty Name="ClientId" ColumnName="ClientId" />
+                <ScalarProperty Name="UserName" ColumnName="UserName" />
+                <ScalarProperty Name="RefreshTokenId" ColumnName="RefreshTokenId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SignIns">
+            <EntityTypeMapping TypeName="IMU.EPM.System.Data.SignIn">
+              <MappingFragment StoreEntitySet="SignIn">
+                <ScalarProperty Name="PartialSignInTime" ColumnName="PartialSignInTime" />
+                <ScalarProperty Name="Username" ColumnName="Username" />
+                <ScalarProperty Name="RedirectUri" ColumnName="RedirectUri" />
+                <ScalarProperty Name="ClientId" ColumnName="ClientId" />
+                <ScalarProperty Name="SignInId" ColumnName="SignInId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ReviewKeyPerformanceAreas">
+            <EntityTypeMapping TypeName="IMU.EPM.System.Data.ReviewKeyPerformanceArea">
+              <MappingFragment StoreEntitySet="ReviewKeyPerformanceArea">
+                <ScalarProperty Name="Weighting" ColumnName="Weighting" />
+                <ScalarProperty Name="DateAdded" ColumnName="DateAdded" />
+                <ScalarProperty Name="AddedByServiceNumber" ColumnName="AddedByServiceNumber" />
+                <ScalarProperty Name="ModeratorComment" ColumnName="ModeratorComment" />
+                <ScalarProperty Name="ManagerComment" ColumnName="ManagerComment" />
+                <ScalarProperty Name="KeyPerformanceArea" ColumnName="KeyPerformanceArea" />
+                <ScalarProperty Name="ReviewId" ColumnName="ReviewId" />
+                <ScalarProperty Name="ReviewKeyPerformanceAreaId" ColumnName="ReviewKeyPerformanceAreaId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

@@ -1,0 +1,32 @@
+<div class="panel panel-info">
+  <div class="panel-heading"><strong>Employee Review Status <span class="badge badge-primary badge-pill">{{
+        this._numberOfEmployeesWithPlans }}</span></strong>
+  </div>
+  <div class="panel-body">
+    <table class="table" id="tblEmployeesWithPlans" name="tblEmployeesWithPlans" datatable
+      [dtOptions]="_dtEmployeesWithPlanOptions">
+      <thead class="bg-grey">
+        <tr>
+          <th>Full Name</th>
+          <th>Review Status</th>
+          <th>Employment Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let employeeWithPlan of this._employeesWithPlans">
+          <td [ngClass]="{ 'text-danger': !employeeWithPlan.isActive }">{{ employeeWithPlan.fullName }}</td>
+          <td [ngClass]="{ 'text-danger': !employeeWithPlan.isActive }">{{ employeeWithPlan.reviewStatus }}</td>
+          <td class="text-danger" *ngIf="!employeeWithPlan.isActive">Terminated</td>
+          <td *ngIf="employeeWithPlan.isActive">Active</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="3">
+            <i class="fa fa-spinner fa-spin" *ngIf="this._employeesWithPlansLoading"></i>
+          </td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+</div>

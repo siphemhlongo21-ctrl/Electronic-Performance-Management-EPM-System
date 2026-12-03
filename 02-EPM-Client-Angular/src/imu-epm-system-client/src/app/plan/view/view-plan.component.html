@@ -1,0 +1,365 @@
+<sd-message [message]="_message"></sd-message>
+<div class="row" *ngIf="this._periods && this._periods.length > 0">
+  <form [formGroup]="this._periodForm">
+    <div class="col-xs-4 col-sm-4 col-md-4">
+      <div class="form-group">
+        <label for="employee">Select Financial Year<sd-required></sd-required>:</label>
+        <select class="form-control" (change)="onPeriodChange()" formControlName="period">
+          <option value="null" [disabled]="true">Select Financial Year</option>
+          <option [ngValue]="period" *ngFor="let period of this._periods">{{
+            period.period }}</option>
+        </select>
+      </div>
+    </div>
+    <div class="col-xs-8 col-sm-8 col-md-8" *ngIf="this._selectedPeriod">
+      <h4 class="text-success" *ngIf="_selectedPeriod.active">The selected financial year is active:<b>{{
+          this._selectedPeriod.period }}</b></h4>
+      <h4 class="text-danger" *ngIf="!_selectedPeriod.active">The selected financial year is closed:<b>{{
+          this._selectedPeriod.period }}</b></h4>
+    </div>
+  </form>
+</div>
+<div class="row" *ngIf="this._reviewId > 0">
+  <div class="col-xs-12 col-sm-12 col-md-12">
+    <div class="panel panel-info">
+      <div class="panel-heading"><strong>Plan</strong></div>
+      <div class="panel-body">
+        <div class="table-responsive">
+          <table class="table table-bordered">
+            <tr>
+              <th role="col" class="bg-grey">Plan Status</th>
+            </tr>
+            <tr>
+              <td> {{ this._reviewStatusDescription }}</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row" *ngIf="this._reviewId > 0">
+  <div class="col-xs-12 col-sm-12 col-md-12">
+    <div class="panel panel-info">
+      <div class="panel-heading"><strong>Objectives</strong></div>
+      <div class="panel-body">
+        <div class="table-responsive" *ngIf="this._objective">
+          <table class="table table-bordered">
+            <tr>
+              <th role="col" class="bg-grey">Department Objective</th>
+              <td>{{ this._objective.departmentObjective }}</td>
+            </tr>
+            <tr>
+              <th role="col" class="bg-grey">Job Objective</th>
+              <td> {{ this._objective.jobObjective }}</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row" *ngIf="this._reviewId > 0">
+  <div class="col-xs-12 col-sm-12 col-md-12">
+    <div class="panel panel-info">
+      <div class="panel-heading"><strong>Key Performance Areas</strong></div>
+      <div class="panel-body">
+        <div class="table-responsive" *ngIf="this._keyPerformanceAreas && this._keyPerformanceAreas.length > 0">
+          <table class="table row-bordered">
+            <thead class="bg-grey">
+              <tr>
+                <th>Key Performance Area</th>
+                <th> KPA Weighting</th>
+                <th>Key Perfomance Indicators</th>
+                <th>Manager Comments</th>
+                <th>Moderator Comments</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let reveiwKpa of _keyPerformanceAreas">
+                <td>
+
+                  {{ reveiwKpa.keyPerformanceArea }}
+                </td>
+                <td>
+
+                  {{ reveiwKpa.weighting }}
+                </td>
+                <td>
+                  <table class="table row-bordered">
+                    <thead>
+                      <tr>
+                        <th>Indicators</th>
+                        <th>Weighting</th>
+                        <th>Midterm Score</th>
+                        <th>Midterm Weighted Score</th>
+                        <th>Final Score</th>
+                        <th>Final Weighted Score</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let reviewIndicator of reveiwKpa.reviewIndicators">
+                        <td>
+                          {{ reviewIndicator.indicator }}
+                        </td>
+                        <td>
+                          {{ reviewIndicator.weighting }}
+                        </td>
+                        <td> {{ reviewIndicator.midTermScore }} </td>
+                        <td>{{ reviewIndicator.midTermWeightedScore | number : '1.2' }}</td>
+                        <td>{{ reviewIndicator.finalScore }}</td>
+                        <td>
+                          {{ reviewIndicator.finalWeightedScore | number : '1.2' }}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </td>
+                <td>{{ reveiwKpa.managerComment }}</td>
+                <td>{{ reveiwKpa.moderatorComment }}</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td><strong>Totals</strong></td>
+                <td><strong>{{ this._totalWeighting }}</strong></td>
+                <td>
+                  <label *ngIf="this._totalMidtermScore > 0"> <strong>Total Midterm Score: {{ this._totalMidtermScore | number : '1.2'}}</strong></label>&nbsp;
+                  <label *ngIf="this._totalFinalScore > 0"><strong>Total Final Score: {{this._totalFinalScore | number  : '1.2' }}</strong></label>
+                </td>
+                <td></td>
+                <td></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row" *ngIf="this._reviewId > 0">
+  <div class="col-xs-12 col-sm-12 col-md-12">
+    <div class="panel panel-info">
+      <div class="panel-heading"><strong>Competencies</strong></div>
+      <div class="panel-body">
+        <div class="table-responsive">
+          <table class="table row-bordered" *ngIf="this._competencies && this._competencies.length > 0">
+            <thead class="bg-grey">
+              <tr>
+                <th scope="col">Competency</th>
+                <th>Performance Standards</th>
+                <th>Remarks / Achievements</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let competency of _competencies">
+                <td>{{ competency.reviewCompetency }}</td>
+                <td>{{ competency.performanceStandard }}</td>
+                <td>{{ competency.remark }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row" *ngIf="this._reviewId > 0">
+  <div class="col-xs-12 col-sm-12 col-md-12">
+    <div class="panel panel-info">
+      <div class="panel-heading"><strong>Learning Plans</strong></div>
+      <div class="panel-body">
+        <div class="table-responsive">
+          <table class="table row-bordered" *ngIf="this._learningPlans && this._learningPlans.length > 0">
+            <thead class="bg-grey">
+              <tr>
+                <th>Skills/Performance Gap</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let learningPlan of _learningPlans">
+                <td>
+                  {{ learningPlan.skillsPerformanceGap }}
+                </td>
+                <td>
+                  <button class="btn"><i class="fa fa-eye" aria-hidden="true" (click)="viewLearningPlan(learningPlan)"
+                      data-target="#mdlLEarningPlan" data-toggle="modal"></i></button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row" *ngIf="this._reviewId > 0">
+  <div class="col-xs-12 col-sm-12 col-md-12">
+    <div class="panel panel-info">
+      <div class="panel-heading"><strong>Review Files</strong>
+        <button class="btn btn-link text-success" data-target="#mdlkUpload" data-toggle="modal" data-backdrop="static"
+          data-keyboard="false" (click)="clearMessages()" *ngIf="canShowAddFile">
+          <i class="fa fa-plus" aria-hidden="true"></i>
+          Add File</button>
+      </div>
+      <div class="panel-body">
+        <table class="table row-bordered" datatable [dtOptions]="_dtOptions" style="width: 100%;">
+          <thead class="bg-grey">
+            <tr>
+              <th>Title</th>
+              <th>File Type</th>
+              <th>Added By</th>
+              <th>Date Added</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let uploadedFile of this._uploadedFiles; let i = index;">
+              <td>
+                {{ uploadedFile.title }}
+              </td>
+              <td>
+                {{ uploadedFile.fileTypeDescription }}
+              </td>
+              <td>
+                {{ uploadedFile.addedBy }}
+              </td>
+              <td>
+                {{ uploadedFile.dateAdded }}
+              </td>
+              <td>
+                <button class="btn" (click)="downloadFile(uploadedFile.reviewFileId)"><i class="fa fa-download"
+                    aria-hidden="true"></i></button>
+                <button class="btn text-danger" (click)="deleteFile(uploadedFile.reviewFileId, i)" title="Delete"
+                  [disabled]="_loading && _loadingIndex == i" *ngIf="canDelete(uploadedFile.reviewFileTypeId)">
+                  <i class="fa fa-trash" aria-hidden="true" *ngIf="_loadingIndex != i"></i>
+                  <i class="fa fa-spinner fa-spin" *ngIf="_loading && _loadingIndex == i"></i>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="mdlLEarningPlan" class="modal fade" role="dialog">
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Learning Plan</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="table-responsive">
+          <table class="table table-bordered" *ngIf="_selectedlearningPlan">
+            <tr>
+              <th role="col" class="bg-grey">Skills/Performance
+                Gap:</th>
+              <td>{{
+                _selectedlearningPlan.skillsPerformanceGap }}</td>
+            </tr>
+            <tr>
+              <th role="col" class="bg-grey">Outcome
+                Expected:</th>
+              <td>{{ _selectedlearningPlan.outcomeExpected }}</td>
+            </tr>
+            <tr>
+              <th role="col" class="bg-grey">Suggested
+                Training and/or Development Activity:</th>
+              <td>{{ _selectedlearningPlan.trainingDevelopmentActivity }}</td>
+            </tr>
+            <tr>
+              <th role="col" class="bg-grey">Suggested Mode
+                of Delivery:</th>
+              <td>{{_selectedlearningPlan.modeOfDelivery }}</td>
+            </tr>
+            <tr>
+              <th role="col" class="bg-grey">Time Frame:</th>
+              <td>{{ _selectedlearningPlan.startDate | date:'dd-MM-yyyy'}} <strong>TO</strong>
+                {{ _selectedlearningPlan.endDate | date:'dd-MM-yyyy' }}
+              </td>
+            </tr>
+            <tr>
+              <th role="col" class="bg-grey">Opportunity Created To Practise Skills/Development:</th>
+              <td>{{
+                _selectedlearningPlan.opportunityCreated }}</td>
+            </tr>
+            <tr>
+              <th role="col" class="bg-grey">Support Person:</th>
+              <td>{{ _selectedlearningPlan.supportPerson }}</td>
+            </tr>
+            <tr>
+              <th role="col" class="bg-grey"></th>
+              <td></td>
+            </tr>
+          </table>
+        </div>
+
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger" data-dismiss="modal">
+          Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<button style="display: none;" id="btnToggleFileSave" data-target="#mdlkUpload" data-toggle="modal"></button>
+<div id="mdlkUpload" class="modal fade">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Upload File</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="clearFileUpload()">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <sd-message [message]="_popUpMessage"></sd-message>
+        <form [formGroup]="this._uploadForm">
+          <div class="row">
+            <div class="col-xm-12 col-sm-12 col-md-12">
+              <div class="form-group" [ngClass]="{'has-error': this.f.filePath.touched && this.f.filePath.invalid}">
+                <label>Select File to Upload<sd-required></sd-required>:</label>
+                <input type="file" class="form-control" formControlName="filePath"
+                  (change)="onFileSelect($event.target)">
+                <sd-control-message [control]="this.f.filePath"></sd-control-message>
+              </div>
+              <div class="form-group"
+                [ngClass]="{'has-error':  this.f.reviewFileTypeId.touched && this.f.reviewFileTypeId.invalid }">
+                <label>Supporting Document Type<sd-required></sd-required>:</label>
+                <select formControlName="reviewFileTypeId" class="form-control">
+                  <option value="0" [disabled]="true">Select Supporting Document Type</option>
+                  <option [value]="reviewType.reviewFileTypeId" *ngFor="let reviewType of _reviewFileTypes">
+                    {{reviewType.description}}</option>
+                </select>
+                <sd-control-message [control]="this.f.reviewFileTypeId"></sd-control-message>
+              </div>
+              <div class="form-group" [ngClass]="{'has-error': this.f.title.touched && this.f.title.invalid}">
+                <label>File Title<sd-required></sd-required>:</label>
+                <input type="text" placeholder="File title" class="form-control" formControlName="title">
+                <sd-control-message [control]="this.f.title"></sd-control-message>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="submit" class="btn btn-primary" *ngIf="canUploadFile" [disabled]="_loading && _loadingIndex == -1"
+          (click)="saveFile()">
+          <i class="fa fa-spinner fa-spin" *ngIf="_loading && _loadingIndex == -1"></i>Upload
+        </button>
+        <button type="button" class="btn btn-secondary" data-dismiss="modal" (click)="clearFileUpload()">
+          Close</button>
+      </div>
+    </div>
+  </div>
+</div>

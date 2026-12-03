@@ -1,0 +1,114 @@
+<div class="row">
+  <div class="col-xs-12 col-sm-12 col-md-12">
+    <div class="panel panel-info">
+      <div class="panel-heading"><strong>Review Files</strong>
+        <button class="btn btn-link text-success" data-target="#mdlkUpload" data-toggle="modal" data-backdrop="static"
+          data-keyboard="false" (click)="clearMessages()" *ngIf="this.canUpload == true">
+          <i class="fa fa-plus" aria-hidden="true"></i>
+          Add File</button>
+      </div>
+      <div class="panel-body">
+        <table class="table row-bordered" style="width: 100%;" datatable [dtOptions]="_dtOptions">
+          <thead class="bg-grey">
+            <tr>
+              <th>Title</th>
+              <th>Supporting Document Type</th>
+              <th>Added By</th>
+              <th>Date Added</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let uploadedFile of this._uploadedFiles; let i = index;">
+              <td>
+                {{ uploadedFile.title }}
+              </td>
+              <td>
+                {{ uploadedFile.fileTypeDescription }}
+              </td>
+              <td>
+                {{ uploadedFile.addedBy }}
+              </td>
+              <td>
+                {{ uploadedFile.dateAdded }}
+              </td>
+              <td>
+                <button class="btn text-success" [disabled]="_loading && _loadingIndex == i" title="Download"
+                  (click)="downloadFile(uploadedFile.reviewFileId, uploadedFile.fileName, i)">
+                  <i class="fa fa-download" aria-hidden="true" *ngIf=" _loadingIndex != i"></i>
+                  <i class="fa fa-spinner fa-spin" *ngIf="_loading && _loadingIndex == i"></i>
+                </button>
+                <button class="btn text-danger" (click)="deleteFile(uploadedFile.reviewFileId, i)" title="Delete"
+                  [disabled]="_loading && _loadingIndex == i"
+                  *ngIf="(this.reviewStage == 2 && _canUpdate ) || (uploadedFile.reviewFileTypeId == 2 && this.reviewStage < 4 && this._canUpdate)">
+                  <i class="fa fa-trash" aria-hidden="true" *ngIf=" _loadingIndex != i"></i>
+                  <i class="fa fa-spinner fa-spin" *ngIf="_loading && _loadingIndex == i"></i>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+          <tfoot *ngIf="_loading && _loadingIndex == -1">
+            <tr>
+              <td>
+                <i class="fa fa-spinner fa-spin"></i>
+              </td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="mdlkUpload" class="modal fade">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Upload File</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="clearFileUpload()">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <sd-message [message]="_message"></sd-message>
+        <form [formGroup]="this._uploadForm">
+          <div class="row">
+            <div class="col-xm-12 col-sm-12 col-md-12">
+              <div class="form-group" [ngClass]="{'has-error': this.f.filePath.touched && this.f.filePath.invalid}">
+                <label>Select File to Upload:<sd-required></sd-required></label>
+                <input type="file" class="form-control" formControlName="filePath"
+                  (change)="onFileSelect($event.target)">
+                <sd-control-message [control]="this.f.filePath"></sd-control-message>
+              </div>
+              <div class="form-group"
+                [ngClass]="{'has-error':  this.f.reviewFileTypeId.touched && this.f.reviewFileTypeId.invalid }">
+                <label>Supporting Document Type:<sd-required></sd-required></label>
+                <select formControlName="reviewFileTypeId" class="form-control">
+                  <option value="0" [disabled]="true">Select Supporting Document Type</option>
+                  <option [value]="reviewType.reviewFileTypeId" *ngFor="let reviewType of _reviewFileTypes">
+                    {{reviewType.description}}</option>
+                </select>
+                <sd-control-message [control]="this.f.reviewFileTypeId"></sd-control-message>
+              </div>
+              <div class="form-group" [ngClass]="{'has-error': this.f.title.touched && this.f.title.invalid}">
+                <label>File Title:<sd-required></sd-required></label>
+                <input type="text" placeholder="File title" class="form-control" formControlName="title">
+                <sd-control-message [control]="this.f.title"></sd-control-message>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="submit" class="btn btn-primary"
+          [disabled]="_uploadForm.invalid || f.reviewFileTypeId.value == 0 || _loading && _loadingIndex == -2"
+          (click)="saveFile()">
+          Upload
+          <i class="fa fa-spinner fa-spin" *ngIf="_loading && _loadingIndex == -2"></i>
+        </button>
+        <button type="button" class="btn btn-secondary" data-dismiss="modal" (click)="clearFileUpload()">
+          Close</button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,118 @@
+<sd-message [message]="_message"></sd-message>
+<div class="row">
+  <div class="col-xs-12 col-sm-12 col-md-12">
+    <div class="button-group">
+      <i class="fa fa-spinner fa-spin" *ngIf="_loading && _loadingIndex == 0"></i>
+    </div>
+  </div>
+</div>
+<sd-employee-selector *ngIf="!_paramExist" [reviewStage]="reviewStage" (period)="onPeriod($event)"
+  (employee)="onEmployee($event)" (review)="onReview($event)" (message)="onMessage($event)"></sd-employee-selector>
+<div class="row">
+  <div class="col-xs-12 col-sm-12 col-md-12" *ngIf="showModerationaApprovalButton">
+    <div class="button-group">
+      <button class="btn btn-success " (click)="approveModeration()" [disabled]="_loading && _loadingIndex == 3">Accept
+        Moderation
+        <i class="fa fa-spinner fa-spin" *ngIf="_loading && _loadingIndex == 3"></i>
+      </button>
+    </div>
+  </div>
+</div>
+<ul class="nav nav-tabs" *ngIf="_review != null">
+  <li class="active">
+    <a class="tab-text-color" [class.disabled]="_review == null" data-toggle="tab" href="#tbpPerformanceAreas">KPA &
+      KPI</a>
+  </li>
+  <li>
+    <a class="tab-text-color" data-toggle="tab" href="#tbpUploads">Uploads</a>
+  </li>
+  <li>
+    <a class="tab-text-color" [class.disabled]="_review == null" data-toggle="tab" href="#tbpObjectives">Objectives</a>
+  </li>
+  <li>
+    <a class="tab-text-color" [class.disabled]="_review == null" data-toggle="tab"
+      href="#tbpCompetencies">Competencies</a>
+  </li>
+  <li>
+    <a class="tab-text-color" [class.disabled]="_review == null" data-toggle="tab" href="#tbpLearningPlan">Learning
+      Plan</a>
+  </li>
+  <li *ngIf="canShowModeratorTab">
+    <a class="tab-text-color" data-toggle="tab" href="#tbpAssignModerator">Assign Moderator</a>
+  </li>
+  <li *ngIf="planComplete == true">
+    <a class="tab-text-color" data-toggle="tab" href="#tbpSignedPlan">Upload Signed Plan</a>
+  </li>
+</ul>
+<div class="tab-content" *ngIf="_review != null">
+  <div class="tab-pane fade in active" id="tbpPerformanceAreas">
+    <sd-review-kpa [reviewSubject]="reviewSubject" [periodSubject]="periodSubject" [reviewStage]="reviewStage"
+      (keyPerformanceAreas)="onKpas($event)" [exceptionsSubject]="exceptionsSubject" (message)="onMessage($event)"
+      [canUpdateSubject]="canUpdateSubject" [employeeSubject]="employeeSubject">
+    </sd-review-kpa>
+  </div>
+  <div class="tab-pane fade in" id="tbpUploads">
+    <p class="bg-info">
+      <strong>NB:</strong>You are required to upload evidence.
+    </p>
+    <sd-upload [canUpdateSubject]="canUpdateSubject" [reviewSubject]="reviewSubject" (message)="onMessage($event)"
+      [reviewStage]="reviewStage" (files)="onUploadedFiles($event)">
+    </sd-upload>
+  </div>
+  <div class="tab-pane fade in" id="tbpObjectives">
+    <sd-review-objectives [reviewSubject]="reviewSubject" (objective)="onObjective($event)"
+      (message)="onMessage($event)" [canUpdateSubject]="canUpdateSubject"></sd-review-objectives>
+  </div>
+  <div class="tab-pane fade in" id="tbpCompetencies">
+    <sd-review-competencies [reviewSubject]="reviewSubject" (message)="onMessage($event)"
+      [canUpdateSubject]="canUpdateSubject" (competencies)="onCompetencies($event)"></sd-review-competencies>
+  </div>
+  <div class="tab-pane fade in" id="tbpLearningPlan">
+    <sd-review-learning-plan [reviewSubject]="reviewSubject" (message)="onMessage($event)"
+      [canUpdateSubject]="canUpdateSubject" (learningPlans)="onLearningPlans($event)"></sd-review-learning-plan>
+  </div>
+  <div class="tab-pane fade in" id="tbpAssignModerator" *ngIf="canShowModeratorTab">
+    <sd-employee-search [serviceNumberPrompt]="_moderatorSearchPrompt" *ngIf="canUpdatePlan"
+      [clearSubject]="clearModeratorSubject" (message)="onMessage($event)" (employee)="onModerator($event)">
+    </sd-employee-search>
+    <sd-employee-details [employee]="_selectedModerator"></sd-employee-details>
+    <button class="btn btn-primary" *ngIf="canAssignModerator" (click)="assignModerator()"
+      [disabled]="!canAssignModerator || _loading && _loadingIndex == 2">
+      Assign Moderator
+      <i class="fa fa-spinner fa-spin" *ngIf=" _loading && _loadingIndex == 2"></i>
+    </button>
+    <sd-employee-details [employee]="_moderator"></sd-employee-details>
+    <div class="row">
+      <div class="col-xs-12 col-sm-12 col-md-12">
+        <div class="button-group">
+          <button *ngIf="canSendForApproval" (click)="sendPlanForApproval()"
+            [disabled]="_loading && _loadingIndex == 1" class="btn btn-success">Send for Approval
+            <i class="fa fa-spinner fa-spin" *ngIf="_loading && _loadingIndex == 1"></i>
+          </button>
+          <button *ngIf="planComplete" class="btn btn-success" (click)="printPlan()">
+            Print Plan
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="tab-pane fade in" id="tbpSignedPlan" *ngIf="planComplete">
+    <div class="panel panel-info">
+      <div class="panel-heading"><strong>Signed Final Review</strong></div>
+      <div class="panel-body">
+        <sd-review-approval-upload [reviewSubject]="reviewSubject" [canUpdateSubject]="canUpdateSubject"
+          [periodSubject]="periodSubject" [approvalStageId]="3" (approved)="onApproved($event)"
+          (message)="onMessage($event)"></sd-review-approval-upload>
+      </div>
+    </div>
+    <div class="panel panel-info" *ngIf="showModerationApproval">
+      <div class="panel-heading"><strong>Signed Moderated Final Review</strong></div>
+      <div class="panel-body">
+        <sd-review-approval-upload [reviewSubject]="reviewSubject" [canUpdateSubject]="canUpdateSubject"
+          [periodSubject]="periodSubject" [approvalStageId]="4" (approved)="onApproved($event)"
+          (message)="onMessage($event)"></sd-review-approval-upload>
+      </div>
+    </div>
+  </div>
+</div>
+<span *ngIf="canUpdatePlan"></span>

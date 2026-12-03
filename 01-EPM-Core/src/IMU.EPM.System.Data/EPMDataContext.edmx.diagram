@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="e45772b9b1774e4f8efa211f6be8cb2e" Name="Diagram1">
+        <AssociationConnector Association="IMU.EPM.System.Data.FK__ReviewApp__Revie__10766AC2" />
+        <AssociationConnector Association="IMU.EPM.System.Data.FK__ReviewApp__Revie__116A8EFB" />
+        <EntityTypeShape EntityType="IMU.EPM.System.Data.CommentType" Width="1.5" PointX="7.75" PointY="1.25" />
+        <EntityTypeShape EntityType="IMU.EPM.System.Data.Competency" Width="1.5" PointX="8.25" PointY="20.25" />
+        <EntityTypeShape EntityType="IMU.EPM.System.Data.EpmRole" Width="1.5" PointX="0.75" PointY="4" />
+        <EntityTypeShape EntityType="IMU.EPM.System.Data.EpmUserRole" Width="1.5" PointX="3" PointY="0.875" />
+        <EntityTypeShape EntityType="IMU.EPM.System.Data.NotificationGroup" Width="1.5" PointX="2.75" PointY="7.75" />
+        <EntityTypeShape EntityType="IMU.EPM.System.Data.NotificationState" Width="1.5" PointX="0.75" PointY="7.875" />
+        <EntityTypeShape EntityType="IMU.EPM.System.Data.ProcessType" Width="1.5" PointX="2.75" PointY="4.25" />
+        <EntityTypeShape EntityType="IMU.EPM.System.Data.ReviewApproval" Width="1.5" PointX="15" PointY="12.125" />
+        <EntityTypeShape EntityType="IMU.EPM.System.Data.ReviewComment" Width="1.5" PointX="10" PointY="1" />
+        <EntityTypeShape EntityType="IMU.EPM.System.Data.ReviewException" Width="1.5" PointX="3" PointY="18" />
+        <EntityTypeShape EntityType="IMU.EPM.System.Data.ReviewExceptionType" Width="1.5" PointX="0.75" PointY="22.625" />
+        <EntityTypeShape EntityType="IMU.EPM.System.Data.ReviewFileType" Width="1.5" PointX="9" PointY="9.625" />
+        <EntityTypeShape EntityType="IMU.EPM.System.Data.ReviewLearningPlan" Width="1.5" PointX="7" PointY="23.125" />
+        <EntityTypeShape EntityType="IMU.EPM.System.Data.ReviewLink" Width="1.5" PointX="4.75" PointY="7.75" />
+        <EntityTypeShape EntityType="IMU.EPM.System.Data.ReviewObjective" Width="1.5" PointX="8.25" PointY="16.875" />
+        <EntityTypeShape EntityType="IMU.EPM.System.Data.ReviewPeriod" Width="1.5" PointX="0.875" PointY="17.75" />
+        <EntityTypeShape EntityType="IMU.EPM.System.Data.ReviewStatu" Width="1.5" PointX="12.75" PointY="5.5" />
+        <AssociationConnector Association="IMU.EPM.System.Data.FK__ReviewCom__Comme__7C3A67EB" />
+        <AssociationConnector Association="IMU.EPM.System.Data.FK__EpmUserRo__EpmRo__7C055DC1" />
+        <AssociationConnector Association="IMU.EPM.System.Data.FK__ReviewApp__Revie__54B68676" />
+        <AssociationConnector Association="IMU.EPM.System.Data.FK__ReviewExc__Revie__4C214075" />
+        <AssociationConnector Association="IMU.EPM.System.Data.FK__ReviewExc__Revie__4D1564AE" />
+        <EntityTypeShape EntityType="IMU.EPM.System.Data.CompletedProcess" Width="1.5" PointX="6" PointY="10.625" />
+        <AssociationConnector Association="IMU.EPM.System.Data.FK__Completed__Notif__1C3D2329" />
+        <AssociationConnector Association="IMU.EPM.System.Data.FK__Completed__Proce__1B48FEF0" />
+        <AssociationConnector Association="IMU.EPM.System.Data.FK__Completed__Revie__1A54DAB7" />
+        <EntityTypeShape EntityType="IMU.EPM.System.Data.NewCommerNotification" Width="1.5" PointX="3.125" PointY="13.25" />
+        <AssociationConnector Association="IMU.EPM.System.Data.FK__NewCommer__Revie__322C6448" />
+        <EntityTypeShape EntityType="IMU.EPM.System.Data.Schedule" Width="1.5" PointX="3.125" PointY="23.125" />
+        <AssociationConnector Association="IMU.EPM.System.Data.FK__Schedule__Review__3F865F66" />
+        <EntityTypeShape EntityType="IMU.EPM.System.Data.PlanApprovalStage" Width="1.5" PointX="9.125" PointY="28" />
+        <EntityTypeShape EntityType="IMU.EPM.System.Data.ReviewDelegation" Width="1.5" PointX="12.125" PointY="26.125" />
+        <EntityTypeShape EntityType="IMU.EPM.System.Data.ReviewDelegationType" Width="1.5" PointX="9.875" PointY="31" />
+        <AssociationConnector Association="IMU.EPM.System.Data.FK__ReviewDel__Revie__08F5448B" />
+        <AssociationConnector Association="IMU.EPM.System.Data.FK__ReviewDel__Revie__09E968C4" />
+        <EntityTypeShape EntityType="IMU.EPM.System.Data.ReviewFileUploadLink" Width="1.5" PointX="14.25" PointY="16.5" />
+        <AssociationConnector Association="IMU.EPM.System.Data.FK__ReviewFil__Revie__10966653" />
+        <EntityTypeShape EntityType="IMU.EPM.System.Data.Review" Width="1.5" PointX="18" PointY="11.375" />
+        <AssociationConnector Association="IMU.EPM.System.Data.FK__Competenc__Revie__286DEFE4" />
+        <AssociationConnector Association="IMU.EPM.System.Data.FK__Review__ReviewPe__1837881B" />
+        <AssociationConnector Association="IMU.EPM.System.Data.FK__Review__ReviewSt__192BAC54" />
+        <AssociationConnector Association="IMU.EPM.System.Data.FK__ReviewApp__Revie__3A8CA01F" />
+        <AssociationConnector Association="IMU.EPM.System.Data.FK__ReviewFil__Revie__32EB7E57" />
+        <AssociationConnector Association="IMU.EPM.System.Data.FK__ReviewLea__Revie__2C3E80C8" />
+        <AssociationConnector Association="IMU.EPM.System.Data.FK__ReviewObj__Revie__249D5F00" />
+        <EntityTypeShape EntityType="IMU.EPM.System.Data.ReviewIndicator" Width="1.5" PointX="22.5" PointY="12.125" />
+        <EntityTypeShape EntityType="IMU.EPM.System.Data.PlanApprovalFile" Width="1.5" PointX="20.25" PointY="19.25" />
+        <EntityTypeShape EntityType="IMU.EPM.System.Data.ReviewFile" Width="1.5" PointX="20.25" PointY="8.375" />
+        <AssociationConnector Association="IMU.EPM.System.Data.FK__PlanAppro__PlanA__6FF48C97" />
+        <AssociationConnector Association="IMU.EPM.System.Data.FK__PlanAppro__Revie__6F00685E" />
+        <AssociationConnector Association="IMU.EPM.System.Data.FK__ReviewFil__Revie__6B2FD77A" />
+        <AssociationConnector Association="IMU.EPM.System.Data.FK__ReviewFil__Revie__6C23FBB3" />
+        <EntityTypeShape EntityType="IMU.EPM.System.Data.EpmUser" Width="1.5" PointX="0.75" PointY="0.75" />
+        <EntityTypeShape EntityType="IMU.EPM.System.Data.EpmUserPasswordHistory" Width="1.5" PointX="3" PointY="28.125" />
+        <AssociationConnector Association="IMU.EPM.System.Data.FK__EpmUserPa__UserI__29221CFB" />
+        <AssociationConnector Association="IMU.EPM.System.Data.FK__EpmUserRo__EpmRo__2BFE89A6" />
+        <EntityTypeShape EntityType="IMU.EPM.System.Data.Client" Width="1.5" PointX="9.75" PointY="4.75" />
+        <EntityTypeShape EntityType="IMU.EPM.System.Data.RedirectUri" Width="1.5" PointX="0.75" PointY="11.75" />
+        <EntityTypeShape EntityType="IMU.EPM.System.Data.RefreshToken" Width="1.5" PointX="11.75" PointY="8.75" />
+        <EntityTypeShape EntityType="IMU.EPM.System.Data.SignIn" Width="1.5" PointX="11.75" PointY="11.75" />
+        <EntityTypeShape EntityType="IMU.EPM.System.Data.ReviewKeyPerformanceArea" Width="1.5" PointX="20.25" PointY="12.25" />
+        <AssociationConnector Association="IMU.EPM.System.Data.FK__ReviewKey__Revie__02084FDA" />
+        <AssociationConnector Association="IMU.EPM.System.Data.FK__ReviewInd__Revie__01142BA1" />
+        </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

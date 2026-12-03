@@ -1,0 +1,36 @@
+<sd-message [message]="_message"></sd-message>
+<sd-employee-search [serviceNumberPrompt]="_employeeSearchPrompt" [clearSubject]="clearEmployeeSubject"
+  (message)="onMessage($event)" (employee)="onFoundEmployee($event)">
+</sd-employee-search>
+<sd-employee-details [employee]="_selectedEmployee"></sd-employee-details>
+<div class="row" *ngIf="this._selectedEmployee != null">
+  <form [formGroup]="this._searchForm">
+    <div class="col-xs-4 col-sm-4 col-md-4">
+      <div class="form-group" [ngClass]="{'has-error': this.sf.period.touched && this.sf.period.invalid}">
+        <label for="employee">Select Financial Year:<strong class="text-danger">*</strong></label>
+        <select formControlName="period" class="form-control" (change)="onPeriodChange();">
+          <option value="null" disabled>Select Financial Year</option>
+          <option [ngValue]="period" *ngFor="let period of _periods">{{
+            period.period }}</option>
+        </select>
+        <div *ngIf="this.sf.period.touched && this.sf.period.invalid">
+          <div class="text-danger" *ngIf="this.sf.period.errors.required">Financial year is required.
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+<sd-employee-search [serviceNumberPrompt]="_managerSearchPrompt" [clearSubject]="clearManagerSubject"
+  (message)="onMessage($event)" (employee)="onFoundManager($event)" *ngIf="this.sf.period.value != null">
+</sd-employee-search>
+<sd-employee-details [employee]="_selectedManager"></sd-employee-details>
+<div class="row" *ngIf="canTransferPlan">
+  <div class="col-xs-12 col-sm-12 col-md-12">
+    <div class="form-group">
+      <button (click)="transferPlanToManager()" class="btn btn-success" [disabled]="this._planTransferLoading">
+        <i class="fa fa-spinner fa-spin" *ngIf="_loading && _loadingIndex == 1"></i> Transfer Plan
+      </button>
+    </div>
+  </div>
+</div>

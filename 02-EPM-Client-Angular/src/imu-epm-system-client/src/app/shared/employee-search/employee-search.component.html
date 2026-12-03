@@ -1,0 +1,81 @@
+<form [formGroup]="this._searchForm">
+  <div class="row">
+    <div class="col-xs-12 col-sm-12 col-md-12">
+      <div class="form-group">
+        <label class="radio-inline">
+          <input type="radio" [checked]="_searchByServiceNumber" (click)="toggleSearch(true)" name="optradio"
+            checked>Service
+          Number
+        </label>
+        <label class="radio-inline">
+          <input type="radio" [checked]="!_searchByServiceNumber" (click)="toggleSearch(false)"
+            name="optradio">Full Name
+        </label>
+      </div>
+    </div>
+  </div>
+  <div class="row" *ngIf="_searchByServiceNumber == true">
+    <div class="col-xs-4 col-sm-4 col-md-4">
+      <div class="form-group">
+        <label for="planServiceNumber">{{ this.serviceNumberPrompt }}<sd-required></sd-required>:</label>
+        <input type="text" name="planServiceNo" class="form-control" placeholder="Service Number"
+          formControlName="serviceNumber">
+        <sd-control-message [control]="this.s.serviceNumber"></sd-control-message>
+      </div>
+    </div>
+  </div>
+  <div class="row" *ngIf="this._searchByServiceNumber == false">
+    <div class="col-xs-4 col-sm-4 col-md-4">
+      <div class="form-group">
+        <label for="firstName">Enter First Name<sd-required></sd-required>:</label>
+        <input type="text" class="form-control" placeholder="Firstname" formControlName="firstName">
+        <sd-control-message [control]="this.s.firstName"></sd-control-message>
+      </div>
+    </div>
+    <div class="col-xs-4 col-sm-4 col-md-4">
+      <div class="form-group">
+        <label for="surname">Enter Surname<sd-required></sd-required>:</label>
+        <input type="text" class="form-control" placeholder="Surname" formControlName="surname">
+        <sd-control-message [control]="this.s.surname"></sd-control-message>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-xs-12 col-sm-12 col-md-12">
+      <div class="form-group">
+        <button class="btn btn-primary" [disabled]="_searchForm.invalid || this._isSearching"
+          (click)="search()">
+          Search<i class="fa fa-spinner fa-spin" *ngIf="this._isSearching"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="row" *ngIf="_employeesFound != null">
+    <div class="col-xs-12 col-sm-12 col-md-12">
+      <table class="table row-bordered">
+        <thead class="bg-grey">
+          <tr>
+            <th>Service Number</th>
+            <th>Full Name</th>
+            <th>Designation</th>
+            <th>Department</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let employee of this._employeesFound">
+            <td>{{ employee.serviceNumber }}</td>
+            <td>{{ employee.fullName | titlecase }}</td>
+            <td>{{ employee.designation | titlecase }}</td>
+            <td>{{ employee.department | titlecase }}</td>
+            <td>
+              <button class="btn btn-primary" data-dismiss="modal" (click)="selectEmployee(employee)">
+                Select
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</form>

@@ -1,0 +1,1 @@
+﻿GRANT EXEC ON pr_EPM_GetEmployeeByActiveDirectoryUsername TO epm_usr

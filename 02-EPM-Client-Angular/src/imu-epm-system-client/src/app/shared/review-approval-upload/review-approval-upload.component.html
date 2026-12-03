@@ -1,0 +1,61 @@
+<div class="row" *ngIf="_loading && _loadingIndex == 0">
+  <div class="col-xs-12 col-sm-12 col-md-12">
+    <i class="fa fa-spinner fa-spin" aria-hidden="true"></i>
+  </div>
+</div>
+<div class="row">
+  <div class="col-xs-12 col-sm-12 col-md-12" *ngIf="_approvalFile == null || _enableReplace">
+    <form [formGroup]="this._uploadForm">
+      <div class="form-group"
+        [ngClass]="{'has-error': this.f.filePath.touched && this.f.filePath.invalid && this._canUpdate }">
+        <label>Select File to Upload<sd-required></sd-required>:</label>
+        <input type="file" class="form-control" formControlName="filePath" (change)="onFileSelect($event.target)">
+        <sd-control-message [control]="this.f.filePath"></sd-control-message>
+      </div>
+      <div class="form-group">
+        <button type="submit" class="btn btn-primary" [disabled]="this._uploadForm.invalid || this._loading"
+          *ngIf="this._canUpdate && _approvalFile == null" (click)="upload()">
+          Upload
+          <i class="fa fa-spinner fa-spin" *ngIf="this._loading && this._loadingIndex == 1"></i>
+        </button>
+        <button type="submit" class="btn btn-primary" *ngIf="_enableReplace"
+          [disabled]="this._uploadForm.invalid || this._loading" (click)="replace()">
+          Replace
+          <i class="fa fa-spinner fa-spin" *ngIf="this._loading && this._loadingIndex == 3"></i>
+        </button>
+      </div>
+    </form>
+  </div>
+  <div class="col-xs-12 col-sm-12 col-md-12">
+    <table class="table row-bordered">
+      <thead class="bg-grey">
+        <tr>
+          <th>File Name</th>
+          <th>Added By</th>
+          <th>Date Added</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngIf="this._approvalFile">
+          <td>
+            {{ this._approvalFile.fileName }}
+          </td>
+          <td>
+            {{ this._approvalFile.addedByFullName }}
+          </td>
+          <td>
+            {{ this._approvalFile.dateAdded | slice:0:10 }}
+          </td>
+          <td>
+            <button class="btn text-success" [disabled]="this._fileDownloading" title="Download"
+              (click)="download(_approvalFile.reviewId, _approvalFile.fileName)"><i class="fa fa-download"
+                aria-hidden="true" *ngIf="this._loadingIndex != 2"></i>
+              <i class="fa fa-spinner fa-spin" *ngIf="this._loading && this._loadingIndex == 2"></i>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

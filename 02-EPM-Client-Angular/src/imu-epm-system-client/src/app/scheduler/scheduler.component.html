@@ -1,0 +1,228 @@
+<sd-message [message]="_mainMessage"></sd-message>
+<div class="row">
+  <div class="col-md-4">
+    <div class="btn-group">
+      <div class="btn btn-primary" (click)="previousMonthClicked()"> Previous </div>
+      <div class="btn btn-success" (click)="todayClicked()">Today</div>
+      <div class="btn btn-primary" (click)="nextMonthClicked()">Next</div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <h2> {{ this._selectedDay | date : 'MMMM y' }}</h2>
+  </div>
+</div>
+<div class="row">
+  <div class="col-xs-12 col-sm-12 col-md-12">
+    <i class="fa fa-spinner fa-spin" *ngIf="_loading && _loadingIndex == 0"></i>
+  </div>
+</div>
+<br />
+<div class="row" id="scheduleCalendar">
+  <div class="col-xs-12 col-sm-12 col-md-12">
+    <div class="row seven-cols">
+      <div class="col-md-1 fc-head" *ngFor="let day of this.days">{{ day }}</div>
+    </div>
+    <div class="row seven-cols">
+      <div class="col-md-1 fc-data" [ngClass]="{ 'bg-info': calendarDay.isToday }"
+        *ngFor="let calendarDay of this._firstWeekDays" (click)="dayClicked($event, calendarDay)">
+        <span [ngClass]="calendarDay.hasPassed ? 'text-secondary' : 'text-primary'">{{ calendarDay.day }}</span>
+        <span class="fc-schedule-number badge" *ngIf="calendarDay.schedules">{{calendarDay.schedules.length }}</span>
+        <span *ngIf="this._isManager && !calendarDay.hasPassed" class="fc-new"><button class="btn text-primary"
+            data-target="#mdlSchedule" data-toggle="modal" data-backdrop="static"><i
+              class="fa fa-plus"></i></button></span>
+      </div>
+    </div>
+    <div class="row seven-cols">
+      <div class="col-md-1 fc-data" [ngClass]="{ 'bg-info': calendarDay.isToday }"
+        *ngFor="let calendarDay of this._secondWeekDays" (click)="dayClicked($event, calendarDay)">
+        <span [ngClass]="calendarDay.hasPassed ? 'text-secondary' : 'text-primary'">{{ calendarDay.day }}</span>
+        <span class="fc-schedule-number badge" *ngIf="calendarDay.schedules">{{calendarDay.schedules.length }}</span>
+        <span *ngIf="this._isManager && !calendarDay.hasPassed" class="fc-new"><button class="btn text-primary"
+            data-target="#mdlSchedule" data-toggle="modal" data-backdrop="static"><i
+              class="fa fa-plus"></i></button></span>
+      </div>
+    </div>
+    <div class="row seven-cols">
+      <div class="col-md-1 fc-data" [ngClass]="{ 'bg-info': calendarDay.isToday }"
+        *ngFor="let calendarDay of this._thirdWeekDays" (click)="dayClicked($event, calendarDay)">
+        <span [ngClass]="calendarDay.hasPassed ? 'text-secondary' : 'text-primary'">{{ calendarDay.day }}</span>
+        <span class="fc-schedule-number badge" *ngIf="calendarDay.schedules">{{calendarDay.schedules.length }}</span>
+        <span *ngIf="this._isManager && !calendarDay.hasPassed" class="fc-new"><button class="btn text-primary"
+            data-target="#mdlSchedule" data-toggle="modal" data-backdrop="static"><i
+              class="fa fa-plus"></i></button></span>
+      </div>
+    </div>
+    <div class="row seven-cols">
+      <div class="col-md-1 fc-data" [ngClass]="{ 'bg-info': calendarDay.isToday }"
+        *ngFor="let calendarDay of this._fourthWeekDays" (click)="dayClicked($event, calendarDay)">
+        <span [ngClass]="calendarDay.hasPassed ? 'text-secondary' : 'text-primary'">{{ calendarDay.day }}</span>
+        <span class="fc-schedule-number badge" *ngIf="calendarDay.schedules">{{calendarDay.schedules.length }}</span>
+        <span *ngIf="this._isManager && !calendarDay.hasPassed" class="fc-new"><button class="btn text-primary"
+            data-target="#mdlSchedule" data-toggle="modal" data-backdrop="static"><i
+              class="fa fa-plus"></i></button></span>
+      </div>
+    </div>
+    <div class="row seven-cols">
+      <div class="col-md-1 fc-data" [ngClass]="{ 'bg-info': calendarDay.isToday }"
+        *ngFor="let calendarDay of this._fifthWeekDays" (click)="dayClicked($event, calendarDay)">
+        <span [ngClass]="calendarDay.hasPassed ? 'text-secondary' : 'text-primary'">{{ calendarDay.day }}</span>
+        <span class="fc-schedule-number badge" *ngIf="calendarDay.schedules">{{calendarDay.schedules.length }}</span>
+        <span *ngIf="this._isManager && !calendarDay.hasPassed" class="fc-new"><button class="btn text-primary"
+            data-target="#mdlSchedule" data-toggle="modal" data-backdrop="static"><i
+              class="fa fa-plus"></i></button></span>
+      </div>
+    </div>
+    <div class="row seven-cols">
+      <div class="col-md-1 fc-data" [ngClass]="{ 'bg-info': calendarDay.isToday }"
+        *ngFor="let calendarDay of this._sixthWeekDays" (click)="dayClicked($event, calendarDay)">
+        <span [ngClass]="calendarDay.hasPassed ? 'text-secondary' : 'text-primary'">{{ calendarDay.day }}</span>
+        <span class="fc-schedule-number badge" *ngIf="calendarDay.schedules">{{calendarDay.schedules.length }}</span>
+        <span *ngIf="this._isManager && !calendarDay.hasPassed" class="fc-new"><button class="btn text-primary"
+            data-target="#mdlSchedule" data-toggle="modal" data-backdrop="static"><i
+              class="fa fa-plus"></i></button></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<button id="openMeetingModal" style="display: none;" data-target="#mdlSchedule" data-toggle="modal"
+  data-backdrop="static">Open
+  Modal</button>
+<div id="mdlSchedule" #mdlSchedule class="modal fade">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Meeting Schedule</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="clearMeetingSchedule()">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <sd-message [message]="_message"></sd-message>
+        <sd-employee-search [autoSearchSubject]="autoSearchSubject" [clearSubject]="clearEmployeeSubject"
+          (message)="onMessage($event)" (employee)="onChosenEmployee($event)">
+        </sd-employee-search>
+        <sd-employee-details [employee]="_searchedEmployee"></sd-employee-details>
+        <form [formGroup]="this._scheduleForm">
+          <div class="row" *ngIf="this._searchedEmployee != null">
+            <div class="col-xm-12 col-sm-12 col-md-12">
+              <div class="form-group"
+                [ngClass]="{'has-error': this.f.meetingDate.touched && this.f.meetingDate.invalid}">
+                <label for="txtGap">Meeting Date (yyyy-mm-dd)<sd-required></sd-required>:</label>
+                <my-date-picker name="mydate" [options]="myDatePickerOptions" formControlName="meetingDate"
+                  (change)="onMeetingDateChange($event)">
+                </my-date-picker>
+                <sd-control-message [control]="this.f.meetingDate"></sd-control-message>
+              </div>
+            </div>
+            <div class="col-xm-6 col-sm-6 col-md-6">
+              <div class="form-group" [ngClass]="{'has-error': this.f.start.touched && this.f.start.invalid}">
+                <label>Select Meeting Start Time<sd-required></sd-required>:</label>
+                <select formControlName="start" class="form-control" (change)="onDayStartChange($event.target.value);">
+                  <option value="0">Select Meeting Start Time</option>
+                  <option [value]="period" *ngFor="let period of this._startPeriods">{{
+                    period }}</option>
+                </select>
+                <sd-control-message [control]="this.f.start"></sd-control-message>
+              </div>
+            </div>
+            <div class="col-xm-6 col-sm-6 col-md-6">
+              <div class="form-group" [ngClass]="{'has-error':  this.f.end.touched && this.f.end.invalid }">
+                <label>Select Meeting End Time<sd-required></sd-required>:</label>
+                <select formControlName="end" class="form-control" (change)="onDayEndChange($event.target.value);">
+                  <option value="0">Select Meeting End Time</option>
+                  <option [value]="period" *ngFor="let period of this._endPeriods">
+                    {{ period }}</option>
+                </select>
+                <sd-control-message [control]="this.f.end"></sd-control-message>
+              </div>
+            </div>
+            <div class="col-xm-12 col-sm-12 col-md-12">
+              <div class="form-group" [ngClass]="{'has-error': this.f.title.touched && this.f.title.invalid}">
+                <label>Meeting Title<sd-required></sd-required>:</label>
+                <input type="text" placeholder="Meeting Title" class="form-control" formControlName="title">
+                <sd-control-message [control]="this.f.title"></sd-control-message>
+              </div>
+              <div class="form-group"
+                [ngClass]="{'has-error': this.f.notification.touched && this.f.notification.invalid}">
+                <label>Meeting Agenda<sd-required></sd-required>:</label>
+                <textarea rows="5" cols="50" class="form-control input-sm" placeholder="Meeting Agenda"
+                  formControlName="notification"></textarea>
+                <sd-control-message [control]="this.f.notification"></sd-control-message>
+              </div>
+              <div class="form-group" [ngClass]="{'has-error': this.f.location.touched && this.f.location.invalid}">
+                <label>Meeting Location<sd-required></sd-required>:</label>
+                <input type="text" placeholder="Location" class="form-control" formControlName="location">
+                <sd-control-message [control]="this.f.location"></sd-control-message>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" *ngIf="canScheduleMeeting" class="btn btn-primary" (click)="scheduleMeeting()"
+          [disabled]="this._scheduleForm.invalid || _loading && _loadingIndex == 1">
+          <i class="fa fa-spinner fa-spin" *ngIf="_loading && _loadingIndex == 1"></i>Schedule Meeting
+        </button>
+        <button type="button" [disabled]="_loading && _loadingIndex == 1" class="btn btn-secondary" data-dismiss="modal"
+          (click)="clearMeetingSchedule()">
+          Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+<button id="openViewModal" data-target="#mdlScheduleView" style="display: none;" data-toggle="modal">Open
+  Modal</button>
+<div id="mdlScheduleView" class="modal fade">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Meeting</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="row" *ngIf="this._meetingBeingViewed != null">
+          <div class="col-xm-12 col-sm-12 col-md-12">
+            <div class="form-group" [ngClass]="{'has-error': this.f.meetingDate.touched && this.f.meetingDate.invalid}">
+              <label for="txtGap">Employee Invited:</label>
+              <span class="form-control">{{ this._meetingBeingViewed.employeeFullName }}</span>
+            </div>
+          </div>
+          <div class="col-xm-6 col-sm-6 col-md-6">
+            <div class="form-group">
+              <label>Meeting Start Time:</label>
+              <span class="form-control">{{ this._meetingBeingViewed.dateFrom | slice:11:16 }}</span>
+            </div>
+          </div>
+          <div class="col-xm-6 col-sm-6 col-md-6">
+            <div class="form-group">
+              <label>Meeting End Time:</label>
+              <span class="form-control">{{ this._meetingBeingViewed.dateTo | slice:11:16 }}</span>
+            </div>
+          </div>
+          <div class="col-xm-12 col-sm-12 col-md-12">
+            <div class="form-group">
+              <label>Meeting Title:<strong class="text-danger">*</strong></label>
+              <span class="form-control">{{ this._meetingBeingViewed.title }}</span>
+            </div>
+            <div class="form-group">
+              <label>Meeting Agenda:</label>
+              <textarea class="form-control" rows="5" cols="50"
+                readonly>{{this._meetingBeingViewed.notification }}</textarea>
+            </div>
+            <div class="form-group">
+              <label>Meeting Location:</label>
+              <span class="form-control">{{ this._meetingBeingViewed.location }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">
+          Close</button>
+      </div>
+    </div>
+  </div>
+</div>

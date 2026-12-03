@@ -1,0 +1,102 @@
+﻿<#@ template debug="true" hostSpecific="true" #>
+<#@ output extension=".cs" #>
+<#@ Assembly Name="System.Data" #>
+<#@ import namespace="EnvDTE" #>
+<#@ import namespace="System.Data" #>
+<#@ import namespace="System.Data.SqlClient" #>
+<#@ import namespace="System.IO" #>
+<#@ import namespace="System.Text.RegularExpressions" #>
+<#@ import namespace="System.Collections" #>
+<#@ import namespace="System.Collections.Generic" #> 
+<#@ import namespace="Microsoft.VisualStudio.TextTemplating" #>
+<#  
+	string path = Path.GetDirectoryName(Host.TemplateFile);
+	string nameSpace = "IMU.EPM.System.BE";
+	string enumPreFix = "";
+	string enumPostFix = "Enum";
+  string columnId = "Id";
+  string enumDescriptionColumnName = "EnumDescription";
+	string columnDescription = "Description";
+  string connectionString = @"data source=YOUR_DB_SERVER;initial catalog=EpmSystem;user id=YOUR_DB_USER;password=YOUR_PASSWORD;";
+	List<string> tableNames = new List<string>();
+
+	// Get containing project
+	IServiceProvider serviceProvider = (IServiceProvider)Host;
+	DTE dte = (DTE)serviceProvider.GetService(typeof(DTE));
+	Project project = dte.Solution.FindProjectItem(Host.TemplateFile).ContainingProject;
+
+	// Get table names
+    using(SqlConnection conn = new SqlConnection(connectionString))
+    {
+		string commandText = string.Format(@"SELECT DISTINCT t.NAME 
+						FROM SYS.tables as t
+						INNER JOIN SYS.columns AS c ON t.object_id = c.object_id
+						AND c.name = '{0}'",enumDescriptionColumnName); 
+
+		SqlCommand command = new SqlCommand(commandText, conn);
+
+		conn.Open();
+
+		SqlDataReader reader = command.ExecuteReader();
+		bool loop = reader.Read();
+
+		while(loop)
+		{
+			tableNames.Add(reader["NAME"].ToString());
+			loop = reader.Read();
+		}
+
+		reader.Close();
+    }
+#>
+namespace <#=nameSpace#> 
+{
+<#
+	foreach(string tableName in tableNames)
+    {
+			columnId = tableName + "ID";
+#>  /// <summary>
+  /// <#= tableName #> auto generated enumeration
+  /// </summary>
+  public enum <#= enumPreFix #><#= tableName #><#= enumPostFix #>
+  {
+		/// <summary>
+		/// None
+		/// </summary>
+
+		None = 0,
+
+<#
+		using(SqlConnection conn = new SqlConnection(connectionString))
+		{
+			string commandText = string.Format("select {0}, {1}, {2} from {3} order by {0}", columnId, enumDescriptionColumnName, columnDescription, tableName);
+			SqlCommand command = new SqlCommand(commandText, conn);
+
+			conn.Open();
+
+			SqlDataReader reader = command.ExecuteReader();
+			bool loop = reader.Read();
+
+			while(loop)
+			{
+#>		/// <summary>
+    /// <#= reader[columnDescription] #>
+    /// </summary>
+     <#= Pascalize(reader[enumDescriptionColumnName]) #> = <#= reader[columnId] #><# loop = reader.Read(); #><#= loop ? ",\r\n" : string.Empty #>
+<#
+			}
+
+			reader.Close();
+	    }
+#>	}
+
+<#
+    }
+#>}
+<#+
+    private string Pascalize(object value)
+    {
+		Regex rx = new Regex(@"(?:[^a-zA-Z0-9]*)(?<first>[a-zA-Z0-9])(?<reminder>[a-zA-Z0-9]*)(?:[^a-zA-Z0-9]*)");
+        return rx.Replace(value.ToString(), m => m.Groups["first"].ToString().ToUpper() + m.Groups["reminder"].ToString().ToLower());
+    }
+#>

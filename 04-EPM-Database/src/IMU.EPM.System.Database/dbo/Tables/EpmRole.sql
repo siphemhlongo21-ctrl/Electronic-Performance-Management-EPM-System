@@ -1,0 +1,9 @@
+﻿IF OBJECT_ID('EpmRole') IS NULL
+	BEGIN
+		CREATE TABLE EpmRole
+		(
+			EpmRoleId INT PRIMARY KEY IDENTITY NOT NULL,
+			Description VARCHAR(100) NOT NULL,
+			EnumDescription VARCHAR(100) NOT NULL
+		)
+	END

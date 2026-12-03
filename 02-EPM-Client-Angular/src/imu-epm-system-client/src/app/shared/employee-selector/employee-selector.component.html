@@ -1,0 +1,184 @@
+<form [formGroup]="_selectorForm">
+  <div class="row">
+    <div class="col-md-4 col-sm-4 col-xs-4">
+      <div class="form-group" *ngIf="reviewStage == _planCreationStage">
+        <label for="period">Select Manager<sd-required></sd-required>:</label>
+        <select class="form-control" formControlName="manager" (change)="onManagerSelected()">
+          <option value="null" disabled>Select Manager</option>
+          <option [ngValue]="manager" *ngFor="let manager of _managers">{{
+            manager.fullName }}</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="period">Select Financial Year<sd-required></sd-required>:</label>
+        <select formControlName="period" class="form-control" (change)="onFinancialYearSelected()">
+          <option value="null" disabled>Select Financial Year</option>
+          <option [ngValue]="period" *ngFor="let period of this._periods">{{
+            period.period }}</option>
+        </select>
+      </div>
+    </div>
+    <div class="col-xs-8 col-sm-8 col-md-8">
+      <div class="row">
+        <div class="col-xs-12 col-sm-12 col-md-12">
+          <div class="form-group">
+            <label>&nbsp;</label>
+            <table class="table table-bordered" *ngIf="this._employee">
+              <tbody>
+                <tr>
+                  <th class="bg-grey">Full Name:</th>
+                  <td>{{ _employee.fullName | titlecase }}</td>
+                  <th class="bg-grey">Email:</th>
+                  <td>{{ _employee.email }}</td>
+                  <th class="bg-grey">Designation:</th>
+                  <td>{{ _employee.designation | titlecase }}</td>
+                </tr>
+                <tr>
+                  <th class="bg-grey">Service Number:</th>
+                  <td>{{ _employee.serviceNumber }}</td>
+                  <th class="bg-grey">Department:</th>
+                  <td>{{ _employee.department | titlecase }}</td>
+                  <th class="bg-grey">Task Grade:</th>
+                  <td>{{ _employee.taskGrade | titlecase }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="col-xs-12 col-sm-12 col-md-12" *ngIf="this._period">
+          <h4 class="text-success" *ngIf="_period.active">The selected financial year is active:<b>{{
+              this._period.period }}</b></h4>
+          <h4 class="text-danger" *ngIf="!_period.active">The selected financial year is closed:<b>{{
+              this._period.period }}</b></h4>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-4 col-sm-4 col-xs-4">
+      <div class="form-group">
+        <label for="employee">Select Employee<sd-required></sd-required>:</label>
+        <select formControlName="employee" class="form-control" (change)="onEmployeeSelected()">
+          <option value="null">Select Employee</option>
+          <option *ngFor="let employee of this._employees" [ngValue]="employee">{{
+            employee.fullName | titlecase }}</option>
+        </select>
+      </div>
+    </div>
+    <div class="col-md-8 col-sm-8 col-xs-8" *ngIf="showEmployeeSearch">
+      <label for="employee">&nbsp;</label>
+      <div class="form-group">
+        <button class="btn btn-link" data-target="#mdlSearch" data-toggle="modal" data-backdrop="static"
+          data-keyboard="false" (click)="openSearch()">
+          <i class=" fa fa-search-plus" aria-hidden="true">Or Search By Service Number Or Full Name</i>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-xs-12 col-sm-12 col-md-12">
+      <i class="fa fa-spinner fa-spin" *ngIf="_loading && _loadingIndex == 0" aria-hidden="true"></i>
+    </div>
+  </div>
+</form>
+
+<div id="mdlSearch" class="modal fade" role="dialog">
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Search For Employee</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <sd-message [message]="_message"></sd-message>
+        <form [formGroup]="this._searchForm">
+          <div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-12">
+              <div class="form-group">
+                <label class="radio-inline">
+                  <input type="radio" [checked]="_searchByServiceNumber" (click)="toggleSearch(true)" name="optradio"
+                    checked>Service
+                  Number
+                </label>
+                <label class="radio-inline">
+                  <input type="radio" [checked]="!_searchByServiceNumber" (click)="toggleSearch(false)"
+                    name="optradio">Full Name
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="row" *ngIf="_searchByServiceNumber == true">
+            <div class="col-xs-4 col-sm-4 col-md-4">
+              <div class="form-group">
+                <label for="planServiceNumber">Enter Employee Service Number<sd-required></sd-required>:</label>
+                <input type="text" name="planServiceNo" class="form-control" placeholder="Service Number"
+                  formControlName="serviceNumber">
+                <sd-control-message [control]="this.s.serviceNumber"></sd-control-message>
+              </div>
+            </div>
+          </div>
+          <div class="row" *ngIf="this._searchByServiceNumber == false">
+            <div class="col-xs-4 col-sm-4 col-md-4">
+              <div class="form-group">
+                <label for="firstName">Enter First Name<sd-required></sd-required>:</label>
+                <input type="text" class="form-control" placeholder="Firstname" formControlName="firstName">
+                <sd-control-message [control]="this.s.firstName"></sd-control-message>
+              </div>
+            </div>
+            <div class="col-xs-4 col-sm-4 col-md-4">
+              <div class="form-group">
+                <label for="surname">Enter Surname<sd-required></sd-required>:</label>
+                <input type="text" class="form-control" placeholder="Surname" formControlName="surname">
+                <sd-control-message [control]="this.s.surname"></sd-control-message>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-12">
+              <div class="form-group">
+                <button class="btn btn-primary" [disabled]="_searchForm.invalid || this._isSearching"
+                  (click)="search()">
+                  Search<i class="fa fa-spinner fa-spin" *ngIf="this._isSearching"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="row" *ngIf="_employeesFound != null">
+            <div class="col-xs-12 col-sm-12 col-md-12">
+              <table class="table row-bordered">
+                <thead class="bg-grey">
+                  <tr>
+                    <th>Service Number</th>
+                    <th>Full Name</th>
+                    <th>Designation</th>
+                    <th>Department</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let employee of this._employeesFound">
+                    <td>{{ employee.serviceNumber }}</td>
+                    <td>{{ employee.fullName | titlecase }}</td>
+                    <td>{{ employee.designation | titlecase }}</td>
+                    <td>{{ employee.department | titlecase }}</td>
+                    <td>
+                      <button class="btn btn-primary" data-dismiss="modal" (click)="selectEmployee(employee)">
+                        Select
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger" data-dismiss="modal" (click)="closeSearch()">
+          Close</button>
+      </div>
+    </div>
+  </div>
+</div>

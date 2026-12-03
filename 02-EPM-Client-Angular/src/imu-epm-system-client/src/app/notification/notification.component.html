@@ -1,0 +1,66 @@
+<sd-message [message]="_message"></sd-message>
+<div class="panel panel-info">
+  <div class="panel-heading"><strong>Notifications <span class="badge badge-danger badge-pill">{{
+        this._numberOfNotifications }}</span></strong>
+  </div>
+  <div class="panel-body">
+    <table class="table row-bordered" datatable [dtOptions]="_dtOptions" style="width: 100%;">
+      <thead class=" bg-grey">
+        <tr>
+          <th>Employee Name</th>
+          <th>Notification</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let notification of this._notifications">
+          <td>{{ notification.employeeFullName }}</td>
+          <td> <textarea readonly style="width:100%" rows="5" [innerHtml]="notification.notification"></textarea></td>
+          <td>
+            <button class="btn text-primary" (click)="setForwardingNotification(notification)" title="Forwad To Manager"
+              data-target="#mdlLForwardNotification" data-toggle="modal" data-backdrop="static"><i
+                class="fa fa-angle-double-right" aria-hidden="true"></i></button>
+            <button class="btn text-danger" (click)="deleteNewComerNotification(notification.newCommerNotificationId)">
+              <i class="fa fa-trash" aria-hidden="true" title="Delete"></i></button>
+          </td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td>
+            <i class="fa fa-spinner fa-spin" *ngIf="_loading && _loadingIndex == 0"></i>
+          </td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+</div>
+
+<div id="mdlLForwardNotification" class="modal fade" role="dialog">
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Forward Notification To Manager</h5>
+        <button type="button" (click)="clearForwardModal()" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <sd-message [message]="_popUpMessage"></sd-message>
+        <sd-employee-search [clearSubject]="clearEmployeeSubject" (message)="onMessage($event)"
+          (employee)="onFoundEmployee($event)">
+        </sd-employee-search>
+        <sd-employee-details [employee]="_foundEmployee"></sd-employee-details>
+      </div>
+      <div class="modal-footer">
+        <button (click)="forwardNotification()" *ngIf="canForwardNotification"
+          [disabled]="this._foundEmployee == null || _loading && _loadingIndex == -1" class="btn btn-primary">
+          Forward <i class="fa fa-spinner fa-spin" *ngIf="_loading && _loadingIndex == -1"></i>
+        </button>
+        <button (click)="clearForwardModal()" [disabled]="_loading && _loadingIndex == -1" class="btn btn-danger"
+          data-dismiss="modal">
+          Close</button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,17 @@
+<sd-message [message]="_message"></sd-message>
+<div class="row">
+  <div class="col-xs-3 col-sm-3 col-md-3">
+    <div class="form-group" [formGroup]="_periodForm">
+      <label class="control-label">Select Fincancial Year:</label>
+      <select class="form-control" formControlName="period" (change)="onPeriodChange()">
+        <option value="null" disabled>Select Financial Year</option>
+        <option [ngValue]="activePeriod" *ngFor="let activePeriod of _activePeriods">{{ activePeriod.period }}</option>
+      </select>
+    </div>
+  </div>
+</div>
+<div class="row">
+  <div class="col-xs-12 col-sm-12 col-md-12">
+    <i class="fa fa-spinner fa-spin" *ngIf="_loading && _loadingIndex == 0" aria-hidden="true"></i>
+  </div>
+</div>

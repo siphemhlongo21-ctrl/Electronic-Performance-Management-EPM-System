@@ -1,0 +1,55 @@
+<sd-message [message]="_message"></sd-message>
+<form [formGroup]="_reviewForm">
+  <sd-employee-details [employee]="_employee"></sd-employee-details>
+  <div class="row">
+    <div class="col-md-4 col-sm-4 col-xs-4">
+      <div class="form-group">
+        <label for="period">Select Manager/Supervisor Assigning Plan<sd-required></sd-required>:</label>
+        <select class="form-control" formControlName="assigningManager" (change)="onAssigningManagerSelected()">
+          <option value="null" disabled>Select Manager</option>
+          <option [ngValue]="manager" *ngFor="let manager of _assigningManagers">{{
+            manager.fullName }}</option>
+        </select>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-4 col-sm-4 col-xs-4">
+      <div class="form-group" *ngIf="_assigningManager">
+        <label for="period">Select Financial Year<sd-required></sd-required>:</label>
+        <select formControlName="period" class="form-control" (change)="onFinancialYearSelected()">
+          <option value="null" disabled>Select Financial Year</option>
+          <option [ngValue]="period" *ngFor="let period of this._periods">{{
+            period.period }}</option>
+        </select>
+      </div>
+      <div class="form-group" *ngIf="_assigningManager && _selectedPeriod">
+        <label for="employee">Select Employee<sd-required></sd-required>:</label>
+        <select formControlName="employee" class="form-control" (change)="onEmployeeSelected()">
+          <option value="null">Select Employee</option>
+          <option *ngFor="let employee of this._employees" [ngValue]="employee">{{
+            employee.fullName | titlecase }}</option>
+        </select>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-xs-12 col-sm-12 col-md-12">
+      <i class="fa fa-spinner fa-spin" *ngIf="_loading && _loadingIndex == 0" aria-hidden="true"></i>
+    </div>
+  </div>
+</form>
+<sd-employee-search [serviceNumberPrompt]="_managerSearchPrompt" [clearSubject]="clearManagerSubject"
+  (message)="onMessage($event)" (employee)="onFoundManager($event)" *ngIf="this.f.employee.value != null">
+</sd-employee-search>
+<sd-employee-details [employee]="_selectedManager"></sd-employee-details>
+<div class="row" *ngIf="canTransferPlan">
+  <div class="col-xs-12 col-sm-12 col-md-12">
+    <div class="form-group">
+      <button (click)="assignPlanToManager()" class="btn btn-success" [disabled]="_loading && _loadingIndex == 1">
+        <i class="fa fa-spinner fa-spin" *ngIf="_loading && _loadingIndex == 1"></i> Assign Plan
+      </button>
+    </div>
+  </div>
+</div>
+

@@ -1,0 +1,89 @@
+<nav id="header" class="navbar navbar-inverse">
+  <div class="container-fluid">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse"
+        data-target="#bs-example-navbar-collapse-2">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="/"><strong>Electronic Performance Management</strong></a>
+    </div>
+    <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-2">
+      <ul class="nav navbar-nav" id="main-menu">
+        <li *ngIf="this._loggedInUserServiceNumber != null">
+          <a href="/dashboard">Dashboard</a>
+        </li>
+        <li *ngIf="this._loggedInUserServiceNumber != null">
+          <a href="/schedule">Schedule</a>
+        </li>
+        <li class="dropdown" *ngIf="this._loggedInUserServiceNumber != null">
+          <a class="nav-link dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false" href="#">Plan
+            <span class="caret"></span></a>
+          <ul class="dropdown-menu" role="menu">
+            <li><a class="nav-link" href="/plan" *ngIf="this._isManager || this._isDelegated">Create Plan</a></li>
+            <li><a class="nav-link" href="/plan/assignplantomanager" *ngIf="this._isManager || this._isDelegated">Assign Plan To Manager</a></li>
+            <li><a class="nav-link" href="/plan/copyplan" *ngIf="this._isManager || this._isDelegated">Copy Plan From Previous Financial Year</a></li>
+            <li><a class="nav-link" href="/myplans">My Plans</a></li>
+          </ul>
+        </li>
+        <li class="dropdown" *ngIf="this._isManager || this._isDelegated">
+          <a class="nav-link dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false" href="#">Review
+            <span class="caret"></span></a>
+          <ul class="dropdown-menu" role="menu">
+            <li><a class="nav-link" href="/review/midterm">Midterm Review</a></li>
+            <li><a class="nav-link" href="/review/final">Final Review</a></li>
+          </ul>
+        </li>
+        <li *ngIf="this._loggedInUserServiceNumber != null">
+          <a href="/approvals">Approvals</a>
+        </li>
+        <li *ngIf="this._isManager">
+          <a href="/review/moderation">Moderation</a>
+        </li>
+        <li *ngIf="this._isManager">
+          <a href="/notifications">Notifications <span *ngIf="this._numberOfNotifications > 0"
+              class="badge badge-success badge-pill" style="background-color: #000;"><strong>{{
+                this._numberOfNotifications }}</strong></span></a>
+        </li>
+        <li *ngIf="this._isManager">
+          <a href="/delegation">Delegate</a>
+        </li>
+        <li class="dropdown" *ngIf="this._isAdmin">
+          <a class="nav-link dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false" href="#">Admin
+            <span class="caret"></span></a>
+          <ul class="dropdown-menu" role="menu">
+            <li><a href="/admin/administrator">Administrators</a></li>
+            <li><a href="/admin/exceptions">Exceptions</a></li>
+            <li><a href="/admin/transferplan">Transfer Plan To Manager</a></li>
+            <li><a href="/admin/financialyears">Financial Years</a></li>
+            <li><a href="/admin/viewplan">View Employee Plan</a></li>
+          </ul>
+        </li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        <li class="dropdown" *ngIf="this._loggedInUserServiceNumber != null">
+          <a class="nav-link dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true"
+            aria-expanded="false" href="#">{{ this._loggedInEmployeeFullName }}<span class="caret"></span></a>
+          <ul class="dropdown-menu" role="menu">
+            <li>
+              <button class="dropdown-item btn btn-link" (click)="signOut()">
+                <i class="fa fa-sign-out" aria-hidden="true"></i>
+                Sign out
+              </button>
+            </li>
+            <li *ngIf="this._loggedInUserServiceNumber != null  && this._isDomainUser == false">
+              <a class="dropdown-item" href="/account/changepassword">Change Password</a>
+            </li>
+          </ul>
+        </li>
+        <li *ngIf="this._loggedInUserServiceNumber == null">
+          <button class="btn btn-link" (click)="signIn()">
+            <i class="fa fa-sign-in" aria-hidden="true"></i>
+            Sign in</button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

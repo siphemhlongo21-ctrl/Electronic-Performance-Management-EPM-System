@@ -1,0 +1,69 @@
+<p *ngIf="canUpdatePlan"></p>
+<sd-message [message]="_message"></sd-message>
+<sd-employee-selector [reviewStage]="2" (period)="onPeriod($event)" (employee)="onEmployee($event)"
+  (review)="onReview($event)" (message)="onMessage($event)"></sd-employee-selector>
+<ul class="nav nav-tabs" *ngIf="_review != null">
+  <li class="active">
+    <a class="tab-text-color" [class.disabled]="_review == null" data-toggle="tab" href="#tbpPerformanceAreas">KPA &
+      KPI</a>
+  </li>
+  <li *ngIf="coachingReportRequired">
+    <a class="tab-text-color" data-toggle="tab" href="#tbpUploads">Uploads</a>
+  </li>
+  <li>
+    <a class="tab-text-color" [class.disabled]="_review == null" data-toggle="tab" href="#tbpObjectives">Objectives</a>
+  </li>
+  <li>
+    <a class="tab-text-color" [class.disabled]="_review == null" data-toggle="tab"
+      href="#tbpCompetencies">Competencies</a>
+  </li>
+  <li>
+    <a class="tab-text-color" [class.disabled]="_review == null" data-toggle="tab" href="#tbpLearningPlan">Learning
+      Plan</a>
+  </li>
+  <li *ngIf="planComplete == true">
+    <a class="tab-text-color" data-toggle="tab" href="#tbpSignedPlan">Upload Signed Plan</a>
+  </li>
+</ul>
+<div class="tab-content" *ngIf="_review != null">
+  <div class="tab-pane fade in active" id="tbpPerformanceAreas">
+    <sd-review-kpa [reviewSubject]="reviewSubject" [periodSubject]="periodSubject" [reviewStage]="2"
+      (keyPerformanceAreas)="onKpas($event)" [exceptionsSubject]="exceptionsSubject" (message)="onMessage($event)"
+      [canUpdateSubject]="canUpdateSubject" [employeeSubject]="employeeSubject">
+    </sd-review-kpa>
+  </div>
+  <div class="tab-pane fade in" id="tbpUploads" *ngIf="coachingReportRequired">
+    <p class="bg-info">
+      <strong>NB:</strong>A coaching report is required for all employees who are Task 13 and above.
+    </p>
+    <sd-upload [canUpdateSubject]="canUpdateSubject" [reviewSubject]="reviewSubject" (message)="onMessage($event)"
+      [reviewStage]="reviewStage" (files)="onUploadedFiles($event)">
+    </sd-upload>
+  </div>
+  <div class="tab-pane fade in" id="tbpObjectives">
+    <sd-review-objectives [reviewSubject]="reviewSubject" (objective)="onObjective($event)"
+      (message)="onMessage($event)" [canUpdateSubject]="canUpdateSubject"></sd-review-objectives>
+  </div>
+  <div class="tab-pane fade in" id="tbpCompetencies">
+    <sd-review-competencies [reviewSubject]="reviewSubject" (message)="onMessage($event)"
+      [canUpdateSubject]="canUpdateSubject" (competencies)="onCompetencies($event)"></sd-review-competencies>
+  </div>
+  <div class="tab-pane fade in" id="tbpLearningPlan">
+    <sd-review-learning-plan [reviewSubject]="reviewSubject" (message)="onMessage($event)"
+      [canUpdateSubject]="canUpdateSubject" (learningPlans)="onLearningPlans($event)"></sd-review-learning-plan>
+    <div class="button-group">
+      <button *ngIf="canUpdatePlan && planComplete && !_review.isLocked && this._employee.email != null && !_approvalSent" (click)="sendPlanForApproval()"
+        [disabled]="this._loading" class="btn btn-success">Send for Approval
+        <i class="fa fa-spinner fa-spin" *ngIf="_loading && _loadingIndex == 1"></i>
+      </button>
+      <button *ngIf="canUpdatePlan && planComplete" class="btn btn-success" (click)="printPlan()">
+        Print Plan
+      </button>
+    </div>
+  </div>
+  <div class="tab-pane fade in" id="tbpSignedPlan" *ngIf="planComplete == true">
+    <sd-review-approval-upload [reviewSubject]="reviewSubject" [canUpdateSubject]="canUpdateSubject"
+      [periodSubject]="periodSubject" [approvalStageId]="2" (approved)="onApproved($event)"
+      (message)="onMessage($event)"></sd-review-approval-upload>
+  </div>
+</div>

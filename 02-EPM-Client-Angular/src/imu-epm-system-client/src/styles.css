@@ -1,0 +1,132 @@
+@import "../node_modules/datatables.net-dt/css/jquery.dataTables.css";
+@import "../node_modules/font-awesome/css/font-awesome.min.css";
+@import "../node_modules/bootstrap3/dist/css/bootstrap.min.css";
+@import "../node_modules/bootswatch/yeti/bootstrap.min.css";
+/* You can add global styles to this file, and also import other style files */
+
+html, body, .container-fluid {
+  width: 100%;
+  padding: 0;
+}
+
+body {
+  background-color: #F2F2F2;
+}
+
+#header {
+  margin-bottom: 2%;
+  box-shadow: 0px 0px 1px 1px rgba(0, 0, 0, 0.25);
+  border-bottom: 5px solid #FFF;
+}
+
+.hide-element {
+  display: none;
+}
+
+.show-element {
+  display: block;
+}
+
+/* .bg-info{
+    background-color: #008080 !important;
+} */
+
+/* #header a{
+    color:#FC8A00;
+} */
+
+.mydp, .mydp .headertodaybtn, .mydp .selection, .mydp .selectiongroup, .mydp .selector {
+  border-radius: 0 !important;
+}
+
+.section {
+  box-shadow: 0px 0px 1px 1px rgba(0, 0, 0, 0.25);
+  flex-direction: row;
+  border: 0;
+  padding: 20px;
+  background-color: #fff;
+}
+
+/*.sideNav{
+    background-color: #2c3e50;
+} */
+
+/* .nav-tabs .nav-link.active, .nav-tabs .nav-item.show .nav-link {
+    color: #DF691A;
+    background-color: #445871 !important;
+    border-color: #445871;
+}
+.nav-tabs .nav-link:hover{
+    border:none !important;
+}
+ .tab-content{
+    background-color: #445871 !important;
+}
+.nav-tabs {
+    border-bottom: none;
+}
+.tab-pane{
+    padding: 20px 0 20px 0;
+}
+.tab-text-color{
+    color: #002B36
+}
+.nav-tabs .nav-link{
+    background-color: #d3d3d3 !important;
+    color: #2AA198;
+} */
+
+.bg-grey {
+  background-color: #f2f2f2 !important;
+}
+
+.tab-content {
+  padding-top: 20px;
+}
+
+.paginate_button.current, .dataTables_wrapper .dataTables_paginate .paginate_button.current {
+  background: #008cba;
+  border-color: #0079a1;
+}
+
+.paginate_button.current, .dataTables_wrapper .dataTables_paginate .paginate_button.current:hover {
+  background: #008cba;
+  border-color: #0079a1;
+}
+
+.paginate_button.current, .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+  background: #008cba;
+  border-color: #0079a1;
+}
+
+.dataTables_wrapper .dataTables_filter input {
+  display: block;
+  width: 100%;
+  height: calc(1.5em + 0.75rem + 2px);
+  padding: 0.375rem 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #495057;
+  background-color: #fff;
+  background-clip: padding-box;
+  border: 1px solid #ccc;
+  border-radius: 0;
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.dataTables_empty {
+  display: none;
+}
+
+.table>tfoot>tr>td {
+  border-top: none;
+}
+
+.alert-information {
+  background-color: #13e2e2;
+}
+
+.spacer {
+  padding: 5%;
+}

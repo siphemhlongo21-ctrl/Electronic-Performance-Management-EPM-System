@@ -1,0 +1,26 @@
+<div class="row" *ngIf="_review">
+  <div class="col-xs-12 col-sm-12 col-md-12">
+    <div class="panel panel-info">
+      <div class="panel-heading"><strong>Objectives</strong></div>
+      <div class="panel-body">
+        <div class="table-responsive" *ngIf="this._objectives">
+          <table class="table table-bordered">
+            <tr>
+              <th role="col" class="bg-grey">Department Objective</th>
+              <td>{{ this._objectives.departmentObjective }}</td>
+            </tr>
+            <tr>
+              <th role="col" class="bg-grey">Job Objective</th>
+              <td> {{ this._objectives.jobObjective }}</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row">
+  <div class="col-xs-12 col-sm-12 col-md-12">
+    <i class="fa fa-spinner fa-spin" *ngIf="_loading" aria-hidden="true"></i>
+  </div>
+</div>

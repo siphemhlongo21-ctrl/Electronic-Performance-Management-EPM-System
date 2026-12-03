@@ -1,0 +1,7 @@
+#main-menu > li{
+    border-right: 1px solid #ddd;
+}
+#main-menu > li:first-child{
+    border-left: 1px solid #ddd;
+
+}

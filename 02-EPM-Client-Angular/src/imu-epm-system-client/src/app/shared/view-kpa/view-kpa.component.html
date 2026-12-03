@@ -1,0 +1,86 @@
+<div class="row" *ngIf="_review">
+  <div class="col-xs-12 col-sm-12 col-md-12">
+    <div class="panel panel-info">
+      <div class="panel-heading"><strong>Key Performance Areas</strong></div>
+      <div class="panel-body">
+        <div class="table-responsive" *ngIf="this._keyPerformanceAreas && this._keyPerformanceAreas.length > 0">
+          <table class="table row-bordered">
+            <thead class="bg-grey">
+              <tr>
+                <th>Key Performance Area</th>
+                <th>KPA Weighting</th>
+                <th>Key Perfomance Indicators</th>
+                <th>Manager Comments</th>
+                <th>Moderator Comments</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let reveiwKpa of _keyPerformanceAreas">
+                <td>{{ reveiwKpa.keyPerformanceArea }}</td>
+                <td> {{reveiwKpa.weighting }} </td>
+                <td>
+                  <table class="table row-bordered">
+                    <thead>
+                      <tr>
+                        <th>Indicators</th>
+                        <th>Weighting</th>
+                        <th>Midterm Score</th>
+                        <th>Midterm Weighted Score</th>
+                        <th>Final Score</th>
+                        <th>Final Weighted Score</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let reviewIndicator of reveiwKpa.reviewIndicators">
+                        <td>
+                          {{ reviewIndicator.indicator }}
+                        </td>
+                        <td>
+                          {{ reviewIndicator.weighting }}
+                        </td>
+                        <td> {{ reviewIndicator.midTermScore }} </td>
+                        <td>{{ reviewIndicator.midTermWeightedScore }}</td>
+                        <td>{{ reviewIndicator.finalScore }}</td>
+                        <td>
+                          {{ reviewIndicator.finalWeightedScore }}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </td>
+                <td>{{ reveiwKpa.managerComment }}</td>
+                <td>{{ reveiwKpa.moderatorComment }}</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td><strong>Totals:</strong></td>
+                <td><strong>{{ _totalWeighting }}</strong></td>
+                <td>
+                  <table class="table row-bordered">
+                    <thead>
+                      <tr>
+                        <th></th>
+                        <th></th>
+                        <th>Total Midterm Score: {{ this._totalMidtermScore }}</th>
+                        <th></th>
+                        <th>Total Final Score: {{ this._totalFinalScore }}</th>
+                        <th></th>
+                      </tr>
+                    </thead>
+                  </table>
+                </td>
+                <td></td>
+                <td></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row">
+  <div class="col-xs-12 col-sm-12 col-md-12">
+    <i class="fa fa-spinner fa-spin" *ngIf="_loading" aria-hidden="true"></i>
+  </div>
+</div>

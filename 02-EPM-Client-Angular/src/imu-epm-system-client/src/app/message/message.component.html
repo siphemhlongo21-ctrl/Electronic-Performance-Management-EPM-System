@@ -1,0 +1,32 @@
+<div class="row">
+        <div class="col-xs-12 col-sm-12 col-md-12">
+            <div [ngClass]="{'alert alert-danger': this._errorMessages }"
+                *ngIf="this._errorMessages && this._errorMessages.length > 0">
+                <button type="button" class="close" (click)="dissmissMessages()" data-hide="alert">&times;</button>
+                <ul>
+                    <li *ngFor="let message of this._errorMessages">{{message}}</li>
+                </ul>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-12 col-md-12">
+            <div [ngClass]="{'alert alert-success': this._successMessage }"
+                *ngIf="this._successMessage && this._successMessage != '' ">
+                <button type="button" class="close" (click)="dissmissMessages()" data-hide="alert">&times;</button>
+                <p>{{ this._successMessage }}</p>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-12 col-md-12">
+            <div [ngClass]="{'alert alert-warning': this._warningMessage }"
+                *ngIf="this._warningMessage && this._warningMessage != '' ">
+                <button type="button" class="close" (click)="dissmissMessages()" data-hide="alert">&times;</button>
+                <p>{{ this._warningMessage }}</p>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-12 col-md-12">
+            <div [ngClass]="{'alert alert-info': this._informationMessage }"
+                *ngIf="this._informationMessage && this._informationMessage != '' ">
+                <button type="button" class="close" (click)="dissmissMessages()" data-hide="alert">&times;</button>
+                <p>{{ this._informationMessage }}</p>
+            </div>
+        </div>
+    </div>

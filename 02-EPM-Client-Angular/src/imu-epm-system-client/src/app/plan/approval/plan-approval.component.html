@@ -1,0 +1,303 @@
+<div class="alert alert-info" *ngIf="this._reviewId == 0">
+  <ul>
+    <li>No plan to approve.</li>
+  </ul>
+</div>
+<div class="alert alert-danger" *ngIf="this._reviewId > 0 && !this._isMyPlan">
+  <ul>
+    <li>You are not authorized to action this plan.</li>
+  </ul>
+</div>
+<div class="alert alert-info" *ngIf="this._reviewId > 0 && this._isMyPlan && this._isLocked">
+  <ul>
+    <li>This plan is no longer actionable as it is may have already been approved.</li>
+  </ul>
+</div>
+<div class="alert alert-info" *ngIf="this._reviewId > 0 && this._isMyPlan && !this._isLocked && !this._canBeApproved">
+  <ul>
+    <li>Plan already approved.</li>
+  </ul>
+</div>
+<sd-message [message]="_message"></sd-message>
+<div class="row">
+  <div class="col-xs-12 col-sm-12 col-md-12">
+    <i class="fa fa-spinner fa-spin" *ngIf="_loading && _loadingIndex == 0" aria-hidden="true"></i>
+  </div>
+</div>
+<div class="container-fluid" *ngIf="this._reviewId > 0 && this._isMyPlan && !this._isLocked && this._planFound">
+  <div class="row">
+    <div class="col-xm-12 col-sm-12 col-md-12">
+      <div [ngClass]="{'alert alert-danger': this._errorMessages }"
+        *ngIf="this._errorMessages && this._errorMessages.length > 0">
+        <button type="button" class="close" data-hide="alert" (click)="dismissAllMessages()">&times;</button>
+        <ul>
+          <li *ngFor="let message of _errorMessages">{{message}}</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="col-xm-12 col-sm-12 col-md-12">
+      <div [ngClass]="{'alert alert-success': this._successMessage }"
+        *ngIf="this._successMessage && this._successMessage != '' ">
+        <button type="button" class="close" data-hide="alert" (click)="dismissAllMessages()">&times;</button>
+        <div>
+          <p>{{ this._successMessage }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-xs-12 col-sm-12 col-md-12">
+      <div class="panel panel-info">
+        <div class="panel-heading"><strong>Objectives</strong></div>
+        <div class="panel-body">
+          <div class="table-responsive" *ngIf="this._objective">
+            <table class="table table-bordered">
+              <tr>
+                <th role="col" class="bg-grey">Department Objective</th>
+                <td>{{ this._objective.departmentObjective }}</td>
+              </tr>
+              <tr>
+                <th role="col" class="bg-grey">Job Objective</th>
+                <td> {{ this._objective.jobObjective }}</td>
+              </tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-xs-12 col-sm-12 col-md-12">
+      <div class="panel panel-info">
+        <div class="panel-heading"><strong>Key Performance Areas</strong></div>
+        <div class="panel-body">
+          <div class="table-responsive" *ngIf="this._keyPerformanceAreas && this._keyPerformanceAreas.length > 0">
+            <table class="table row-bordered">
+              <thead class="bg-grey">
+                <tr>
+                  <th>Key Performance Area</th>
+                  <th>KPA Weighting</th>
+                  <th>Key Perfomance Indicators</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let reveiwKpa of _keyPerformanceAreas">
+                  <td>
+                    {{ reveiwKpa.keyPerformanceArea }}
+                  </td>
+                  <td>
+                    {{ reveiwKpa.weighting }}
+                  </td>
+                  <td>
+                    <table class="table row-bordered">
+                      <thead>
+                        <tr>
+                          <th>Indicators</th>
+                          <th>Weighting</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let reviewIndicator of reveiwKpa.reviewIndicators">
+                          <td>{{ reviewIndicator.indicator }}</td>
+                          <td>{{ reviewIndicator.weighting }}</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td><strong>Totals</strong></td>
+                  <td><strong>{{_totalWeighting }}</strong></td>
+                  <td></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-xs-12 col-sm-12 col-md-12">
+      <div class="panel panel-info">
+        <div class="panel-heading"><strong>Competencies</strong></div>
+        <div class="panel-body">
+          <div class="table-responsive">
+            <table class="table row-bordered" *ngIf="this._competencies && this._competencies.length > 0">
+              <thead class=bg-grey>
+                <tr>
+                  <th scope="col">Competency</th>
+                  <th>Performance Standards</th>
+                  <th>Remarks / Achievements</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let competency of _competencies">
+                  <td>{{ competency.reviewCompetency }}</td>
+                  <td>{{ competency.performanceStandard }}</td>
+                  <td>{{ competency.remark }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-xs-12 col-sm-12 col-md-12">
+      <div class="panel panel-info">
+        <div class="panel-heading"><strong>Learning Plans</strong></div>
+        <div class="panel-body">
+          <div class="table-responsive">
+            <table class="table row-bordered" *ngIf="this._learningPlans && this._learningPlans.length > 0">
+              <thead class="bg-grey">
+                <tr>
+                  <th>Skills/Performance Gap</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let learningPlan of _learningPlans">
+                  <td>
+                    {{ learningPlan.skillsPerformanceGap }}
+                  </td>
+                  <td>
+                    <button class="btn text-primary"><i class="fa fa-eye" aria-hidden="true"
+                        (click)="viewLearningPlan(learningPlan)" data-target="#mdlLEarningPlan"
+                        data-toggle="modal"></i></button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="mdlLEarningPlan" class="modal fade" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Learning Plan</h5>
+          <button type="button" class="close text-danger" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="table-responsive">
+            <table class="table table-bordered" *ngIf="_selectedlearningPlan">
+              <tr>
+                <th role="col" class="bg-grey">Skills/Performance
+                  Gap:</th>
+                <td>{{
+                  _selectedlearningPlan.skillsPerformanceGap }}</td>
+              </tr>
+              <tr>
+                <th role="col" class="bg-grey">Outcome
+                  Expected:</th>
+                <td>{{ _selectedlearningPlan.outcomeExpected }}</td>
+              </tr>
+              <tr>
+                <th role="col" class="bg-grey">Suggested
+                  Training and/or Development Activity:</th>
+                <td>{{ _selectedlearningPlan.trainingDevelopmentActivity }}</td>
+              </tr>
+              <tr>
+                <th role="col" class="bg-grey">Suggested Mode
+                  of Delivery:</th>
+                <td>{{_selectedlearningPlan.modeOfDelivery }}</td>
+              </tr>
+              <tr>
+                <th role="col" class="bg-grey">Time Frame:</th>
+                <td>{{
+                  _selectedlearningPlan.startDate | date }} <strong>TO</strong>
+                  {{ _selectedlearningPlan.endDate | date }}</td>
+              </tr>
+              <tr>
+                <th role="col" class="bg-grey">Opportunity Created To Practise Skills/Development:</th>
+                <td>{{
+                  _selectedlearningPlan.opportunityCreated }}</td>
+              </tr>
+              <tr>
+                <th role="col" class="bg-grey">Support Person:</th>
+                <td>{{ _selectedlearningPlan.supportPerson }}</td>
+              </tr>
+            </table>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-danger" data-dismiss="modal">
+            Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="mdlRejectPlan" class="modal fade" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Plan Rejection</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="col-xm-12 col-sm-12 col-md-12">
+            <div [ngClass]="{'alert alert-success': this._successMessage }"
+              *ngIf="this._successMessage && this._successMessage != '' ">
+              <button type="button" class="close" data-hide="alert" (click)="dismissAllMessages()">&times;</button>
+              <div>
+                <p>{{ this._successMessage }}</p>
+              </div>
+            </div>
+          </div>
+          <form [formGroup]="_approvalFormGroup">
+            <div class="form-group">
+              <label>Comment</label>
+              <textarea class="form-control" rows="3" cols="20" placeholder="Comment"
+                [ngClass]="{ 'is-invalid': this.f.rejectionComment.touched && this.f.rejectionComment.invalid }"
+                formControlName="rejectionComment"></textarea>
+              <div class="invalid-feedback" *ngIf="this.f.rejectionComment.errors">
+                <div *ngIf="this.f.rejectionComment.errors.required">Rejection comment is required.
+                </div>
+              </div>
+            </div>
+            <div class="for-group">
+              <button class="btn btn-primary" [disabled]="this._approvalFormGroup.invalid || this._rejectionLoading"
+                (click)="rejectPlan(this._reviewId)" data-dismiss="modal">Reject
+                <i class="fa fa-spinner fa-spin" *ngIf="this._rejectionLoading"></i>
+              </button>
+            </div>
+          </form>
+
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-danger" data-dismiss="modal">
+            Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row">
+  <div class="col-xs-12 col-sm-12 col-md-12">
+    <div class="form-group">
+      <button class="btn btn-success" *ngIf="!_hideAction && this._canBeApproved" (click)="approvePlan()"
+        [disabled]="_loading && _loadingIndex == 1">
+        <i class="fa fa-spinner fa-spin" *ngIf="_loading && _loadingIndex == 1"></i>Approve Plan
+      </button>
+      <button class="btn btn-danger" [disabled]="_loading && _loadingIndex == 1"
+        *ngIf="!_hideAction && this._canBeApproved" data-target="#mdlRejectPlan" data-toggle="modal"
+        data-backdrop="static" data-keyboard="false" (click)="dismissAllMessages()">Reject Plan
+      </button>
+      <button class="btn btn-primary" (click)="printPlan()" *ngIf="canShowPrint && !_hideAction">Print Review
+      </button>
+    </div>
+  </div>
+</div>

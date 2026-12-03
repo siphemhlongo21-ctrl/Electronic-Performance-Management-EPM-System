@@ -1,0 +1,29 @@
+<div class="panel panel-info">
+  <div class="panel-heading"><strong>My Plan</strong>
+  </div>
+  <div class="panel-body">
+    <div class="table-responsive">
+      <table class="table">
+        <thead class="bg-grey">
+          <tr>
+            <th>Full Name</th>
+            <th>Review Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngIf="this._myReview != null">
+            <td>{{ this._myReview.fullName }}</td>
+            <td>{{ this._myReview.reviewStatus }}</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td>
+              <i class="fa fa-spinner fa-spin" *ngIf="this._myPlanLoading"></i>
+            </td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+</div>

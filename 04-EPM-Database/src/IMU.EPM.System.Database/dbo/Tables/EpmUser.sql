@@ -1,0 +1,13 @@
+﻿IF OBJECT_ID('EpmUser') IS NULL
+	BEGIN
+		CREATE TABLE EpmUser
+		(
+			UserId INT PRIMARY KEY IDENTITY(1,1) NOT NULL,
+			ActiveDirectoryUsername VARCHAR(60) NULL,
+			ServiceNumber VARCHAR(10) NOT NULL,
+			Email VARCHAR(256) NOT NULL,
+			PasswordHash VARCHAR(MAX) NOT NULL,
+			IsActive BIT NOT NULL,
+			PasswordChangeDate DATETIME NOT NULL DEFAULT(GETDATE())
+		)
+	END

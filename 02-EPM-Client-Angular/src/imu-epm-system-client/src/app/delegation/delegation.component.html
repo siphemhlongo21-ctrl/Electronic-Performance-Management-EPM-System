@@ -1,0 +1,96 @@
+<sd-message [message]="_message"></sd-message>
+<sd-employee-search *ngIf="!delegationExists" [clearSubject]="clearEmployeeSubject"
+  [serviceNumberPrompt]="_searchPrompt" (message)="onMessage($event)" (employee)="onFoundEmployee($event)">
+</sd-employee-search>
+<sd-employee-details [employee]="_foundEmployee"></sd-employee-details>
+<div class="row" *ngIf="this._delegatedEmployee == null && this._foundEmployee != null || this._delegation">
+  <form [formGroup]="_delegatiomForm">
+    <div class="col-xs-12 col-sm-12 col-md-12" formArrayName="delegations"
+      *ngFor="let delegationType of this._delegatiomForm.get('delegations')['controls']; let i= index;">
+      <label class="checkbox-inline" [formGroupName]="i">
+        <input type="checkbox"
+          (change)="onDelegationChanged(this._delegatiomForm.get('delegations')['controls'][i].value)"
+          [checked]="this._delegatiomForm.get('delegations')['controls'][i].value.isActive"
+          ngValue="this._delegatiomForm.get('delegations')['controls'][i].value">
+        {{ this._delegatiomForm.get('delegations')['controls'][i].value.description}}
+      </label>
+    </div>
+    <div class="col-xs-6 col-sm-6 col-md-6">
+      <div class="form-group" [ngClass]="{ 'has-error': this.f.startDate.touched && this.f.startDate.invalid }">
+        <label class="control-label">Start Date (yyyy-mm-dd)<sd-required></sd-required>:</label>
+        <my-date-picker name="mydate" [options]="myDatePickerOptions" formControlName="startDate">
+        </my-date-picker>
+      </div>
+      <sd-control-message [control]="this.f.startDate"></sd-control-message>
+    </div>
+    <div class="col-xs-6 col-sm-6 col-md-6">
+      <div class="form-group" [ngClass]="{ 'has-error': this.f.endDate.touched && this.f.endDate.invalid }">
+        <label class="control-label" for="txtEnd">End Date (yyyy-mm-dd)<sd-required></sd-required>:</label>
+        <my-date-picker name="mydate" [options]="myDatePickerOptions" formControlName="endDate">
+        </my-date-picker>
+      </div>
+      <sd-control-message [control]="this.f.endDate"></sd-control-message>
+    </div>
+    <div class="col-xs-6 col-sm-6 col-md-6">
+      <div class="form-group" [ngClass]="{ 'has-error': this.f.period.touched && this.f.period.invalid }">
+        <label class="control-label" for="txtEnd">Select financial Year<sd-required></sd-required>:</label>
+        <select class="form-control" formControlName="period" (change)="onPeriodChange()">
+          <option value="null" disabled>Select financial Year</option>
+          <option [ngValue]="activePeriod" *ngFor="let activePeriod of _activePeriods">{{ activePeriod.period }}
+          </option>
+        </select>
+      </div>
+      <sd-control-message [control]="this.f.period"></sd-control-message>
+    </div>
+  </form>
+  <div class="col-xs-12 col-sm-12 col-md-12"
+    *ngIf="this._delegatedEmployee == null && this._foundEmployee != null || this._delegation">
+    <button class="btn btn-primary" [disabled]="_loading && _loadingIndex == 2 || _delegatiomForm.invalid"
+      (click)="delegateEmployee()">
+      <i class="fa fa-spinner fa-spin" *ngIf="_loading && _loadingIndex == 2"></i> Delegate
+    </button>
+  </div>
+</div>
+<div class="spacer"></div>
+<div class="row" *ngIf="_loading && _loadingIndex == 0">
+  <div class="col-xs-12 col-sm-12 col-md-12">
+    <i class="fa fa-spinner fa-spin"></i>
+  </div>
+</div>
+<div class="row" *ngIf="this._delegatedEmployee != null && this._delegations && this._delegations.length > 0">
+  <div class="col-xs-12 col-sm-12 col-md-12">
+    <table class="table row-bordered">
+      <thead class="bg-grey">
+        <tr>
+          <th> Full Name:</th>
+          <th>Delegations</th>
+          <th>Start Date</th>
+          <th>End Date</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>{{ _delegatedEmployee.fullName | titlecase }}</td>
+          <td>
+            <div class="col-xs-12 col-sm-12 col-md-12" *ngFor="let delegation of this._delegations">
+              {{ delegation.description }}
+            </div>
+          </td>
+          <td>{{ this._delegations[0].startDate | slice:0:10}}</td>
+          <td>{{ this._delegations[0].endDate | slice:0:10 }}</td>
+          <td>
+            <button class="btn text-primary" [disabled]="_loading && _loadingIndex == 1"  *ngIf="canActionDelegate" (click)="editDelegations()">
+              <i class="fa fa-pencil-square-o" aria-hidden="true"></i>
+            </button>
+            <button class="btn text-danger" [disabled]="_loading && _loadingIndex == 1" *ngIf="canActionDelegate"
+              (click)="removeDelegate()">
+              <i class="fa fa-trash" aria-hidden="true *ngIf=_loadingIndex != 1"></i>
+              <i class="fa fa-spinner fa-spin" *ngIf="_loading && _loadingIndex == 1"></i>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,29 @@
+.raised-form{
+    box-shadow: rgba(0, 0, 0, 0.3) 5px 5px 5px;
+}
+.top-spacer{
+    padding-top: 8%;
+}
+.round-corner{
+    border-radius:1%;
+}
+#loginContent{
+    padding-top: 5%;
+    min-height: 300px;
+}
+.nav-tabs{
+    width: 100%;
+
+}
+.nav-item{
+    width: 50%;
+}
+.nav-link{
+    color: #fff;
+}
+.tab-content{
+    background-color: #008cba !important;
+}
+ /* #loginContent{
+    background-color: #008cba;
+}  */

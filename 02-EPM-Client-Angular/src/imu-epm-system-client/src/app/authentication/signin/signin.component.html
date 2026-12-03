@@ -1,0 +1,43 @@
+<div class="row" style="width: 100%;">
+  <div class="col-xs-12 col-sm-12 col-md-12">
+
+  </div>
+  <div class="col-xs-12 col-sm-12 col-md-12">
+    <div class="row">
+      <div class="col-xs-12 col-sm-12 col-md-12">
+        <div class="row justify-content-center" style="height: 90vh">
+          <div class="col-xs-10 col-sm-10 col-md-10 align-self-center bg-success round-corner raised-form  top_pad">
+            <form [formGroup]="_signInForm">
+              <sd-message [message]="_message"></sd-message>
+              <div class="form-group">
+                <label class="control-label"
+                  [ngClass]="{'invalid-control': this.f.serviceNumber.touched && this.f.serviceNumber.invalid }"
+                  for="serviceNo">Service Number:</label>
+                <input type="text" formControlName="serviceNumber" class="form-control" placeholder="Service Number">
+                <sd-control-message [control]="this.f.serviceNumber"></sd-control-message>
+              </div>
+              <div class="form-group">
+                <label class="control-label" for="password">Password:</label>
+                <input type="password" formControlName="password" class="form-control" placeholder="Password">
+                <sd-control-message [control]="this.f.password"></sd-control-message>
+              </div>
+              <div class="form-group">
+                <button type="submit" value="Login" class="btn btn-primary btn-block" [disabled]="_signingIn === true"
+                  (click)="signIn()">
+                  <i class="fa fa-spinner fa-spin" aria-hidden="true" *ngIf="_signingIn === true"></i> Login
+                </button>
+              </div>
+              <div class="form-group">
+                <!-- <a [routerLink]="['/authentication/forgotpassword']">Forgot Password</a> -->
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-xs-12 col-sm-12 col-md-12">
+
+  </div>
+
+</div>

@@ -1,0 +1,256 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{77D7C806-61FD-4B86-BB11-36C1315066E5}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>IMU.EPM.System.BE</RootNamespace>
+    <AssemblyName>IMU.EPM.System.BE</AssemblyName>
+    <TargetFrameworkVersion>v4.5.1</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="FluentValidation, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7de548da2fbae0f0, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\FluentValidation.8.1.3\lib\net45\FluentValidation.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.ComponentModel.Primitives, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.ComponentModel.Primitives.4.3.0\lib\net45\System.ComponentModel.Primitives.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.ValueTuple, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.ValueTuple.4.5.0\lib\netstandard1.0\System.ValueTuple.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Attachment.cs" />
+    <Compile Include="BEBase.cs" />
+    <Compile Include="Bpm\BpmEmployee.cs" />
+    <Compile Include="BulkNotification.cs" />
+    <Compile Include="BusinessRuleException.cs" />
+    <Compile Include="Drl\DrlEmployee.cs" />
+    <Compile Include="Drl\DrlEntities.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DrlEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Epm\Client.cs">
+      <DependentUpon>EPMEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Epm\CommentType.cs">
+      <DependentUpon>EPMEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Epm\Competency.cs">
+      <DependentUpon>EPMEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Epm\CompletedProcess.cs">
+      <DependentUpon>EPMEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Epm\EPMEntities.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EPMEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Epm\EPMEntities1.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EPMEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Epm\EpmEnumeration.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EpmEnumeration.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Epm\EpmRole.cs">
+      <DependentUpon>EPMEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Epm\EpmUser.cs">
+      <DependentUpon>EPMEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Epm\EpmUserPasswordHistory.cs">
+      <DependentUpon>EPMEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Epm\EpmUserRole.cs">
+      <DependentUpon>EPMEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Epm\NewCommerNotification.cs">
+      <DependentUpon>EPMEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Epm\NotificationGroup.cs">
+      <DependentUpon>EPMEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Epm\NotificationState.cs">
+      <DependentUpon>EPMEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Epm\PlanApprovalFile.cs">
+      <DependentUpon>EPMEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Epm\PlanApprovalStage.cs">
+      <DependentUpon>EPMEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Epm\ProcessType.cs">
+      <DependentUpon>EPMEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Epm\RedirectUri.cs">
+      <DependentUpon>EPMEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Epm\RefreshToken.cs">
+      <DependentUpon>EPMEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Epm\Review.cs">
+      <DependentUpon>EPMEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Epm\ReviewApproval.cs">
+      <DependentUpon>EPMEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Epm\ReviewComment.cs">
+      <DependentUpon>EPMEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Epm\ReviewDelegation.cs">
+      <DependentUpon>EPMEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Epm\ReviewDelegationType.cs">
+      <DependentUpon>EPMEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Epm\ReviewException.cs">
+      <DependentUpon>EPMEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Epm\ReviewExceptionType.cs">
+      <DependentUpon>EPMEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Epm\ReviewFile.cs">
+      <DependentUpon>EPMEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Epm\ReviewFileType.cs">
+      <DependentUpon>EPMEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Epm\ReviewFileUploadLink.cs">
+      <DependentUpon>EPMEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Epm\ReviewIndicator.cs">
+      <DependentUpon>EPMEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Epm\ReviewKeyPerformanceArea.cs">
+      <DependentUpon>EPMEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Epm\ReviewLearningPlan.cs">
+      <DependentUpon>EPMEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Epm\ReviewLink.cs">
+      <DependentUpon>EPMEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Epm\ReviewObjective.cs">
+      <DependentUpon>EPMEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Epm\ReviewPeriod.cs">
+      <DependentUpon>EPMEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Epm\ReviewStatu.cs">
+      <DependentUpon>EPMEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Epm\Schedule.cs">
+      <DependentUpon>EPMEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Epm\SignIn.cs">
+      <DependentUpon>EPMEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Epm\TransferPlan.cs" />
+    <Compile Include="Interfaces\IBpmRepositoryAsync.cs" />
+    <Compile Include="Interfaces\IDataContextBpmAsync.cs" />
+    <Compile Include="Interfaces\IDataContextDrlAsync.cs" />
+    <Compile Include="Interfaces\IDataContextEpmAsync.cs" />
+    <Compile Include="Interfaces\IDrlRepositoryAsync.cs" />
+    <Compile Include="Interfaces\IEpmRepositoryAsync.cs" />
+    <Compile Include="Interfaces\IUnitOfWorkBpmAsync.cs" />
+    <Compile Include="Interfaces\IUnitOfWorkDrlAsync.cs" />
+    <Compile Include="Interfaces\IUnitOfWorkEpmAsync.cs" />
+    <Compile Include="Notification.cs" />
+    <Compile Include="NotificationDto.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Roles.cs" />
+    <Compile Include="Validation\CompetencyValidator.cs" />
+    <Compile Include="Validation\EpmUserValidator.cs" />
+    <Compile Include="Validation\PlanApprovalFileValidator.cs" />
+    <Compile Include="Validation\ReviewApprovalValidator.cs" />
+    <Compile Include="Validation\ReviewCommentValidator.cs" />
+    <Compile Include="Validation\ReviewDelegationValidator.cs" />
+    <Compile Include="Validation\ReviewExceptionValidator.cs" />
+    <Compile Include="Validation\ReviewFileUploadLinkValidator.cs" />
+    <Compile Include="Validation\ReviewFileValidator.cs" />
+    <Compile Include="Validation\ReviewIndicatorValidator.cs" />
+    <Compile Include="Validation\ReviewKeyPerformanceAreaValidator.cs" />
+    <Compile Include="Validation\ReviewLearningPlanValidator.cs" />
+    <Compile Include="Validation\ReviewObjectiveValidator.cs" />
+    <Compile Include="Validation\ReviewPeriodValidator.cs" />
+    <Compile Include="Validation\ReviewValidator.cs" />
+    <Compile Include="Validation\ScheduleValidator.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Repositories\Repository.Pattern.Ef6\Repository.Pattern.Ef6.csproj">
+      <Project>{f68a1d19-93fb-47c1-a22b-42bea3e4fd8c}</Project>
+      <Name>Repository.Pattern.Ef6</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Repositories\Repository.Pattern\Repository.Pattern.csproj">
+      <Project>{6e682a14-c872-4813-b620-76e108dea683}</Project>
+      <Name>Repository.Pattern</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Drl\DrlEntities.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>DrlEntities.cs</LastGenOutput>
+    </None>
+    <None Include="Epm\EPMEntities.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>EPMEntities1.cs</LastGenOutput>
+    </None>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Epm\EpmEnumeration.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>EpmEnumeration.cs</LastGenOutput>
+    </Content>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

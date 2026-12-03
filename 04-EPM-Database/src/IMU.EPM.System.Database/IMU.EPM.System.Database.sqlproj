@@ -1,0 +1,145 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <Name>IMU.EPM.System.Database</Name>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectVersion>4.1</ProjectVersion>
+    <ProjectGuid>{4f38c726-489f-4f94-80c5-df021f26a779}</ProjectGuid>
+    <DSP>Microsoft.Data.Tools.Schema.Sql.Sql100DatabaseSchemaProvider</DSP>
+    <OutputType>Database</OutputType>
+    <RootPath>
+    </RootPath>
+    <RootNamespace>IMU.EPM.System.Database</RootNamespace>
+    <AssemblyName>IMU.EPM.System.Database</AssemblyName>
+    <ModelCollation>1033, CI</ModelCollation>
+    <DefaultFileStructure>BySchemaAndSchemaType</DefaultFileStructure>
+    <DeployToDatabase>True</DeployToDatabase>
+    <TargetFrameworkVersion>v4.5.1</TargetFrameworkVersion>
+    <TargetLanguage>CS</TargetLanguage>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <SqlServerVerification>False</SqlServerVerification>
+    <IncludeCompositeObjects>True</IncludeCompositeObjects>
+    <TargetDatabaseSet>True</TargetDatabaseSet>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <OutputPath>bin\Release\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>False</TreatWarningsAsErrors>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <OutputPath>bin\Debug\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <!-- VS10 without SP1 will not have VisualStudioVersion set, so do that here -->
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <!-- Default to the v10.0 targets path if the targets file for the current VS version is not found -->
+    <SSDTExists Condition="Exists('$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets')">True</SSDTExists>
+    <VisualStudioVersion Condition="'$(SSDTExists)' == ''">10.0</VisualStudioVersion>
+  </PropertyGroup>
+  <Import Project="$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets" />
+  <ItemGroup>
+    <Folder Include="Properties" />
+    <Folder Include="Scripts" />
+    <Folder Include="dbo" />
+    <Folder Include="dbo\Tables" />
+    <Folder Include="dbo\Programmability" />
+    <Folder Include="dbo\Programmability\Stored_Procedures" />
+    <Folder Include="dbo\Programmability\Types" />
+    <Folder Include="dbo\Triggers" />
+  </ItemGroup>
+  <ItemGroup>
+    <PreDeploy Include="Scripts\Script.PreDeployment.sql" />
+    <None Include="dbo\Tables\ReviewObjective.sql" />
+    <None Include="dbo\Tables\Competency.sql" />
+    <None Include="dbo\Tables\ReviewLearningPlan.sql" />
+    <None Include="dbo\Tables\ReviewStatus.sql" />
+    <None Include="dbo\Tables\CommentType.sql" />
+    <None Include="dbo\Tables\ReviewComment.sql" />
+    <None Include="Scripts\ReviewStatus.Data.sql" />
+    <None Include="dbo\Tables\ReviewFileType.sql" />
+    <None Include="dbo\Tables\ReviewFile.sql" />
+    <None Include="Scripts\CommentType.Data.sql" />
+    <None Include="dbo\Tables\ReviewAssignment.sql" />
+    <None Include="dbo\Programmability\Types\ReviewKeyPerformanceArea.Type.sql" />
+    <None Include="Scripts\ReviewFileType.Data.sql" />
+    <None Include="dbo\Tables\ReviewException.sql" />
+    <None Include="dbo\Tables\ReviewExceptionType.sql" />
+    <None Include="Scripts\ReviewExceptionType.Data.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Scripts\CreateDatabase.sql" />
+    <None Include="dbo\Tables\Review.sql" />
+    <None Include="dbo\Tables\ReviewPeriod.sql" />
+    <None Include="dbo\Tables\ReviewIndicator.sql" />
+    <None Include="dbo\Tables\ReviewKeyPerformanceArea.sql" />
+    <None Include="dbo\Tables\ReviewLink.sql" />
+    <None Include="dbo\Tables\ReviewApproval.sql" />
+    <None Include="dbo\Programmability\Stored_Procedures\pr_ClonePlan.sql" />
+    <None Include="dbo\Programmability\Types\PlanTranfer.Type.sql" />
+    <None Include="dbo\Tables\ReviewDelegation.sql" />
+    <None Include="dbo\Programmability\Stored_Procedures\pr_TransferPlan.sql" />
+    <None Include="Scripts\pr_EPM_GetEmployeeByActiveDirectoryUsername.sql" />
+    <None Include="Scripts\DRL_grants.sql" />
+    <None Include="dbo\Tables\EpmUser.sql" />
+    <None Include="dbo\Tables\EpmRole.sql" />
+    <None Include="dbo\Tables\EpmUserRole.sql" />
+    <None Include="Scripts\EpmRole.Data.sql" />
+    <None Include="dbo\Tables\NotificationGroup.sql" />
+    <None Include="dbo\Tables\ProcessType.sql" />
+    <None Include="dbo\Tables\CompletedProcess.sql" />
+    <None Include="dbo\Tables\NotificationState.sql" />
+    <None Include="Scripts\NotificationState.Data.sql" />
+    <None Include="dbo\Tables\Schedule.sql" />
+    <None Include="dbo\Tables\NewCommerNotification.sql" />
+    <None Include="Scripts\ProcessType.Data.sql" />
+    <None Include="Scripts\pr_EPM_GetEmployeesForNotifications.sql" />
+    <None Include="dbo\Programmability\Types\NotificationGroup.Type.sql" />
+    <None Include="dbo\Programmability\Stored_Procedures\pr_AddEmployeeToNotificationGroup.sql" />
+    <None Include="Scripts\pr_EPM_GetEmployeeByFullname.sql" />
+    <None Include="Scripts\EPM_DRL_Permissions.sql" />
+    <None Include="dbo\Tables\PlanApprovalStage.sql" />
+    <None Include="Scripts\PlanApprovalStage.Data.sql" />
+    <None Include="dbo\Tables\PlanApprovalFile.sql" />
+    <None Include="dbo\Tables\ReviewDelegationType.sql" />
+    <None Include="Scripts\ReviewDelegationType.Data.sql" />
+    <None Include="dbo\Tables\ReviewFileUploadLink.sql" />
+    <None Include="dbo\Tables\ReviewIndicatorAudit.sql" />
+    <None Include="dbo\Triggers\ReviewIndicatorAuditTrigger.sql" />
+    <None Include="dbo\Tables\ReviewAudit.sql" />
+    <None Include="dbo\Triggers\ReviewAuditTrigger.sql" />
+    <None Include="dbo\Tables\ReviewDelegationAudit.sql" />
+    <None Include="dbo\Triggers\ReviewDelegationAuditTrigger.sql" />
+    <None Include="dbo\Tables\ReviewExceptionAudit.sql" />
+    <None Include="dbo\Triggers\ReviewExceptionAuditTrigger.sql" />
+    <None Include="dbo\Tables\ReviewKeyPerformanceAreaAudit.sql" />
+    <None Include="dbo\Triggers\ReviewKeyPerformanceAreaAuditTrigger.sql" />
+    <None Include="dbo\Tables\EpmUserPasswordHistory.sql" />
+    <None Include="dbo\Tables\PlanApprovalFileAudit.sql" />
+    <None Include="dbo\Triggers\PlanApprovalFileAudit_Trigger.sql" />
+    <None Include="Scripts\Increase_ManagerComment_Column_Size.sql" />
+    <None Include="Scripts\pr_EPM_GetEmployeeByEmail.sql" />
+    <None Include="Scripts\pr_EPM_GetEmployeeByEmailAndServiceNumber.sql" />
+    <None Include="Scripts\Increase_Column_Size_Competency_LPlan_Objectives.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <PostDeploy Include="Scripts\Script.PostDeployment.sql" />
+  </ItemGroup>
+</Project>

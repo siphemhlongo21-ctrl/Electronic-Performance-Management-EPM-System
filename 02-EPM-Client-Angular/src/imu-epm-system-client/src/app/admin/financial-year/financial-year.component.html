@@ -1,0 +1,164 @@
+<sd-message [message]="_message"></sd-message>
+<div class="row">
+  <div class="col-xs-12 col-sm-12 col-md-12">
+    <button class="btn btn-primary" (click)="onNewFinancialYear()" data-toggle="modal" data-target="#mdlPeriod"
+      data-backdrop="static" data-keyboard="false">
+      Add Financial Year
+    </button>
+  </div>
+</div>
+<span class="spacer"></span>
+<table class="table row-bordered">
+  <thead class="bg-grey">
+    <tr>
+      <th>Financial Year</th>
+      <th>Plan Creation Start Date</th>
+      <th>Plan Creation End Date</th>
+      <th>Midterm Start Date</th>
+      <th>Midterm End Date</th>
+      <th>Final Start Date</th>
+      <th>Final End Date</th>
+      <th>Status</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let financialYear of _financialYears">
+      <td>{{ financialYear.period }}</td>
+      <td>{{ financialYear.planCreationStartDate | slice:0:10 }}</td>
+      <td>{{ financialYear.planCreationEndDate | slice:0:10 }}</td>
+      <td>{{ financialYear.midTermReviewStartDate | slice:0:10 }}</td>
+      <td>{{ financialYear.midTermReviewEndDate | slice:0:10 }}</td>
+      <td>{{ financialYear.finalReviewStartDate | slice:0:10 }}</td>
+      <td>{{ financialYear.finalReviewEndDate | slice:0:10 }}</td>
+      <td>
+        <label *ngIf="financialYear.active" class="text-success">Active</label>
+        <label *ngIf="!financialYear.active" class="text-primary">Not Active</label>
+      </td>
+      <td>
+        <button class="btn" (click)="editFinancialYear(financialYear)" data-toggle="modal" data-target="#mdlPeriod"
+          data-backdrop="static" data-keyboard="false">
+          <i class="fa fa-pencil-square-o" aria-hidden="true"></i>
+        </button>
+      </td>
+    </tr>
+  </tbody>
+  <tfoot *ngIf="_loading && _loadingIndex == 0">
+    <tr>
+      <i class="fa fa-spinner fa-spin"></i>
+    </tr>
+  </tfoot>
+</table>
+<div id="mdlPeriod" class="modal fade in">
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Financial Year</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="closeModal()">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <sd-message [message]="_popUpMessage"></sd-message>
+        <form [formGroup]="this._dateForm">
+          <div class="row">
+            <div class="col-xs-4 col-sm-4 col-md-4">
+              <div class="form-group" [ngClass]="{ 'has-error': this.f.nextfinancialYear.invalid }">
+                <label for="period">Financial Year<sd-required></sd-required>:</label>
+                <select formControlName="nextfinancialYear" class="form-control"
+                  (change)="onNextFinancialYearChange($event.target.value);">
+                  <option value="0" selected>Select Financial Year</option>
+                  <option [value]="this._nextFinacialYear">{{ this._nextFinacialYear }}</option>
+                </select>
+                <sd-control-message [control]="this.f.nextfinancialYear"></sd-control-message>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-xs-4 col-sm-4 col-md-4">
+              <div class="form-group"
+                [ngClass]="{ 'has-error': this.f.planCreationStartDate.touched && this.f.planCreationStartDate.invalid }">
+                <label for="txtGap">Plan Creation Start Date (yyyy-mm-dd)<sd-required></sd-required>:</label>
+                <my-date-picker name="mydate" [options]="myDatePickerOptions" formControlName="planCreationStartDate">
+                </my-date-picker>
+                <sd-control-message [control]="this.f.planCreationStartDate"></sd-control-message>
+              </div>
+            </div>
+            <div class="col-xs-4 col-sm-4 col-md-4">
+              <div class="form-group"
+                [ngClass]="{ 'has-error': this.f.planCreationEndDate.touched && this.f.planCreationEndDate.invalid }">
+                <label for="txtGap">Plan Creation End Date (yyyy-mm-dd)<sd-required></sd-required>:</label>
+                <my-date-picker name="mydate" [options]="myDatePickerOptions" formControlName="planCreationEndDate">
+                </my-date-picker>
+                <sd-control-message [control]="this.f.planCreationEndDate"></sd-control-message>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-xs-4 col-sm-4 col-md-4">
+              <div class="form-group"
+                [ngClass]="{ 'has-error': this.f.midtermStartDate.touched && this.f.midtermStartDate.invalid }">
+                <label for="txtGap">Midterm Review Start Date (yyyy-mm-dd)<sd-required></sd-required>:</label>
+                <my-date-picker name="mydate" [options]="myDatePickerOptions" formControlName="midtermStartDate">
+                </my-date-picker>
+                <sd-control-message [control]="this.f.midtermStartDate"></sd-control-message>
+              </div>
+            </div>
+            <div class="col-xs-4 col-sm-4 col-md-4">
+              <div class="form-group"
+                [ngClass]="{ 'has-error': this.f.midtermEndDate.touched && this.f.midtermEndDate.invalid }">
+                <label for="txtGap">Midterm Review End Date (yyyy-mm-dd)<sd-required></sd-required>:</label>
+                <my-date-picker name="mydate" [options]="myDatePickerOptions" formControlName="midtermEndDate">
+                </my-date-picker>
+                <sd-control-message [control]="this.f.midtermEndDate"></sd-control-message>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-xs-4 col-sm-4 col-md-4">
+              <div class="form-group"
+                [ngClass]="{ 'has-error': this.f.finalStartDate.touched && this.f.finalStartDate.invalid }">
+                <label for="txtGap">Final Review Start Date (yyyy-mm-dd)<sd-required></sd-required>:</label>
+                <my-date-picker name="mydate" [options]="myDatePickerOptions" formControlName="finalStartDate">
+                </my-date-picker>
+                <sd-control-message [control]="this.f.finalStartDate"></sd-control-message>
+              </div>
+            </div>
+            <div class="col-xs-4 col-sm-4 col-md-4">
+              <div class="form-group"
+                [ngClass]="{ 'has-error': this.f.finalEndDate.touched && this.f.finalEndDate.invalid }">
+                <label for="txtGap">Final Review End Date (yyyy-mm-dd)<sd-required></sd-required>:</label>
+                <my-date-picker name="mydate" [options]="myDatePickerOptions" formControlName="finalEndDate">
+                </my-date-picker>
+                <sd-control-message [control]="this.f.finalEndDate"></sd-control-message>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-12">
+              <div class="checkbox">
+                <label>
+                  <input type="checkbox" id="chkActive" formControlName="active">
+                  Active</label>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-12">
+              <div class="form-group">
+                <button class="btn btn-primary" (click)="saveFinancialYear()"
+                  [disabled]="this._dateForm.invalid || this.f.nextfinancialYear.value == null">
+                  Save<i class="fa fa-spinner fa-spin" *ngIf="_loading && _loadingIndex == 1"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger" data-dismiss="modal" (click)="closeModal()">
+          Close</button>
+      </div>
+    </div>
+  </div>
+</div>

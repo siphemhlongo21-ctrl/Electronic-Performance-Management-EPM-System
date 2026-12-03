@@ -1,0 +1,3 @@
+﻿GRANT EXEC ON pr_EPM_GetEmployeeByActiveDirectoryUsername TO epm_usr
+GRANT EXEC ON pr_EPM_GetEmployeeByFullname TO epm_usr
+GRANT EXEC ON pr_EPM_GetEmployeesForNotifications TO epm_usr

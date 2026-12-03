@@ -1,0 +1,271 @@
+<div class="row">
+  <div class="col-xs-12 col-sm-12 col-md-12">
+    <div class="alert alert-warning">
+      <ul>
+        <li>The total number of KPAs should be between 2 and 7</li>
+        <li>Each KPA should have at least two indicators (KPI).</li>
+        <li>Total weightings for Key Performance Areas (KPAs) should make a total of 100%.</li>
+        <li>Total weightings for Key Performance indicators (KPIs) for each KPA should make a total of 100%.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<div class="row" *ngIf="canAddKpa">
+  <div class="col-xs-12 co-sm-12 col-md-12">
+    <div class="form-group">
+      <button id="btnAddIndicators" class="btn btn-primary" data-target="#mdlkpa" data-toggle="modal"
+        data-backdrop="static" data-keyboard="false"><i class="fa fa-plus" aria-hidden="true"></i>Add KPA</button>
+    </div>
+  </div>
+</div>
+<div class="row">
+  <div class="col-xs-12 col-sm-12 col-md-12">
+    <i class="fa fa-spinner fa-spin" *ngIf="_loading && _loadingIndex == -1" aria-hidden="true"></i>
+  </div>
+</div>
+<div class="row">
+  <div class="col-xs-12 co-sm-12 col-md-12" [formGroup]="_kpasForm">
+    <div class="table-responsive">
+      <table class="table table-bordered">
+        <thead class="bg-grey">
+          <tr>
+            <th style="width: 20%;">KPA</th>
+            <th style="width: 5%;">KPA Weighting</th>
+            <th style="width: 35%;">KPI(s)</th>
+            <th style="width: 15%;" *ngIf="canShowManagerComment">Manager Comment</th>
+            <th style="width: 15%;" *ngIf="canShowModeratorComment">Moderator Comment</th>
+            <th style="width: 10%;" *ngIf="canActionKpi"></th>
+          </tr>
+        </thead>
+        <tbody formArrayName="kpaArray">
+          <tr *ngFor="let kpa of _kpasForm.get('kpaArray')['controls']; let i = index;" formGroupName="{{i}}">
+            <td>{{kpa.controls.kpa.value}}</td>
+            <td>{{kpa.controls.weighting.value}}</td>
+            <td>
+              <button class="btn btn-link text-success" *ngIf="canAddKPI(kpa.controls.indicators) && canActionKpi"
+                (click)="addKpi(kpa)" data-target="#mdlkpi" data-toggle="modal" data-backdrop="static" data-keyboard="false">
+                <i class="fa fa-plus" aria-hidden="true"></i>
+                Add Indicator</button>
+              <table class="table row-bordered" formArrayName="indicators"
+                *ngIf="kpa.controls.indicators && kpa.controls.indicators.length > 0">
+                <thead class="bg-grey">
+                  <tr>
+                    <th>Key Performance Indicator</th>
+                    <th>Weighting</th>
+                    <th *ngIf="canShowMidtermControls">MTA Score</th>
+                    <th *ngIf="canShowMidtermControls">MTA Weighted Score</th>
+                    <th *ngIf="canShowFinalReviewControls">Final Score</th>
+                    <th *ngIf="canShowFinalReviewControls">Final Weighted Score</th>
+                    <th *ngIf="canActionKpi"></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let kpi of kpa.controls.indicators.controls; let x = index;" formGroupName="{{x}}">
+                    <td>{{kpi.controls.indicator.value}}</td>
+                    <td>{{kpi.controls.weighting.value}}</td>
+                    <td class="form-group" *ngIf="canShowMidtermControls">
+                      <input type="number" class="form-control" style="width:50px" step="1" min="1" max="5"
+                        formControlName="midTermScore" />
+                      <div *ngIf="kpi.controls.midTermScore.invalid">
+                        <div class="text-danger" *ngIf="kpi.controls.midTermScore.errors.min">
+                          Midterm score should be
+                          between 1 and 5.</div>
+                        <div class="text-danger" *ngIf="kpi.controls.midTermScore.errors.max">
+                          Midterm score should be
+                          between 1 and 5.
+                        </div>
+                        <div class="text-danger" *ngIf="kpi.controls.midTermScore.errors.integer">
+                          Midterm score is invalid.</div>
+                      </div>
+                    </td>
+                    <td *ngIf="canShowMidtermControls">{{kpi.controls.midTermWeightedScore.value | number : '1.2'}}</td>
+                    <td class="form-group" *ngIf="canShowFinalReviewControls">
+                      <input type="number" class="form-control" style="width:50px" step="1" min="1" max="5"
+                        formControlName="finalScore" name="finalScore"
+                        [ngClass]="[ kpi.controls.finalScore.hasError('required', 'finalScore') && this._canUpdate ? 'has-error': '' ,
+                                kpi.controls.finalScore.hasError('integer', 'finalScore')  && this._canUpdate ? 'has-error': '' ,
+                                kpi.controls.finalScore.hasError('min', 'finalScore') && this._canUpdate ? 'has-error': '' ,
+                                kpi.controls.finalScore.hasError('max', 'finalScore') && this._canUpdate ? 'has-error': '']" [readOnly]="!this._canUpdate" />
+                      <div *ngIf="kpi.controls.finalScore.invalid">
+                        <div class="text-danger" *ngIf="kpi.controls.finalScore.errors.required">Final score is
+                          required.</div>
+                        <div class="text-danger" *ngIf="kpi.controls.finalScore.errors.min">
+                          Final score should be
+                          between 1 and 5.</div>
+                        <div class="text-danger" *ngIf="kpi.controls.finalScore.errors.max">
+                          Final score should be
+                          between 1 and 5.
+                        </div>
+                        <div class="text-danger" *ngIf="kpi.controls.finalScore.errors.integer">
+                          Final score is invalid.</div>
+                      </div>
+                    </td>
+                    <td *ngIf="canShowFinalReviewControls">{{kpi.controls.finalWeightedScore.value | number : '1.2'}}</td>
+                    <td *ngIf="canActionKpi">
+                      <button class="btn text-primary" (click)="editKpi(kpa, kpi)" data-target="#mdlkpi"
+                        data-toggle="modal" data-backdrop="static" data-keyboard="false" title="Edit KPI">
+                        <i class="fa fa-pencil-square-o" aria-hidden="true"></i></button>
+                      <button class="btn text-danger" title="Delete KPI"
+                        (click)="deleteKpi(kpi.controls.indicatorId.value, i)"><i class="fa fa-trash"
+                          aria-hidden="true"></i></button>
+                    </td>
+                  </tr>
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <td><strong>Total KPI Weighting:</strong></td>
+                    <td><strong>{{kpa.controls.kpiWeightingTotal.value}}</strong></td>
+                    <td *ngIf="canShowMidtermControls"><strong>{{kpa.controls.midtermScore.value}}</strong></td>
+                    <td *ngIf="canShowMidtermControls"><strong>{{kpa.controls.midtermWeightedScore.value | number : '1.2'}}</strong></td>
+                    <td *ngIf="canShowFinalReviewControls"><strong>{{kpa.controls.finalScore.value}}</strong></td>
+                    <td *ngIf="canShowFinalReviewControls"><strong>{{kpa.controls.finalWeightedScore.value | number : '1.2'}}</strong>
+                    </td>
+                    <td *ngIf="canActionKpi"></td>
+                  </tr>
+                </tfoot>
+              </table>
+            </td>
+            <td *ngIf="canShowManagerComment">
+              <textarea class="form-control" formControlName="managerComment"></textarea>
+            </td>
+            <td *ngIf="canShowModeratorComment">
+              <textarea class="form-control" formControlName="moderatorComment"></textarea>
+              <div *ngIf="kpa.controls.moderatorComment.invalid">
+                <div class="text-danger">Required.</div>
+              </div>
+            </td>
+            <td *ngIf="canActionKpi">
+              <button class="btn text-primary" data-target="#mdlkpa" data-toggle="modal" data-backdrop="static"
+                data-keyboard="false" (click)="editKpa(kpa)">
+                <i class="fa fa-pencil-square-o" aria-hidden="true"></i></button>
+              <button class="btn text-danger" (click)="deletePerformanceArea(kpa.controls.performanceAreaId.value, i)">
+                <i class="fa fa-trash" aria-hidden="true" *ngIf="!_loading || _loadingIndex != i"></i>
+                <i class="fa fa-spinner fa-spin" aria-hidden="true" *ngIf="_loading && _loadingIndex == i"></i>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td><strong>Total KPA Weighting:</strong></td>
+            <td><strong>{{_totalKpaWeighting}}</strong></td>
+            <td>
+              <table class="table no-bordered">
+                <thead>
+                  <tr>
+                    <th *ngIf="canShowMidtermControls">KPIs Totals:</th>
+                    <th></th>
+                    <th *ngIf="canShowMidtermControls">MTA Weighted Score {{_totalMtaWeigtedScore | number : '1.2'}}</th>
+                    <th *ngIf="canShowMidtermControls"></th>
+                    <th *ngIf="canShowFinalReviewControls">Final Weighted Score {{_totalFinalWeightedScore | number : '1.2'}}</th>
+                    <th *ngIf="canShowFinalReviewControls"></th>
+                    <th *ngIf="canActionKpi"></th>
+                  </tr>
+                </thead>
+              </table>
+            </td>
+            <td *ngIf="canShowManagerComment"></td>
+            <td *ngIf="canShowModeratorComment"></td>
+            <td *ngIf="canActionKpi"></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+    <div class="form-group" *ngIf="canShowSaveButton">
+      <button class="btn btn-primary" [disabled]="_kpasForm.invalid || _loading && _loadingIndex == -4"
+        (click)="saveKpas()" *ngIf="_canUpdate">
+        Save
+        <i class="fa fa-spinner fa-spin" *ngIf="_loading && _loadingIndex == -4"></i>
+      </button>
+    </div>
+  </div>
+</div>
+<div id="mdlkpa" class="modal fade">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"><strong>KPA</strong></h5>
+      </div>
+      <div class="modal-body">
+        <sd-message [message]="_message"></sd-message>
+        <div class="col-xs-12 col-sm-12 col-md-12">
+          <form [formGroup]="_kpaForm">
+            <div class="form-group"
+              [ngClass]="{'has-error': this.fKpa.performanceArea.touched && this.fKpa.performanceArea.invalid}">
+              <label for="txtKeyPerformanceAreaKPA">Key Performance Area<sd-required></sd-required>:</label>
+              <textarea rows="5" cols="50" class="form-control input-sm" placeholder="Key Performance Area"
+                formControlName="performanceArea"></textarea>
+              <sd-control-message [control]="this.fKpa.performanceArea"></sd-control-message>
+            </div>
+            <div class="form-group">
+              <label for="txtWeighting">KPA Weighting<sd-required></sd-required>:</label>
+              <input type="number" class="form-control" style="width:20%" step="1" min="1" max="99"
+                formControlName="weighting"
+                [ngClass]="{'has-error': this.fKpa.weighting.touched && this.fKpa.weighting.invalid}" />
+              <sd-control-message [control]="this.fKpa.weighting"></sd-control-message>
+            </div>
+            <div class="form-group">
+              <button class="btn btn-primary" [disabled]="_kpaForm.invalid || _loading" (click)="saveKPA()">
+                <i class="fa fa-spinner fa-spin" aria-hidden="true" *ngIf="_loading && _loadingIndex == -2"></i> Save
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger" data-dismiss="modal" (click)="clearPopUp()">
+          Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="mdlkpi" class="modal fade">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"><strong>KPI</strong></h5>
+      </div>
+      <div class="modal-body">
+        <sd-message [message]="_kpiMessage"></sd-message>
+        <div class="col-xs-12 col-sm-12 col-md-12">
+          <form [formGroup]="_kpiForm">
+            <div class="form-group">
+              <label>Key Performance Area:</label>
+              <textarea rows="5" cols="50" class="form-control" placeholder="Key Performance Area"
+                formControlName="performanceArea" readonly></textarea>
+            </div>
+            <div class="form-group">
+              <label>KPA Weighting:</label>
+              <input type="number" class="form-control" style="width:20%" step="1" min="1" max="99"
+                formControlName="kpaWeighting" readonly />
+            </div>
+            <div class="form-group"
+              [ngClass]="{'has-error': this.fKpi.indicator.touched &&  this.fKpi.indicator.invalid}">
+              <label>Key Performance Indicator<sd-required></sd-required>:</label>
+              <textarea rows="4" cols="50" class="form-control" placeholder="Key Performance Indicator"
+                formControlName="indicator"></textarea>
+              <sd-control-message [control]="this.fKpi.indicator"></sd-control-message>
+            </div>
+            <div class="form-group">
+              <label>KPI Weighting<sd-required></sd-required>:</label>
+              <input type="number" id="txtWeighting" class="form-control" style="width:20%" step="1" min="1" max="99"
+                formControlName="weighting"
+                [ngClass]="{'has-error': this.fKpi.weighting.touched && this.fKpi.weighting.invalid}" />
+              <sd-control-message [control]="this.fKpi.weighting"></sd-control-message>
+            </div>
+            <div class="form-group">
+              <button class="btn btn-primary" [disabled]="_kpiForm.invalid || _loading" (click)="saveKPI()">
+                <i class="fa fa-spinner fa-spin" aria-hidden="true" *ngIf="_loading && _loadingIndex == -3"></i> Save
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger" data-dismiss="modal" (click)="clearKpiPopUp()">
+          Close</button>
+      </div>
+    </div>
+  </div>
+</div>

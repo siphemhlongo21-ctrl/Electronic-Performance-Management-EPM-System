@@ -1,0 +1,78 @@
+<p *ngIf="canUpdatePlan"></p>
+<sd-message [message]="_message"></sd-message>
+<div class="row">
+  <div class="col-xs-12 col-sm-12 col-md-12">
+    <div class="button-group">
+      <i class="fa fa-spinner fa-spin" *ngIf="_loading && _loadingIndex == 0"></i>
+    </div>
+  </div>
+</div>
+<sd-employee-selector *ngIf="!_paramExist" [reviewStage]="reviewStage" (period)="onPeriod($event)"
+  (employee)="onEmployee($event)" (review)="onReview($event)" (message)="onMessage($event)"></sd-employee-selector>
+
+<ul class="nav nav-tabs" *ngIf="_review != null">
+  <li class="active">
+    <a class="tab-text-color" data-toggle="tab" href="#tbpUploads">Uploads</a>
+  </li>
+  <li>
+    <a class="tab-text-color" [class.disabled]="_review == null" data-toggle="tab" href="#tbpPerformanceAreas">KPA &
+      KPI</a>
+  </li>
+</ul>
+<div class="tab-content" *ngIf="_review != null">
+  <div class="tab-pane fade in active" id="tbpUploads">
+    <sd-upload [canUpdateSubject]="canUpdateSubject" [reviewSubject]="reviewSubject" (message)="onMessage($event)"
+      [reviewStage]="reviewStage" (files)="onUploadedFiles($event)">
+    </sd-upload>
+  </div>
+  <div class="tab-pane fade in" id="tbpPerformanceAreas">
+    <sd-review-kpa [reviewSubject]="reviewSubject" [periodSubject]="periodSubject" [reviewStage]="reviewStage"
+      (keyPerformanceAreas)="onKpas($event)" [exceptionsSubject]="exceptionsSubject" (message)="onMessage($event)"
+      [canUpdateSubject]="canUpdateSubject" [employeeSubject]="employeeSubject">
+    </sd-review-kpa>
+    <div class="button-group">
+      <button class="btn btn-success" *ngIf="canSendForSignature" (click)="sendForSignature()"
+        [disabled]="_loading && _loadingIndex == 1 || this._approvalSent">Complete
+        Moderation
+        <i class="fa fa-spinner fa-spin" *ngIf="_loading && _loadingIndex == 1"></i>
+      </button>
+      <button class="btn btn-primary" *ngIf="canRequestEvidence" data-target="#mdlRequest" data-toggle="modal"
+        data-backdrop="static" data-keyboard="false">Request
+        Evidence</button>
+      <button *ngIf="planComplete" class="btn btn-primary" (click)="printPlan()">
+        Print Plan
+      </button>
+    </div>
+  </div>
+</div>
+<div id="mdlRequest" class="modal fade" role="dialog">
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Request Evidence</h5>
+        <button type="button" class="close" data-dismiss="modal" (click)="closeRequestPopUp()" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <sd-message [message]="_popUpMessage"></sd-message>
+        <form [formGroup]="_evidenceForm">
+          <div class="form-group">
+            <label>Request:</label>
+            <textarea class="form-control" rows="3" cols="20" placeholder="Request"
+              [ngClass]="{ 'is-invalid': this.f.request.touched && this.f.request.invalid }"
+              formControlName="request"></textarea>
+            <sd-control-message [control]="this.f.request"></sd-control-message>
+          </div>
+          <div class="form-group">
+            <button class="btn btn-primary" [disabled]="this._evidenceForm.invalid || _loading && _loadingIndex == 2"
+              (click)="requestEvidence()">Request Evidence
+              <i class="fa fa-spinner fa-spin" *ngIf="_loading && _loadingIndex == 2"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger" (click)="closeRequestPopUp()" data-dismiss="modal">
+          Close</button>
+      </div>

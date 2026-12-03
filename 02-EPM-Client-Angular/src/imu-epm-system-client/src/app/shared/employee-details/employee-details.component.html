@@ -1,0 +1,24 @@
+<div class="row" *ngIf="this.employee != null">
+  <div class="col-xs-12 col-sm-12 col-md-12">
+    <table class="table table-bordered">
+      <tbody>
+        <tr>
+          <th class="bg-grey">Full Name:</th>
+          <td>{{ employee.fullName | titlecase }}</td>
+          <th class="bg-grey">Email:</th>
+          <td>{{ employee.email }}</td>
+          <th class="bg-grey">Designation:</th>
+          <td>{{ employee.designation | titlecase }}</td>
+        </tr>
+        <tr>
+          <th class="bg-grey">Service Number:</th>
+          <td>{{ employee.serviceNumber }}</td>
+          <th class="bg-grey">Department:</th>
+          <td>{{ employee.department | titlecase }}</td>
+          <th class="bg-grey">Task Grade:</th>
+          <td>{{ employee.taskGrade | titlecase }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

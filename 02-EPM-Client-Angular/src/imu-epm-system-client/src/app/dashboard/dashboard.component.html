@@ -1,0 +1,41 @@
+<div class="row">
+  <div class="col-xs-3 col-sm-3 col-md-3">
+    <form [formGroup]="_financialYearForm">
+      <div class="form-group">
+        <label class="control-label">Financial Year</label>
+        <select class="form-control" formControlName="period" (change)="onPeriodChange()">
+          <option [ngValue]="activePeriod" *ngFor="let activePeriod of _activePeriods">{{ activePeriod.period }}
+          </option>
+        </select>
+      </div>
+    </form>
+  </div>
+</div>
+<div class="row">
+  <div class="col-xs-12 col-sm-12 col-md-12">
+    <h4 class="text-success" *ngIf="activePeriod"><strong>The financial year
+        is currently open.</strong></h4>
+    <h4 class="text-warning" *ngIf="!activePeriod"><strong>The financial year
+        is currently closed.</strong></h4>
+  </div>
+</div>
+<div class="row" *ngIf="this.isManager">
+  <div class="col-xs-6 col-sm-6 col-md-6">
+    <dashboard-status [userSubject]="userSubject" [periodSubject]="periodSubject" (message)="onMessage($event)">
+    </dashboard-status>
+  </div>
+  <div class="col-xs-6 col-sm-6 col-md-6">
+    <dashboard-no-plan [userSubject]="userSubject" [periodSubject]="periodSubject" (message)="onMessage($event)">
+    </dashboard-no-plan>
+
+  </div>
+</div>
+<div class="row">
+  <div class="col-xs-6 col-sm-6 col-md-6">
+    <dashboard-myplan [userSubject]="userSubject" [periodSubject]="periodSubject"></dashboard-myplan>
+  </div>
+  <div class="col-xs-6 col-sm-6 col-md-6" *ngIf="this.isManager">
+    <dashboard-moderation [userSubject]="userSubject" [periodSubject]="periodSubject" (message)="onMessage($event)">
+    </dashboard-moderation>
+  </div>
+</div>

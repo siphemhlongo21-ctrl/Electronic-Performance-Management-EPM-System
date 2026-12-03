@@ -1,0 +1,1 @@
+This repository contains the client application (Angular 7) for EPM.

@@ -1,0 +1,11 @@
+﻿IF OBJECT_ID('EpmUserRole') IS NULL
+	BEGIN
+		CREATE TABLE EpmUserRole
+		(
+			EpmUserRoleId INT PRIMARY KEY IDENTITY(1,1) NOT NULL,
+			UserId INT  NOT NULL,
+			EpmRoleId INT NOT NULL
+			FOREIGN KEY (UserId) REFERENCES EpmUser(UserId),
+			FOREIGN KEY (EpmRoleId) REFERENCES EpmRole(EpmRoleId)
+		)
+	END

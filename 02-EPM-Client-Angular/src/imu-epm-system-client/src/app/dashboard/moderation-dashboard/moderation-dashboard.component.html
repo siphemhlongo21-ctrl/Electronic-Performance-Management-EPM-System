@@ -1,0 +1,33 @@
+<div class="panel panel-info">
+  <div class="panel-heading"><strong>Employees Pending Moderation <span class="badge badge-primary badge-pill">{{
+        this._numberOfEmployeedPendingModeration }}</span></strong>
+  </div>
+  <div class="panel-body">
+    <table class="table" datatable [dtOptions]="_dtEmployeesPendingModerationOptions">
+      <thead class="bg-grey">
+        <tr>
+          <th>Full Name</th>
+          <th>Review Status</th>
+          <th>Employment Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let employeePendingModeation of this._employeesPendingModeration">
+          <td [ngClass]="{ 'text-danger': !employeePendingModeation.isActive }">
+            {{ employeePendingModeation.fullName }}</td>
+          <td [ngClass]="{ 'text-danger': !employeePendingModeation.isActive }">
+            {{ employeePendingModeation.reviewStatus }}</td>
+          <td class="text-danger" *ngIf="!employeePendingModeation.isActive">Terminated</td>
+          <td *ngIf="employeePendingModeation.isActive">Active</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td>
+            <i class="fa fa-spinner fa-spin" *ngIf="this._pendingModerationLoading"></i>
+          </td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+</div>

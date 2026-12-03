@@ -1,0 +1,68 @@
+<sd-message [message]="_message"></sd-message>
+<form [formGroup]="_selectorForm">
+  <sd-employee-search [serviceNumberPrompt]="_employeeSearchPrompt" [clearSubject]="clearEmployeeSubject"
+    (message)="onMessage($event)" (employee)="onFoundEmployee($event)"></sd-employee-search>
+  <sd-employee-details [employee]="_previousEmployee"></sd-employee-details>
+  <div class="row" *ngIf="canShowPreviousFinacialYearSelector">
+    <div class="col-xs-4 col-sm-4 col-md-4">
+      <div class="form-group"
+        [ngClass]="{'has-error': this.f.previousFinancialYear.touched && this.f.previousFinancialYear.invalid}">
+        <label for="employee">Select Financial Year You Want To Copy The Plan From:<strong
+            class="text-danger">*</strong></label>
+        <select formControlName="previousFinancialYear" class="form-control"
+          (change)="onPreviousFinancialYearChanged()">
+          <option value="null" disabled>Select Financial Year</option>
+          <option [ngValue]="period" *ngFor="let period of _previousReviewPeriods">{{
+            period.period }}</option>
+        </select>
+        <div *ngIf="this.f.previousFinancialYear.touched && this.f.previousFinancialYear.invalid">
+          <div class="text-danger" *ngIf="this.f.previousFinancialYear.errors.required">Financial year is required.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row" *ngIf="canShowManagerSelector">
+    <div class="col-md-4 col-sm-4 col-xs-4">
+      <div class="form-group">
+        <label for="period">Select Employee's Current Manager/Supervisor<sd-required></sd-required>:</label>
+        <select class="form-control" formControlName="manager" (change)="onManagerSelected()">
+          <option value="null" disabled>Select Manager</option>
+          <option [ngValue]="manager" *ngFor="let manager of _managers">{{
+            manager.fullName }}</option>
+        </select>
+      </div>
+    </div>
+  </div>
+  <sd-employee-search [serviceNumberPrompt]="_newEmployeeSearchPrompt" *ngIf="canShowCurrentEmployeeSearch"
+    [clearSubject]="clearNewEmployeeSubject" (message)="onMessage($event)" (employee)="onCurrentEmployeeFound($event)">
+  </sd-employee-search>
+  <sd-employee-details [employee]="_currentEmployee"></sd-employee-details>
+  <div class="row" *ngIf="canShowActiveFinancialYears">
+    <div class="col-xs-4 col-sm-4 col-md-4">
+      <div class="form-group"
+        [ngClass]="{'has-error': this.f.currentFinancialYear.touched && this.f.currentFinancialYear.invalid}">
+        <label for="employee">Select Financial Year You Want To Copy The Plan To:<strong
+            class="text-danger">*</strong></label>
+        <select formControlName="currentFinancialYear" class="form-control">
+          <option value="null" disabled>Select Financial Year</option>
+          <option [ngValue]="period" *ngFor="let period of _activeReviewPeriods">{{
+            period.period }}</option>
+        </select>
+        <div *ngIf="this.f.currentFinancialYear.touched && this.f.currentFinancialYear.invalid">
+          <div class="text-danger" *ngIf="this.f.currentFinancialYear.errors.required">Financial year is required.
+          </div>
+        </div>
+      </div>
+      <div class="form-group" *ngIf="canShowCopyPlanButton">
+        <button class="btn btn-success" (click)="copyPlan()" [disabled]="_loading && _loadingIndex == 1"><i
+            class="fa fa-spinner fa-spin" *ngIf="_loading && _loadingIndex == 1"></i> Copy Plan</button>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-xs-12 col-sm-12 col-md-12">
+      <i class="fa fa-spinner fa-spin" *ngIf="_loading && _loadingIndex == 0" aria-hidden="true"></i>
+    </div>
+  </div>
+</form>

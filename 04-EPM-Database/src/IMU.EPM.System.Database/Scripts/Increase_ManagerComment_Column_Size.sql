@@ -1,0 +1,18 @@
+﻿ALTER TABLE ReviewKeyPerformanceArea ALTER COLUMN KeyPerformanceArea VARCHAR(MAX) NOT NULL
+GO
+ALTER TABLE ReviewKeyPerformanceArea ALTER COLUMN ManagerComment VARCHAR(MAX) NULL
+GO
+ALTER TABLE ReviewKeyPerformanceArea ALTER COLUMN ModeratorComment VARCHAR(MAX) NULL
+GO
+
+ALTER TABLE ReviewKeyPerformanceAreaAudit ALTER COLUMN KeyPerformanceArea VARCHAR(MAX) NOT NULL
+GO
+ALTER TABLE ReviewKeyPerformanceAreaAudit ALTER COLUMN ManagerComment VARCHAR(MAX) NULL
+GO
+ALTER TABLE ReviewKeyPerformanceAreaAudit ALTER COLUMN ModeratorComment VARCHAR(MAX) NULL
+GO
+
+ALTER TABLE ReviewIndicator ALTER COLUMN Indicator VARCHAR(MAX) NOT NULL
+GO
+ALTER TABLE ReviewIndicatorAudit ALTER COLUMN Indicator VARCHAR(MAX) NOT NULL
+GO
